@@ -16,5 +16,5 @@
 - [x] Verify Chinese-car search, empty fitment guidance, and guided finder states
 - [ ] Research authoritative tyre-size coverage for the expanded car directory
 - [ ] Add only sourced car tyre-size records, with no inferred compatibility
-- [ ] Add pagination to Shop tyres by car
+- [x] Add pagination to Shop tyres by car
 - [ ] Verify pagination, search, filters, and tyre-size labels
