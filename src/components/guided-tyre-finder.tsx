@@ -41,13 +41,14 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
   const make = data.makes.find((item) => item.slug === selection.makeSlug);
   const model = make?.models.find((item) => item.slug === selection.modelSlug);
   const years = useMemo(() => {
-    if (!model?.yearFrom || !model.yearTo) return [];
-    const latest = Math.min(model.yearTo, 2026);
-    if (model.yearFrom > latest) return [];
-    return Array.from({ length: latest - model.yearFrom + 1 }, (_, index) => String(latest - index));
+    if (!model) return [];
+    const earliest = model.yearFrom ?? 1990;
+    const latest = Math.min(model.yearTo ?? 2026, 2026);
+    if (earliest > latest) return [];
+    return Array.from({ length: latest - earliest + 1 }, (_, index) => String(latest - index));
   }, [model]);
   const sizes = model?.sizes ?? [];
-  const completed = [selection.makeSlug, selection.modelSlug, selection.year || (model && years.length === 0 ? "unavailable" : ""), selection.sizeSlug].filter(Boolean).length;
+  const completed = [selection.makeSlug, selection.modelSlug, selection.year, selection.sizeSlug].filter(Boolean).length;
 
   const update = (next: Partial<Selection>) => {
     setSelection((current) => ({ ...current, ...next }));
@@ -79,7 +80,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button type="button" className="h-10 px-3 sm:px-4">
+        <Button type="button" className="h-10 px-3 sm:px-4" aria-label="Find tyres">
           <CarFront /> <span className="hidden sm:inline">Find tyres</span>
         </Button>
       </SheetTrigger>
@@ -125,18 +126,18 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
             </select>
           </FinderField>
 
-          <FinderField number="3" label="Model year" complete={Boolean(selection.year) || Boolean(model && years.length === 0)}>
+          <FinderField number="3" label="Model year" complete={Boolean(selection.year)}>
             <select
               aria-label="Model year"
               className={selectClass}
               value={selection.year}
-              disabled={!model || years.length === 0}
+              disabled={!model}
               onChange={(event) => update({ year: event.target.value, sizeSlug: "" })}
             >
-              <option value="">{!model ? "Select model first" : years.length ? "Select year" : "Year range not recorded"}</option>
+              <option value="">{!model ? "Select model first" : "Select year"}</option>
               {years.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>
-            {model && years.length === 0 ? <p className="mt-2 text-xs text-muted-foreground">Year-specific fitment is not recorded for this model. You can still continue by size.</p> : null}
+            {model && (!model.yearFrom || !model.yearTo) ? <p className="mt-2 text-xs text-muted-foreground">We use the year as shopping context. Recorded tyre sizes currently apply at model level.</p> : null}
           </FinderField>
 
           <FinderField number="4" label="Recorded tyre size" complete={Boolean(selection.sizeSlug)}>
@@ -144,10 +145,10 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
               aria-label="Recorded tyre size"
               className={selectClass}
               value={selection.sizeSlug}
-              disabled={!model || (years.length > 0 && !selection.year)}
+              disabled={!model || !selection.year}
               onChange={(event) => update({ sizeSlug: event.target.value })}
             >
-              <option value="">{!model ? "Select model first" : years.length > 0 && !selection.year ? "Select year first" : sizes.length ? "Select tyre size" : "No recorded sizes"}</option>
+              <option value="">{!model ? "Select model first" : !selection.year ? "Select year first" : sizes.length ? "Select tyre size" : "No recorded sizes"}</option>
               {sizes.map((size) => <option key={size.slug} value={size.slug}>{size.display_name}{size.isStandard ? " — standard" : ""}</option>)}
             </select>
           </FinderField>
@@ -159,7 +160,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
           <p className="mb-4 text-xs leading-5 text-muted-foreground">Always confirm the size on your tyre sidewall or door-frame label before ordering. Trim specifications can differ.</p>
           <div className="flex gap-2">
             <Button type="button" variant="outline" size="icon" onClick={() => { setSelection(emptySelection); setError(""); }} aria-label="Reset finder" title="Reset finder"><RotateCcw /></Button>
-            <Button type="button" className="h-10 flex-1" onClick={submit} disabled={!model || !selection.sizeSlug || (years.length > 0 && !selection.year)}>Show compatible tyres <ArrowRight /></Button>
+            <Button type="button" className="h-10 flex-1" onClick={submit} disabled={!model || !selection.year || !selection.sizeSlug}>Show compatible tyres <ArrowRight /></Button>
           </div>
         </div>
       </SheetContent>
