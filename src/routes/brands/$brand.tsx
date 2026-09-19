@@ -53,7 +53,7 @@ function BrandPage() {
   const relatedBrands = Object.entries(brandProfiles)
     .filter(([slug, item]) => slug !== brand.slug && item.specialties.some((specialty) => profile.specialties.includes(specialty)))
     .slice(0, 4);
-  const heroImage = productImage(products[0]?.image_key, products[0]?.tier ?? brand.tier ?? undefined);
+  const heroImage = productImage(products[0]?.image_url);
 
   return (
     <>

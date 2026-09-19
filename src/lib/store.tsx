@@ -15,7 +15,7 @@ export type CartItem = {
   size: string;
   priceMin: number;
   priceMax: number;
-  imageKey: string | null;
+  imageUrl: string | null;
   quantity: number;
 };
 
