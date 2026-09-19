@@ -33,6 +33,47 @@ Return ONLY JSON of this shape:
 {"answer":"2-4 short sentences addressed to the shopper","picks":[{"slug":"candidate-slug","label":"Best value","reason":"one sentence"}]}
 Use at most 3 picks, ordered best first. picks may be an empty array.`;
 
+/**
+ * Reads a vehicle, size and budget out of free text, matching only against
+ * vehicles and sizes that exist in our data.
+ */
+async function enrichFromPrompt(input: RecommendInput): Promise<RecommendInput> {
+  const text = input.prompt.toLowerCase();
+  const enriched: RecommendInput = { ...input };
+  const db = publicDb();
+
+  if (!enriched.makeSlug || !enriched.modelSlug) {
+    const { data: models } = await db
+      .from("vehicle_models")
+      .select("slug,name,vehicle_makes(slug,name)");
+    for (const row of models ?? []) {
+      const make = (row as unknown as { vehicle_makes: { slug: string; name: string } }).vehicle_makes;
+      const modelName = (row as { name: string }).name.toLowerCase();
+      if (text.includes(modelName) && modelName.length > 2) {
+        enriched.makeSlug = make.slug;
+        enriched.modelSlug = (row as { slug: string }).slug;
+        break;
+      }
+    }
+  }
+
+  if (!enriched.sizeSlug) {
+    const match = /(\d{3})\s*\/\s*(\d{2})\s*r\s*(\d{2})/.exec(text);
+    if (match) enriched.sizeSlug = `${match[1]}-${match[2]}-r${match[3]}`;
+  }
+
+  if (!enriched.budgetTotal) {
+    const money = /(?:\u20a6|ngn|naira|n)?\s*([\d][\d,\.]{2,})\s*(k|thousand)?/i.exec(input.prompt);
+    if (money?.[1]) {
+      let amount = Number(money[1].replace(/[,\s]/g, ""));
+      if (money[2]) amount *= 1000;
+      if (amount >= 10000 && amount <= 20000000) enriched.budgetTotal = amount;
+    }
+  }
+
+  return enriched;
+}
+
 async function candidateProducts(input: RecommendInput) {
   const db = publicDb();
   let sizeSlugs: string[] = [];
