@@ -20,3 +20,6 @@
 - [x] Add pagination to Shop tyres by car
 - [ ] Verify pagination, search, filters, and tyre-size labels
 - [x] Review AffordableTyres.ng vehicle directory for useful structure and sourcing patterns
+- [ ] Change Shop tyres by car to a make-only directory
+- [ ] Add a dedicated make page listing that make’s models and verified sizes
+- [ ] Verify make-to-model browsing and pagination on desktop and mobile
