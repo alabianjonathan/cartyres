@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, CarFront, Check, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -167,7 +167,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
   );
 }
 
-function FinderField({ number, label, complete, children }: { number: string; label: string; complete: boolean; children: React.ReactNode }) {
+function FinderField({ number, label, complete, children }: { number: string; label: string; complete: boolean; children: ReactNode }) {
   return (
     <div>
       <div className="mb-2 flex items-center gap-2">
