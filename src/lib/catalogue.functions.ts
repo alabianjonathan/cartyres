@@ -292,28 +292,39 @@ export const getVehiclePage = createServerFn({ method: "GET" })
       isStandard: (row as { is_standard: boolean }).is_standard,
     }));
 
-    const db2 = publicDb();
-    const { data: products } = await db2
-      .from("products")
-      .select(PRODUCT_SELECT)
-      .in("size_id", sizes.map((s) => s.id))
-      .order("price_min");
+    let products: unknown[] = [];
+    if (sizes.length > 0) {
+      const db2 = publicDb();
+      const { data } = await db2
+        .from("products")
+        .select(PRODUCT_SELECT)
+        .in("size_id", sizes.map((s) => s.id))
+        .order("price_min");
+      products = data ?? [];
+    }
 
     return {
       make: { slug: make.slug, name: make.name },
       model: { slug: model.slug, name: model.name },
       sizes,
-      products: (products ?? []) as unknown as ProductRow[],
+      products: products as ProductRow[],
     };
   });
 
 export const listVehiclePages = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
-  const { data } = await db
-    .from("vehicle_models")
-    .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))")
-    .order("slug");
-  return (data ?? []).map((row) => {
+  const rows: unknown[] = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const { data } = await db
+      .from("vehicle_models")
+      .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))")
+      .order("slug")
+      .range(from, from + pageSize - 1);
+    rows.push(...(data ?? []));
+    if (!data || data.length < pageSize) break;
+  }
+  return rows.map((row) => {
     const typed = row as unknown as {
       slug: string;
       name: string;

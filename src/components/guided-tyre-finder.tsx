@@ -48,6 +48,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
     return Array.from({ length: latest - earliest + 1 }, (_, index) => String(latest - index));
   }, [model]);
   const sizes = model?.sizes ?? [];
+  const awaitingFitment = Boolean(model && sizes.length === 0);
   const completed = [selection.makeSlug, selection.modelSlug, selection.year, selection.sizeSlug].filter(Boolean).length;
 
   const update = (next: Partial<Selection>) => {
@@ -131,13 +132,14 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
               aria-label="Model year"
               className={selectClass}
               value={selection.year}
-              disabled={!model}
+              disabled={!model || awaitingFitment}
               onChange={(event) => update({ year: event.target.value, sizeSlug: "" })}
             >
-              <option value="">{!model ? "Select model first" : "Select year"}</option>
+              <option value="">{!model ? "Select model first" : awaitingFitment ? "Awaiting verified fitment" : "Select year"}</option>
               {years.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>
             {model && (!model.yearFrom || !model.yearTo) ? <p className="mt-2 text-xs text-muted-foreground">We use the year as shopping context. Recorded tyre sizes currently apply at model level.</p> : null}
+            {awaitingFitment ? <p className="mt-2 rounded-md border border-border bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">We list this model, but do not have a verified tyre size for it yet. Check the size printed on your current tyre or door-frame label.</p> : null}
           </FinderField>
 
           <FinderField number="4" label="Recorded tyre size" complete={Boolean(selection.sizeSlug)}>
@@ -145,7 +147,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
               aria-label="Recorded tyre size"
               className={selectClass}
               value={selection.sizeSlug}
-              disabled={!model || !selection.year}
+               disabled={!model || !selection.year || awaitingFitment}
               onChange={(event) => update({ sizeSlug: event.target.value })}
             >
               <option value="">{!model ? "Select model first" : !selection.year ? "Select year first" : sizes.length ? "Select tyre size" : "No recorded sizes"}</option>
