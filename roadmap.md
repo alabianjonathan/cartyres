@@ -18,3 +18,4 @@
 - [ ] Add only sourced car tyre-size records, with no inferred compatibility
 - [x] Add pagination to Shop tyres by car
 - [ ] Verify pagination, search, filters, and tyre-size labels
+- [ ] Review AffordableTyres.ng vehicle directory for useful structure and sourcing patterns
