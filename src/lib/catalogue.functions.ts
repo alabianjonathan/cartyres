@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { publicDb } from "./supabase-public.server";
-import { PRODUCT_SELECT, type BrandRow, type MakeRow, type ProductRow, type SizeRow } from "./catalogue.types";
+import { PRODUCT_SELECT, type BrandDirectoryRow, type BrandRow, type MakeRow, type ProductRow, type SizeRow } from "./catalogue.types";
 
 const str = (value: unknown, fallback = "") =>
   typeof value === "string" ? value : fallback;
@@ -173,11 +173,18 @@ export const listSizes = createServerFn({ method: "GET" }).handler(async () => {
 
 export const listBrands = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
-  const { data } = await db
-    .from("brands")
-    .select("id,name,slug,tier,origin,description")
-    .order("name");
-  return (data ?? []) as BrandRow[];
+  const [{ data: brands }, { data: products }] = await Promise.all([
+    db.from("brands").select("id,name,slug,tier,origin,description").order("name"),
+    db.from("products").select("brand_id"),
+  ]);
+  const counts = new Map<string, number>();
+  for (const product of products ?? []) {
+    counts.set(product.brand_id, (counts.get(product.brand_id) ?? 0) + 1);
+  }
+  return (brands ?? []).map((brand) => ({
+    ...brand,
+    product_count: counts.get(brand.id) ?? 0,
+  })) as BrandDirectoryRow[];
 });
 
 export const getBrandPage = createServerFn({ method: "GET" })

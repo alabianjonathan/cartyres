@@ -15,9 +15,9 @@ export const Route = createFileRoute("/brands/$brand")({
   head: ({ loaderData }) => {
     const name = loaderData?.brand.name ?? "Tyre brand";
     const from = loaderData?.products?.[0]?.price_min;
-    const description = `${name} tyre prices in Nigeria${
+    const description = `${name} tyres in Nigeria${
       from ? ` from ${naira(from)} per tyre` : ""
-    }. See every ${name} size we stock.`;
+    }. See verified ${name} listings, available sizes and fitment guidance.`;
     return {
       meta: [
         { title: `${name} Tyres Price in Nigeria | CarTyres.ng` },
@@ -62,7 +62,7 @@ function BrandPage() {
               </p>
               <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 {brand.origin ? <span><strong className="text-foreground">Origin:</strong> {brand.origin}</span> : null}
-                <span><strong className="text-foreground">Available:</strong> {products.length} listings</span>
+                <span><strong className="text-foreground">Available:</strong> {products.length ? `${products.length} listings` : "No current listings"}</span>
                 <span><strong className="text-foreground">Sizes:</strong> {sizes.length}</span>
               </div>
             </div>
@@ -76,12 +76,12 @@ function BrandPage() {
             <div className="eyebrow text-primary">About the brand</div>
             <h2 className="mt-2 font-display text-2xl">Why choose {brand.name}?</h2>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
-              {brand.description ?? `${brand.name} is represented in our current tyre catalogue.`} Every option shown below comes directly from our listed stock, so you can compare sizes and current price ranges without guesswork.
+              {brand.description ?? `${brand.name} is included in our tyre brand directory.`} {products.length ? "Every option shown below comes directly from our verified catalogue, so you can compare sizes and current price ranges without guesswork." : "We do not have a verified product listing for this brand yet. We will show sizes and prices here when confirmed stock is added."}
             </p>
             <div className="mt-7 grid gap-3 sm:grid-cols-3">
               <BrandStat Icon={Ruler} label="Size range" value={`${sizes.length} ${sizes.length === 1 ? "size" : "sizes"}`} />
-              <BrandStat Icon={CircleDollarSign} label="Listed prices" value={lowestPrice !== null && highestPrice !== null ? `${naira(lowestPrice)} – ${naira(highestPrice)}` : "Check listings"} />
-              <BrandStat Icon={BadgeCheck} label="Available category" value={categories.join(", ") || brand.tier || "Listed tyres"} />
+               <BrandStat Icon={CircleDollarSign} label="Listed prices" value={lowestPrice !== null && highestPrice !== null ? `${naira(lowestPrice)} – ${naira(highestPrice)}` : "Not listed yet"} />
+               <BrandStat Icon={BadgeCheck} label="Available category" value={categories.join(", ") || brand.tier || "Awaiting stock"} />
             </div>
           </div>
 
@@ -106,7 +106,7 @@ function BrandPage() {
           <div><div className="eyebrow text-primary">Current catalogue</div><h2 className="mt-2 font-display text-2xl">Shop {brand.name} tyres</h2></div>
           <span className="text-sm text-muted-foreground">{products.length} options</span>
         </div>
-        {products.length ? <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4"><>{products.map((product) => <ProductCard key={product.id} product={product} />)}</></div> : <div className="mt-6 rounded-lg border border-border bg-muted/40 p-8 text-center text-sm text-muted-foreground">No {brand.name} tyres are currently listed.</div>}
+        {products.length ? <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4"><>{products.map((product) => <ProductCard key={product.id} product={product} />)}</></div> : <div className="mt-6 rounded-lg border border-border bg-muted/40 p-8 text-center"><div className="font-display text-lg">No verified {brand.name} tyres yet</div><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-muted-foreground">We only publish products, sizes and prices confirmed in our catalogue. Browse all available tyres while this brand range is being prepared.</p><Link to="/tyres" className="mt-4 inline-flex text-sm font-bold text-primary">Shop available tyres →</Link></div>}
       </section>
     </>
   );
