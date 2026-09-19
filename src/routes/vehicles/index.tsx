@@ -20,6 +20,11 @@ export const Route = createFileRoute("/vehicles/")({
 });
 
 const priorityMakes = ["toyota", "lexus", "mercedes-benz", "honda", "hyundai"];
+const directoryFilters: Array<{ value: "all" | "verified" | "chinese"; label: string }> = [
+  { value: "all", label: "All makes" },
+  { value: "verified", label: "With verified sizes" },
+  { value: "chinese", label: "Chinese makes" },
+];
 const chineseMakes = new Set([
   "baic", "baojun", "bestune", "brilliance", "byd", "changan", "chery", "dongfeng", "exeed", "faw",
   "foton", "gac", "geely", "great-wall", "haval", "hongqi", "jac", "jaecoo", "jetour", "leapmotor",
@@ -92,7 +97,7 @@ function VehiclesIndex() {
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search Toyota, Lexus, Honda…" className="h-12 w-full rounded-lg border border-input bg-background pl-12 pr-4 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
           </label>
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Filter car makes">
-            {([...["all", "All makes"], ["verified", "With verified sizes"], ["chinese", "Chinese makes"]] as const).map(([value, label]) => (
+            {directoryFilters.map(({ value, label }) => (
               <Button key={value} type="button" size="sm" variant={directoryView === value ? "default" : "outline"} onClick={() => setDirectoryView(value)}>{label}</Button>
             ))}
           </div>
