@@ -114,8 +114,8 @@ async function candidateProducts(input: RecommendInput) {
     input.budgetTotal && input.quantity ? input.budgetTotal / input.quantity : undefined;
   if (perTyreBudget) query = query.lte("price_min", Math.round(perTyreBudget));
 
-  const { data } = await query.limit(40);
-  return rankProducts((data ?? []) as unknown as ProductRow[]);
+  const { data } = await query.limit(200);
+  return rankProducts((data ?? []) as unknown as ProductRow[]).slice(0, 40);
 }
 
 export const recommendTyres = createServerFn({ method: "POST" })
@@ -208,7 +208,7 @@ export const recommendTyres = createServerFn({ method: "POST" })
 
     const bySlug = new Map(products.map((product) => [product.slug, product]));
     // Anything the model names that is not a real listing is dropped.
-    const picks = (parsed.picks ?? [])
+    const modelPicks = (parsed.picks ?? [])
       .filter((pick) => bySlug.has(pick.slug))
       .sort((a, b) => {
         const productA = bySlug.get(a.slug);
@@ -222,6 +222,31 @@ export const recommendTyres = createServerFn({ method: "POST" })
         reason: String(pick.reason ?? "").slice(0, 300),
         label: String(pick.label ?? "Recommended").slice(0, 40),
       }));
+
+    const askedForTokunbo = /\b(tokunbo|used|second[ -]?hand)\b/i.test(enriched.prompt);
+    const newProducts = products.filter((product) => !isTokunbo(product));
+    let picks = modelPicks;
+
+    if (!askedForTokunbo && newProducts.length) {
+      const newPicks = modelPicks.filter((pick) => {
+        const product = bySlug.get(pick.slug);
+        return product ? !isTokunbo(product) : false;
+      });
+      const tokunboPick = modelPicks.find((pick) => {
+        const product = bySlug.get(pick.slug);
+        return product ? isTokunbo(product) : false;
+      });
+      const pickedSlugs = new Set(newPicks.map((pick) => pick.slug));
+      const addedNew = newProducts
+        .filter((product) => !pickedSlugs.has(product.slug))
+        .slice(0, Math.max(0, 2 - newPicks.length))
+        .map((product) => ({
+          slug: product.slug,
+          label: "Brand-new choice",
+          reason: "A brand-new option from our current catalogue that matches the filters provided.",
+        }));
+      picks = [...newPicks, ...addedNew, ...(tokunboPick ? [tokunboPick] : [])].slice(0, 3);
+    }
 
     return {
       answer:

@@ -188,7 +188,7 @@ export const getProduct = createServerFn({ method: "GET" })
         .eq("size_id", (product as unknown as { size_id: string }).size_id ?? "")
         .neq("slug", data.slug)
         .order("price_min")
-        .limit(6),
+        .limit(40),
       db
         .from("vehicle_fitment")
         .select("is_standard,vehicle_models(slug,name,vehicle_makes(slug,name)),tyre_sizes!inner(slug)")
@@ -209,7 +209,7 @@ export const getProduct = createServerFn({ method: "GET" })
       };
     });
 
-    return { product: typed, alternatives: rankProducts((sameSize ?? []) as unknown as ProductRow[]), vehicles };
+    return { product: typed, alternatives: rankProducts((sameSize ?? []) as unknown as ProductRow[]).slice(0, 6), vehicles };
   });
 
 export const getSizePage = createServerFn({ method: "GET" })
