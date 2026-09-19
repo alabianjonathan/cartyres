@@ -84,7 +84,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
           <CarFront /> <span className="hidden sm:inline">Find tyres</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="flex h-full w-full flex-col overflow-y-auto sm:max-w-md">
+      <SheetContent side="right" className="flex h-full w-screen max-w-none flex-col overflow-y-auto sm:max-w-md">
         <SheetHeader className="pr-7 text-left">
           <div className="eyebrow text-primary">Guided tyre finder</div>
           <SheetTitle className="font-display text-2xl">Find tyres for your car</SheetTitle>
