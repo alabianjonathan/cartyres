@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import logoAsset from "@/assets/branding/cartyres-logo-primary.png.asset.json";
 
 const NAV = [
   { to: "/tyres", label: "Shop tyres" },
@@ -19,9 +20,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-xl">
       <div className="container-page flex h-[4.5rem] items-center gap-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg sm:text-xl">
-          <span aria-hidden="true" className="inline-block h-8 w-4 rounded-full border-[4px] border-foreground ring-2 ring-primary/30" />
-          <span>CarTyres<span className="text-primary">.ng</span></span>
+        <Link to="/" className="shrink-0" aria-label="CarTyres.ng home">
+          <img
+            src={logoAsset.url}
+            alt="CarTyres.ng — Right Tyres. Safer Journeys."
+            width={1390}
+            height={310}
+            className="h-10 w-auto sm:h-11"
+          />
         </Link>
 
         <nav className="ml-8 hidden items-center gap-7 lg:flex">
