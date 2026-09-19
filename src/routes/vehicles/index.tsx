@@ -71,10 +71,10 @@ function VehiclesIndex() {
                    <ArrowRight className="h-4 w-4 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" />
                 </Link>
               ))}
-         {!filtered.length ? <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">No recorded car model matches “{query}”. Try another make or model.</div> : null}
             </div>
-     </div>
+           </div>
         ))}
+         {!filtered.length ? <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">No recorded car model matches “{query}”. Try another make or model.</div> : null}
       </div>
     </div>
   );

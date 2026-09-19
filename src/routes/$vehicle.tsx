@@ -97,23 +97,21 @@ function VehiclePage() {
       </section>
 
       <section className="border-y border-border bg-muted/35 py-10 sm:py-14">
-      <div className="container-page">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><div className="eyebrow text-primary">Available catalogue</div><h2 className="mt-2 font-display text-2xl">Tyres for {make.name} {model.name}</h2><p className="mt-1 text-sm text-muted-foreground">Showing {products.length} tyre option{products.length === 1 ? "" : "s"} across all recorded sizes.</p></div><Button asChild variant="outline"><Link to="/fitment">Check another tyre <ArrowRight /></Link></Button></div>
-      </div>
+        <div className="container-page">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><div className="eyebrow text-primary">Available catalogue</div><h2 className="mt-2 font-display text-2xl">Tyres for {make.name} {model.name}</h2><p className="mt-1 text-sm text-muted-foreground">Showing {products.length} tyre option{products.length === 1 ? "" : "s"} across all recorded sizes.</p></div><Button asChild variant="outline"><Link to="/fitment">Check another tyre <ArrowRight /></Link></Button></div>
 
-      {products.length ? (
-        <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {products.length ? (
+            <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-8 rounded-lg border border-border bg-card p-6 text-sm">
+              We don't have tyres in stock for the recorded sizes right now.
+            </p>
+          )}
         </div>
-      ) : (
-        <p className="mt-8 rounded-lg border border-border bg-card p-6 text-sm">
-          We don't have tyres in stock for the recorded sizes right now.
-        </p>
-      )}
-
-      </div>
       </section>
 
       <section className="container-page py-10 sm:py-14">
