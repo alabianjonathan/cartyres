@@ -139,7 +139,7 @@ function VehiclesIndex() {
                .filter((number) => number === 1 || number === pageCount || Math.abs(number - page) <= 1)
                .map((number, index, visible) => (
                  <span key={number} className="flex items-center gap-2">
-                   {index > 0 && number - visible[index - 1] > 1 ? <span className="px-1 text-muted-foreground">…</span> : null}
+                   {index > 0 && number - (visible[index - 1] ?? number) > 1 ? <span className="px-1 text-muted-foreground">…</span> : null}
                    <Button type="button" variant={page === number ? "default" : "outline"} size="icon" onClick={() => goToPage(number)} aria-label={`Page ${number}`} aria-current={page === number ? "page" : undefined}>{number}</Button>
                  </span>
                ))}
