@@ -54,8 +54,11 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     .filter((brand) => brand.products.length > 0)
     .map(({ products: _products, ...brand }) => brand);
   const preferredVehicles = [
-    "toyota-camry", "toyota-corolla", "toyota-rav4", "toyota-highlander",
-    "lexus-rx350", "honda-accord", "kia-sportage", "toyota-sienna",
+    "toyota-camry", "toyota-corolla", "toyota-rav4",
+    "lexus-rx350", "lexus-es",
+    "mercedes-benz-c-class", "mercedes-benz-e-class",
+    "honda-accord", "honda-cr-v",
+    "hyundai-sonata", "hyundai-tucson",
   ];
   const popularVehicles = (vehicleModels ?? [])
     .map((row) => {
