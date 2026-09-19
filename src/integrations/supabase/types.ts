@@ -54,6 +54,8 @@ export type Database = {
           description: string | null
           id: string
           image_key: string | null
+          image_source_url: string | null
+          image_url: string | null
           last_imported_at: string
           load_index: string | null
           name: string
@@ -80,6 +82,8 @@ export type Database = {
           description?: string | null
           id?: string
           image_key?: string | null
+          image_source_url?: string | null
+          image_url?: string | null
           last_imported_at?: string
           load_index?: string | null
           name: string
@@ -106,6 +110,8 @@ export type Database = {
           description?: string | null
           id?: string
           image_key?: string | null
+          image_source_url?: string | null
+          image_url?: string | null
           last_imported_at?: string
           load_index?: string | null
           name?: string
