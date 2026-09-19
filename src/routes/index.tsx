@@ -149,7 +149,7 @@ function Home() {
                 value={prompt}
                 onChange={(event) => setPrompt(event.target.value)}
                 onKeyDown={(event) => event.key === "Enter" && askAssistant()}
-                placeholder="I drive a 2020 Toyota Camry and have \u20a6250,000. What tyres should I buy?"
+                placeholder={"I drive a 2020 Toyota Camry and have \u20a6250,000. What tyres should I buy?"}
                 className="h-12 flex-1 rounded-lg border border-border bg-background px-4 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
               <button

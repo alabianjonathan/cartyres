@@ -85,7 +85,7 @@ function AssistantPage() {
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
           rows={3}
-          placeholder="I drive a 2020 Toyota Camry and have \u20a6250,000. What tyres should I buy?"
+          placeholder={"I drive a 2020 Toyota Camry and have \u20a6250,000. What tyres should I buy?"}
           className="w-full resize-none rounded-lg border border-border bg-background p-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         <div className="mt-4 eyebrow">Your car (helps a lot)</div>

@@ -11,9 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VehicleRouteImport } from './routes/$vehicle'
+import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as FitmentRouteImport } from './routes/fitment'
 import { Route as BrandsIndexRouteImport } from './routes/brands/index'
 import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
+import { Route as FindBudgetRouteImport } from './routes/find/budget'
+import { Route as FindVehicleRouteImport } from './routes/find/vehicle'
 import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
 import { Route as SizesIndexRouteImport } from './routes/sizes/index'
 import { Route as TyresIndexRouteImport } from './routes/tyres/index'
@@ -31,9 +35,19 @@ const VehicleRoute = VehicleRouteImport.update({
   path: '/$vehicle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CartRoute = CartRouteImport.update({
   id: '/cart',
   path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FitmentRoute = FitmentRouteImport.update({
+  id: '/fitment',
+  path: '/fitment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
@@ -44,6 +58,16 @@ const BrandsIndexRoute = BrandsIndexRouteImport.update({
 const BrandsBrandRoute = BrandsBrandRouteImport.update({
   id: '/brands/$brand',
   path: '/brands/$brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindBudgetRoute = FindBudgetRouteImport.update({
+  id: '/find/budget',
+  path: '/find/budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindVehicleRoute = FindVehicleRouteImport.update({
+  id: '/find/vehicle',
+  path: '/find/vehicle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
@@ -81,8 +105,12 @@ const ApiPublicImportCatalogueRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$vehicle': typeof VehicleRoute
+  '/assistant': typeof AssistantRoute
   '/cart': typeof CartRoute
+  '/fitment': typeof FitmentRoute
   '/brands/$brand': typeof BrandsBrandRoute
+  '/find/budget': typeof FindBudgetRoute
+  '/find/vehicle': typeof FindVehicleRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands/': typeof BrandsIndexRoute
@@ -94,8 +122,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$vehicle': typeof VehicleRoute
+  '/assistant': typeof AssistantRoute
   '/cart': typeof CartRoute
+  '/fitment': typeof FitmentRoute
   '/brands/$brand': typeof BrandsBrandRoute
+  '/find/budget': typeof FindBudgetRoute
+  '/find/vehicle': typeof FindVehicleRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands': typeof BrandsIndexRoute
@@ -108,8 +140,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$vehicle': typeof VehicleRoute
+  '/assistant': typeof AssistantRoute
   '/cart': typeof CartRoute
+  '/fitment': typeof FitmentRoute
   '/brands/$brand': typeof BrandsBrandRoute
+  '/find/budget': typeof FindBudgetRoute
+  '/find/vehicle': typeof FindVehicleRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands/': typeof BrandsIndexRoute
@@ -123,8 +159,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$vehicle'
+    | '/assistant'
     | '/cart'
+    | '/fitment'
     | '/brands/$brand'
+    | '/find/budget'
+    | '/find/vehicle'
     | '/products/$slug'
     | '/tyres/$size'
     | '/brands/'
@@ -136,8 +176,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$vehicle'
+    | '/assistant'
     | '/cart'
+    | '/fitment'
     | '/brands/$brand'
+    | '/find/budget'
+    | '/find/vehicle'
     | '/products/$slug'
     | '/tyres/$size'
     | '/brands'
@@ -149,8 +193,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$vehicle'
+    | '/assistant'
     | '/cart'
+    | '/fitment'
     | '/brands/$brand'
+    | '/find/budget'
+    | '/find/vehicle'
     | '/products/$slug'
     | '/tyres/$size'
     | '/brands/'
@@ -163,8 +211,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   VehicleRoute: typeof VehicleRoute
+  AssistantRoute: typeof AssistantRoute
   CartRoute: typeof CartRoute
+  FitmentRoute: typeof FitmentRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
+  FindBudgetRoute: typeof FindBudgetRoute
+  FindVehicleRoute: typeof FindVehicleRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   TyresSizeRoute: typeof TyresSizeRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
@@ -190,11 +242,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehicleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cart': {
       id: '/cart'
       path: '/cart'
       fullPath: '/cart'
       preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fitment': {
+      id: '/fitment'
+      path: '/fitment'
+      fullPath: '/fitment'
+      preLoaderRoute: typeof FitmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/brands/': {
@@ -209,6 +275,20 @@ declare module '@tanstack/react-router' {
       path: '/brands/$brand'
       fullPath: '/brands/$brand'
       preLoaderRoute: typeof BrandsBrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find/budget': {
+      id: '/find/budget'
+      path: '/find/budget'
+      fullPath: '/find/budget'
+      preLoaderRoute: typeof FindBudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find/vehicle': {
+      id: '/find/vehicle'
+      path: '/find/vehicle'
+      fullPath: '/find/vehicle'
+      preLoaderRoute: typeof FindVehicleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/$slug': {
@@ -259,8 +339,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   VehicleRoute: VehicleRoute,
+  AssistantRoute: AssistantRoute,
   CartRoute: CartRoute,
+  FitmentRoute: FitmentRoute,
   BrandsBrandRoute: BrandsBrandRoute,
+  FindBudgetRoute: FindBudgetRoute,
+  FindVehicleRoute: FindVehicleRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   TyresSizeRoute: TyresSizeRoute,
   BrandsIndexRoute: BrandsIndexRoute,
