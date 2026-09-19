@@ -9,9 +9,9 @@ export function ProductCard({ product, note }: { product: ProductRow; note?: str
     <Link
       to="/products/$slug"
       params={{ slug: product.slug }}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-sm border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
     >
-      <div className="flex items-center justify-center bg-muted/40 p-4">
+      <div className="relative flex items-center justify-center bg-muted/50 p-4 after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform group-hover:after:scale-x-100">
         <img
           src={productImage(product.image_key, product.tier)}
           alt={`${product.brand.name} ${product.size.display_name} tyre`}
@@ -25,7 +25,7 @@ export function ProductCard({ product, note }: { product: ProductRow; note?: str
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="text-sm font-semibold">{product.brand.name}</div>
-            <div className="font-display text-lg font-bold">{product.size.display_name}</div>
+            <div className="font-display text-lg uppercase">{product.size.display_name}</div>
           </div>
           <TierBadge tier={product.tier} />
         </div>

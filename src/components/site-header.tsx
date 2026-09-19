@@ -17,22 +17,19 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="container-page flex h-16 items-center gap-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[11px] font-black text-primary-foreground">
-            CT
-          </span>
-          CarTyres<span className="text-primary">.ng</span>
+    <header className="sticky top-0 z-40 border-b border-border/30 bg-ink text-ink-foreground">
+      <div className="container-page flex h-[4.5rem] items-center gap-4">
+        <Link to="/" className="flex items-center font-display text-xl uppercase sm:text-2xl">
+          <span className="text-primary">Car</span>Tyres<span className="text-primary">.ng</span>
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-6 md:flex">
+        <nav className="ml-8 hidden items-center gap-7 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
+              className="text-xs font-bold uppercase text-ink-foreground/60 transition-colors hover:text-primary"
+              activeProps={{ className: "text-primary" }}
             >
               {item.label}
             </Link>
@@ -44,7 +41,7 @@ export function SiteHeader() {
             <Link
               to="/$vehicle"
               params={{ vehicle: `${vehicle.makeSlug}-${vehicle.modelSlug}-tyres` }}
-              className="hidden rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground sm:block"
+              className="hidden border border-ink-foreground/20 px-3 py-1.5 text-xs font-semibold text-ink-foreground/70 transition-colors hover:border-primary hover:text-primary sm:block"
             >
               My car: {vehicle.makeName} {vehicle.modelName}
             </Link>
@@ -52,7 +49,7 @@ export function SiteHeader() {
 
           <Link
             to="/cart"
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-border"
+            className="relative inline-flex h-10 w-10 items-center justify-center border border-ink-foreground/20 transition-colors hover:border-primary hover:text-primary"
             aria-label="Cart"
           >
             <ShoppingCart className="h-4 w-4" />
@@ -66,7 +63,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center border border-ink-foreground/20 lg:hidden"
             aria-label="Menu"
             aria-expanded={open}
           >
@@ -75,15 +72,15 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className={cn("border-t border-border md:hidden", open ? "block" : "hidden")}>
+      <div className={cn("border-t border-ink-foreground/10 lg:hidden", open ? "block" : "hidden")}>
         <nav className="container-page flex flex-col py-2">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               onClick={() => setOpen(false)}
-              className="py-2.5 text-sm font-medium text-muted-foreground"
-              activeProps={{ className: "text-foreground" }}
+              className="py-2.5 text-sm font-medium text-ink-foreground/65"
+              activeProps={{ className: "text-primary" }}
             >
               {item.label}
             </Link>
