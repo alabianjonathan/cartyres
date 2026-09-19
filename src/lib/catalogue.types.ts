@@ -44,7 +44,13 @@ export type BrandDirectoryRow = BrandRow & {
 export type MakeRow = {
   slug: string;
   name: string;
-  models: { slug: string; name: string }[];
+  models: {
+    slug: string;
+    name: string;
+    yearFrom: number | null;
+    yearTo: number | null;
+    sizes: Array<SizeRow & { isStandard: boolean }>;
+  }[];
 };
 
 export const PRODUCT_SELECT =
