@@ -150,11 +150,15 @@ export const recommendTyres = createServerFn({ method: "POST" })
     }));
 
     const context = [
-      data.makeSlug && data.modelSlug ? `Vehicle: ${data.makeSlug} ${data.modelSlug}` : null,
-      data.sizeSlug ? `Tyre size slug: ${data.sizeSlug}` : null,
-      data.budgetTotal ? `Total budget: NGN ${data.budgetTotal} for ${data.quantity} tyres` : null,
-      data.priorities?.length ? `Priorities: ${data.priorities.join(", ")}` : null,
-      `Shopper said: ${data.prompt || "(no message)"}`,
+      enriched.makeSlug && enriched.modelSlug
+        ? `Vehicle: ${enriched.makeSlug} ${enriched.modelSlug} (the candidate sizes below are already filtered to sizes recorded for this car)`
+        : "Vehicle: not identified. The candidates are not filtered to any car, so tell the shopper to confirm their tyre size.",
+      enriched.sizeSlug ? `Tyre size: ${enriched.sizeSlug}` : null,
+      enriched.budgetTotal
+        ? `Total budget: NGN ${enriched.budgetTotal} for ${enriched.quantity} tyres`
+        : null,
+      enriched.priorities?.length ? `Priorities: ${enriched.priorities.join(", ")}` : null,
+      `Shopper said: ${enriched.prompt || "(no message)"}`,
       `CANDIDATES: ${JSON.stringify(candidates)}`,
     ]
       .filter(Boolean)
