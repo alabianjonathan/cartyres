@@ -5,7 +5,7 @@ type Props = {
   makes: MakeRow[];
   makeSlug: string;
   modelSlug: string;
-  year?: string;
+  year?: string | undefined;
   onChange: (next: { makeSlug: string; modelSlug: string; year?: string | undefined }) => void;
   withYear?: boolean;
 };

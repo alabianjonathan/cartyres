@@ -1,0 +1,92 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { getSizePage } from "@/lib/catalogue.functions";
+import { ProductCard } from "@/components/product-card";
+import { naira } from "@/lib/format";
+
+export const Route = createFileRoute("/tyres/$size")({
+  loader: async ({ params }) => {
+    const data = await getSizePage({ data: { slug: params.size } });
+    if (!data) throw notFound();
+    return data;
+  },
+  head: ({ loaderData }) => {
+    const size = loaderData?.size.display_name ?? "Tyre size";
+    const from = loaderData?.products?.[0]?.price_min;
+    const description = `Buy ${size} tyres in Nigeria${
+      from ? ` from ${naira(from)} per tyre` : ""
+    }. Compare brands, prices and fitting vehicles.`;
+    return {
+      meta: [
+        { title: `${size} Tyres in Nigeria | Prices & Brands | CarTyres.ng` },
+        { name: "description", content: description },
+        { property: "og:title", content: `${size} tyres in Nigeria` },
+        { property: "og:description", content: description },
+      ],
+    };
+  },
+  component: SizePage,
+});
+
+function SizePage() {
+  const { size, products, vehicles } = Route.useLoaderData();
+  const cheapest = products[0];
+
+  return (
+    <div className="container-page py-10">
+      <nav className="text-xs text-muted-foreground">
+        <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
+        <Link to="/sizes" className="hover:text-foreground">Sizes</Link> / {size.display_name}
+      </nav>
+
+      <h1 className="mt-2 font-display text-3xl font-extrabold">
+        {size.display_name} tyres
+      </h1>
+      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+        {products.length} tyres in stock in this size
+        {cheapest ? `, from ${naira(cheapest.price_min)} per tyre` : ""}. Width {size.width}mm,
+        profile {size.aspect_ratio}, rim {size.rim_diameter} inches.
+      </p>
+
+      {products.length ? (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      ) : (
+        <p className="mt-8 rounded-xl border border-border bg-muted/40 p-6 text-sm">
+          We don't currently stock this size.
+        </p>
+      )}
+
+      {vehicles.length ? (
+        <section className="mt-12">
+          <h2 className="font-display text-xl font-bold">Cars that use {size.display_name}</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {vehicles.map((vehicle) => (
+              <Link
+                key={`${vehicle.makeSlug}-${vehicle.modelSlug}`}
+                to="/$vehicle"
+                params={{ vehicle: `${vehicle.makeSlug}-${vehicle.modelSlug}-tyres` }}
+                className="rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary"
+              >
+                {vehicle.makeName} {vehicle.modelName}
+                {vehicle.isStandard ? " (standard)" : ""}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="mt-12 rounded-xl border border-border bg-muted/30 p-6">
+        <h2 className="font-display text-lg font-bold">Reading the size {size.display_name}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {size.width} is the tread width in millimetres. {size.aspect_ratio} is the sidewall height
+          as a percentage of that width. R{size.rim_diameter} means it fits a {size.rim_diameter}
+          -inch rim. Your car's correct size is printed on the tyre sidewall and usually on a sticker
+          inside the driver's door frame.
+        </p>
+      </section>
+    </div>
+  );
+}
