@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import type { MakeRow, SizeRow } from "@/lib/catalogue.types";
 import { useStore } from "@/lib/store";
+import { useMakeModels } from "@/lib/use-make-models";
 
 type FinderData = { makes: MakeRow[]; sizes: SizeRow[] };
 
@@ -39,7 +40,8 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
   const [error, setError] = useState("");
 
   const make = data.makes.find((item) => item.slug === selection.makeSlug);
-  const model = make?.models.find((item) => item.slug === selection.modelSlug);
+  const { models, loading } = useMakeModels(selection.makeSlug);
+  const model = models.find((item) => item.slug === selection.modelSlug);
   const years = useMemo(() => {
     if (!model) return [];
     const earliest = model.yearFrom ?? 1990;
