@@ -221,6 +221,69 @@ export type Database = {
           },
         ]
       }
+      vehicle_fitment_variants: {
+        Row: {
+          axle_position: string
+          created_at: string
+          id: string
+          market: string | null
+          model_id: string
+          size_id: string
+          source_label: string
+          source_quote: string | null
+          source_url: string
+          trim: string | null
+          verified_at: string
+          year_from: number | null
+          year_to: number | null
+        }
+        Insert: {
+          axle_position?: string
+          created_at?: string
+          id?: string
+          market?: string | null
+          model_id: string
+          size_id: string
+          source_label: string
+          source_quote?: string | null
+          source_url: string
+          trim?: string | null
+          verified_at?: string
+          year_from?: number | null
+          year_to?: number | null
+        }
+        Update: {
+          axle_position?: string
+          created_at?: string
+          id?: string
+          market?: string | null
+          model_id?: string
+          size_id?: string
+          source_label?: string
+          source_quote?: string | null
+          source_url?: string
+          trim?: string | null
+          verified_at?: string
+          year_from?: number | null
+          year_to?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_fitment_variants_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_models"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_fitment_variants_size_id_fkey"
+            columns: ["size_id"]
+            isOneToOne: false
+            referencedRelation: "tyre_sizes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vehicle_makes: {
         Row: {
           id: string
