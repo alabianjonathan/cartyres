@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
 import { publicDb } from "./supabase-public.server";
 import { PRODUCT_SELECT, type BrandDirectoryRow, type BrandRow, type MakeRow, type ProductRow, type SizeRow } from "./catalogue.types";
 
@@ -8,16 +9,33 @@ const str = (value: unknown, fallback = "") =>
 export const getFinderData = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
   const [{ data: makes }, { data: sizes }] = await Promise.all([
-    db.from("vehicle_makes").select("slug,name,vehicle_models(slug,name)").order("name"),
+    db.from("vehicle_makes").select("slug,name,vehicle_models(slug,name,year_from,year_to,vehicle_fitment(is_standard,tyre_sizes(id,display_name,slug,width,aspect_ratio,rim_diameter)))").order("name"),
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
   ]);
 
   const makeList: MakeRow[] = (makes ?? []).map((m) => ({
     slug: m.slug,
     name: m.name,
-    models: ((m as unknown as { vehicle_models: { slug: string; name: string }[] }).vehicle_models ?? []).sort(
-      (a, b) => a.name.localeCompare(b.name),
-    ),
+    models: ((m as unknown as {
+      vehicle_models: Array<{
+        slug: string;
+        name: string;
+        year_from: number | null;
+        year_to: number | null;
+        vehicle_fitment: Array<{ is_standard: boolean; tyre_sizes: SizeRow }>;
+      }>;
+    }).vehicle_models ?? [])
+      .map((model) => ({
+        slug: model.slug,
+        name: model.name,
+        yearFrom: model.year_from,
+        yearTo: model.year_to,
+        sizes: (model.vehicle_fitment ?? []).map((fitment) => ({
+          ...fitment.tyre_sizes,
+          isStandard: fitment.is_standard,
+        })),
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
   }));
 
   return { makes: makeList, sizes: (sizes ?? []) as SizeRow[] };
@@ -74,13 +92,13 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export type ProductFilters = {
-  sizeSlug?: string;
-  brandSlugs?: string[];
-  tiers?: string[];
-  maxPrice?: number;
-  minPrice?: number;
-  tags?: string[];
-  sort?: "price-asc" | "price-desc" | "brand";
+  sizeSlug?: string | undefined;
+  brandSlugs?: string[] | undefined;
+  tiers?: string[] | undefined;
+  maxPrice?: number | undefined;
+  minPrice?: number | undefined;
+  tags?: string[] | undefined;
+  sort?: "price-asc" | "price-desc" | "brand" | undefined;
 };
 
 async function queryProducts(filters: ProductFilters) {
@@ -113,7 +131,15 @@ async function queryProducts(filters: ProductFilters) {
 }
 
 export const listProducts = createServerFn({ method: "GET" })
-  .inputValidator((data: ProductFilters) => data ?? {})
+  .inputValidator((data: ProductFilters) => z.object({
+    sizeSlug: z.string().trim().regex(/^[a-z0-9-]+$/).max(80).optional(),
+    brandSlugs: z.array(z.string().trim().regex(/^[a-z0-9-]+$/).max(80)).max(100).optional(),
+    tiers: z.array(z.string().trim().max(40)).max(20).optional(),
+    maxPrice: z.number().int().nonnegative().max(100000000).optional(),
+    minPrice: z.number().int().nonnegative().max(100000000).optional(),
+    tags: z.array(z.string().trim().max(80)).max(50).optional(),
+    sort: z.enum(["price-asc", "price-desc", "brand"]).optional(),
+  }).parse(data ?? {}))
   .handler(async ({ data }) => queryProducts(data));
 
 export const getProduct = createServerFn({ method: "GET" })

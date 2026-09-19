@@ -5,6 +5,8 @@ import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/branding/cartyres-logo-primary.png.asset.json";
+import { GuidedTyreFinder } from "@/components/guided-tyre-finder";
+import type { MakeRow, SizeRow } from "@/lib/catalogue.types";
 
 const NAV = [
   { to: "/tyres", label: "Shop tyres" },
@@ -13,7 +15,7 @@ const NAV = [
   { to: "/assistant", label: "Help" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ finderData }: { finderData: { makes: MakeRow[]; sizes: SizeRow[] } }) {
   const { cartCount, vehicle, hydrated } = useStore();
   const [open, setOpen] = useState(false);
 
@@ -53,6 +55,8 @@ export function SiteHeader() {
               My car: {vehicle.makeName} {vehicle.modelName}
             </Link>
           ) : null}
+
+          <GuidedTyreFinder data={finderData} />
 
           <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex">
             <Link to="/assistant" aria-label="Search with the tyre assistant"><Search /></Link>
