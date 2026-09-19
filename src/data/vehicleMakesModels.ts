@@ -53,6 +53,7 @@ export interface ModelEntry {
 }
 
 export interface MakeEntry {
+  note?: string;
   make: string;
   aliases?: string[];
   origin: string;
@@ -340,6 +341,42 @@ export const VEHICLE_DIRECTORY: MakeEntry[] = [
   // ---------------- OTHER ----------------
   { make: "Proton", origin: "Malaysia", models: [
     { name: "Saga" }, { name: "X50" }, { name: "X70" },
+  ]},
+
+  { make: "Soueast", origin: "China", chinese: true, models: [
+    { name: "DX3" }, { name: "DX7" }, { name: "S07" },
+  ]},
+  { make: "Kaiyi", origin: "China", chinese: true, models: [
+    { name: "X3" }, { name: "X7" }, { name: "Shiyue" },
+  ]},
+  { make: "Brilliance", origin: "China", chinese: true, note: "brand largely wound down; units still circulate used", models: [
+    { name: "V5", legacyCommonInNG: true }, { name: "H230", legacyCommonInNG: true },
+  ]},
+  { make: "Landwind", origin: "China", chinese: true, models: [
+    { name: "X7" }, { name: "X8" },
+  ]},
+  { make: "Baojun (SGMW)", aliases: ["Baojun"], origin: "China", chinese: true, models: [
+    { name: "510" }, { name: "530" }, { name: "730" },
+  ]},
+  { make: "Skywell", origin: "China", chinese: true, models: [
+    { name: "ET5" },
+  ]},
+  { make: "Aiways", origin: "China", chinese: true, models: [
+    { name: "U5" },
+  ]},
+
+  // ---------------- ADDITIONAL / OTHER ----------------
+  { make: "Daewoo", origin: "South Korea", note: "brand discontinued globally but vehicles remain very common used imports in Nigeria", models: [
+    { name: "Lacetti", legacyCommonInNG: true }, { name: "Nubira", legacyCommonInNG: true }, { name: "Matiz", legacyCommonInNG: true },
+  ]},
+  { make: "Saab", origin: "Sweden", note: "brand discontinued", models: [
+    { name: "9-3", legacyCommonInNG: true }, { name: "9-5", legacyCommonInNG: true },
+  ]},
+  { make: "Infiniti", origin: "Japan", models: [
+    { name: "Q50" }, { name: "Q60" }, { name: "QX50" }, { name: "QX60" }, { name: "QX80" }, { name: "FX35", legacyCommonInNG: true },
+  ]},
+  { make: "Acura", origin: "Japan", models: [
+    { name: "TLX" }, { name: "RDX" }, { name: "MDX" }, { name: "ILX" },
   ]},
 ];
 
