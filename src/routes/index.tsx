@@ -10,6 +10,7 @@ import { SizePicker } from "@/components/size-picker";
 import { ProductCard } from "@/components/product-card";
 import { useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
+import type { ProductRow } from "@/lib/catalogue.types";
 import heroImage from "@/assets/car-tyres-hero.jpg";
 
 export const Route = createFileRoute("/")({
@@ -143,7 +144,7 @@ function Home() {
   );
 }
 
-function ProductSection({ title, subtitle, products }: { title: string; subtitle: string; products: ReturnType<typeof Route.useLoaderData>["newProducts"] }) {
+function ProductSection({ title, subtitle, products }: { title: string; subtitle: string; products: ProductRow[] }) {
   return (
     <section className="container-page py-12 sm:py-16">
       <div className="flex items-end justify-between gap-4"><div><h2 className="font-display text-2xl sm:text-3xl">{title}</h2><p className="mt-1 text-sm text-muted-foreground">{subtitle}</p></div><Link to="/tyres" className="text-sm font-bold text-primary">View all tyres <ArrowRight className="inline h-4 w-4" /></Link></div>
