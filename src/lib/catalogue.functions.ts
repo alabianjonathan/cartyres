@@ -349,6 +349,56 @@ export const listVehiclePages = createServerFn({ method: "GET" }).handler(async 
   });
 });
 
+export const getVehicleMakePage = createServerFn({ method: "GET" })
+  .inputValidator((data: { makeSlug: string }) => ({
+    makeSlug: z.string().trim().regex(/^[a-z0-9-]+$/).max(80).parse(data?.makeSlug),
+  }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const { data: make } = await db
+      .from("vehicle_makes")
+      .select("id,slug,name")
+      .eq("slug", data.makeSlug)
+      .maybeSingle();
+    if (!make) return null;
+
+    const rows: unknown[] = [];
+    const pageSize = 1000;
+    for (let from = 0; ; from += pageSize) {
+      const { data: models } = await db
+        .from("vehicle_models")
+        .select("slug,name,year_from,year_to,vehicle_fitment(is_standard,tyre_sizes(display_name,slug))")
+        .eq("make_id", make.id)
+        .order("name")
+        .range(from, from + pageSize - 1);
+      rows.push(...(models ?? []));
+      if (!models || models.length < pageSize) break;
+    }
+
+    const models = rows.map((row) => {
+      const typed = row as {
+        slug: string;
+        name: string;
+        year_from: number | null;
+        year_to: number | null;
+        vehicle_fitment: { is_standard: boolean; tyre_sizes: { display_name: string; slug: string } }[];
+      };
+      return {
+        slug: typed.slug,
+        name: typed.name,
+        yearFrom: typed.year_from,
+        yearTo: typed.year_to,
+        sizes: (typed.vehicle_fitment ?? []).map((item) => ({
+          displayName: item.tyre_sizes.display_name,
+          slug: item.tyre_sizes.slug,
+          isStandard: item.is_standard,
+        })),
+      };
+    });
+
+    return { make: { slug: make.slug, name: make.name }, models };
+  });
+
 /**
  * Fitment check. Only ever answers from recorded fitment data — an unknown
  * combination is reported as "needs confirmation", never guessed.
