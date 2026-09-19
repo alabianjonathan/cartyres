@@ -60,7 +60,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
 
   const submit = () => {
     const selectedMake = data.makes.find((item) => item.slug === selection.makeSlug);
-    const selectedModel = selectedMake?.models.find((item) => item.slug === selection.modelSlug);
+    const selectedModel = models.find((item) => item.slug === selection.modelSlug);
     const selectedSize = selectedModel?.sizes.find((item) => item.slug === selection.sizeSlug);
     const validYear = years.length === 0 || years.includes(selection.year);
 
@@ -121,11 +121,11 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
               aria-label="Car model"
               className={selectClass}
               value={selection.modelSlug}
-              disabled={!make}
+              disabled={!make || loading}
               onChange={(event) => update({ modelSlug: event.target.value, year: "", sizeSlug: "" })}
             >
-              <option value="">{make ? "Select model" : "Select make first"}</option>
-              {(make?.models ?? []).map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+              <option value="">{!make ? "Select make first" : loading ? "Loading models…" : "Select model"}</option>
+              {models.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
             </select>
           </FinderField>
 
