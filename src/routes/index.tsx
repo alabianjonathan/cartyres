@@ -157,12 +157,12 @@ function Home() {
       <section className="border-b border-border bg-card">
         <div className="container-page grid grid-cols-2 divide-x divide-border md:grid-cols-4">
           {[
-            ["Verified fitment", "Matched to your vehicle", ShieldCheck],
-            ["Real stock", "Only listed tyres shown", BadgeCheck],
-            ["Nationwide orders", "Request delivery anywhere", Truck],
-            ["Smart guidance", "Recommendations from stock", Sparkles],
-          ].map(([title, body, Icon]) => (
-            <div key={String(title)} className="flex min-h-28 items-center gap-3 px-4 py-5 sm:px-6">
+            { title: "Verified fitment", body: "Matched to your vehicle", Icon: ShieldCheck },
+            { title: "Real stock", body: "Only listed tyres shown", Icon: BadgeCheck },
+            { title: "Nationwide orders", body: "Request delivery anywhere", Icon: Truck },
+            { title: "Smart guidance", body: "Recommendations from stock", Icon: Sparkles },
+          ].map(({ title, body, Icon }) => (
+            <div key={title} className="flex min-h-28 items-center gap-3 px-4 py-5 sm:px-6">
               <Icon className="h-5 w-5 text-primary" />
               <div><div className="font-display text-xs uppercase sm:text-sm">{title}</div><p className="text-xs text-muted-foreground">{body}</p></div>
             </div>
@@ -172,11 +172,11 @@ function Home() {
 
       <section className="container-page py-14 sm:py-20">
         <div className="grid overflow-hidden border border-border bg-ink text-ink-foreground md:grid-cols-2">
-          <Link to="/tyres" search={{ tiers: "Premium,Mid-range,Budget" }} className="group relative min-h-72 overflow-hidden border-b border-ink-foreground/15 p-7 md:border-b-0 md:border-r">
+          <Link to="/tyres" className="group relative min-h-72 overflow-hidden border-b border-ink-foreground/15 p-7 md:border-b-0 md:border-r">
             <div className="relative z-10 max-w-sm"><div className="text-xs font-bold uppercase text-primary">Factory fresh</div><h2 className="mt-3 font-display text-3xl uppercase sm:text-4xl">Brand-new tyres</h2><p className="mt-3 text-ink-foreground/60">Fresh tread, full service life and options across premium, mid-range and budget tiers.</p><div className="mt-8 inline-flex items-center gap-2 text-sm font-bold uppercase text-primary">Shop brand new <ArrowRight className="h-4 w-4" /></div></div>
             <div className="absolute -bottom-14 -right-10 h-56 w-56 rounded-full border-[44px] border-ink-foreground/10 transition-transform group-hover:-rotate-12" />
           </Link>
-          <Link to="/tyres" search={{ tiers: "Tokunbo" }} className="group relative min-h-72 overflow-hidden p-7">
+          <Link to="/tyres" className="group relative min-h-72 overflow-hidden p-7">
             <div className="relative z-10 max-w-sm"><div className="text-xs font-bold uppercase text-primary">Quality inspected</div><h2 className="mt-3 font-display text-3xl uppercase sm:text-4xl">Tokunbo tyres</h2><p className="mt-3 text-ink-foreground/60">Lower-cost tyre options for drivers who need practical value from available stock.</p><div className="mt-8 inline-flex items-center gap-2 text-sm font-bold uppercase text-primary">Shop Tokunbo <ArrowRight className="h-4 w-4" /></div></div>
             <div className="absolute -bottom-14 -right-10 h-56 w-56 rounded-full border-[44px] border-primary/25 transition-transform group-hover:rotate-12" />
           </Link>
@@ -228,7 +228,7 @@ function Home() {
 
       <section className="bg-ink py-14 text-ink-foreground sm:py-20">
         <div className="container-page">
-          <div className="flex items-end justify-between gap-4"><div><div className="eyebrow text-primary">Inspected value</div><h2 className="mt-2 font-display text-2xl uppercase sm:text-3xl">Tokunbo tyres</h2></div><Link to="/tyres" search={{ tiers: "Tokunbo" }} className="text-sm font-bold uppercase text-primary">View all</Link></div>
+          <div className="flex items-end justify-between gap-4"><div><div className="eyebrow text-primary">Inspected value</div><h2 className="mt-2 font-display text-2xl uppercase sm:text-3xl">Tokunbo tyres</h2></div><Link to="/tyres" className="text-sm font-bold uppercase text-primary">View all</Link></div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{tokunboProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>
         </div>
       </section>
