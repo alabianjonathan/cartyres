@@ -1,5 +1,5 @@
-import { useMemo } from "react";
 import type { MakeRow } from "@/lib/catalogue.types";
+import { useMakeModels } from "@/lib/use-make-models";
 
 type Props = {
   makes: MakeRow[];
