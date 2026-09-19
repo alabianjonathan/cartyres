@@ -63,7 +63,10 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
     db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("price_min").limit(5),
     db.from("products").select(PRODUCT_SELECT).eq("tier", "Tokunbo").order("price_min").limit(5),
-    db.from("vehicle_models").select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))"),
+    db
+      .from("vehicle_models")
+      .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug,rim_diameter,width))")
+      .in("slug", ["camry", "corolla", "rav4", "rx", "c-class", "accord", "cr-v", "sonata"]),
   ]);
   const stockedBrands = (brands ?? [])
     .filter((brand) => brand.products.length > 0)
