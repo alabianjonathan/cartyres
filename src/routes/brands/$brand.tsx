@@ -166,7 +166,7 @@ function QuickFact({ Icon, label, value }: { Icon: typeof Globe2; label: string;
 
 function BrandStrength({ index, text }: { index: number; text: string }) {
   const icons = [ShieldCheck, Car, History];
-  const Icon = icons[index % icons.length];
+  const Icon = icons[index % icons.length] ?? ShieldCheck;
   return <div className="rounded-lg border border-border bg-card p-5"><Icon className="h-6 w-6 text-primary" /><div className="mt-4 font-display text-sm font-bold">{text}</div><p className="mt-2 text-xs leading-5 text-muted-foreground">A recognised area of focus within the wider {text.toLowerCase()} category.</p></div>;
 }
 
