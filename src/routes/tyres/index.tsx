@@ -25,6 +25,8 @@ export const Route = createFileRoute("/tyres/")({
         property: "og:description",
         content: "Filter tyres by brand, size, tier and budget and see real naira prices.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: TyresIndex,

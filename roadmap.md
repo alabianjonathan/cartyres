@@ -25,3 +25,6 @@
 - [x] Verify make-to-model browsing and pagination on desktop and mobile
 - [x] Prioritize brand-new tyres across catalogue and recommendation results
 - [x] Keep Tokunbo visible as a clearly labelled lower-cost alternative
+- [x] Audit core SEO metadata, crawler access, and public search pages
+- [x] Expand the sitemap to cover all products, sizes, brands, car makes, and car models
+- [x] Add complete social-card metadata to every public content route

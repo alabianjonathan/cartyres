@@ -16,6 +16,8 @@ export const Route = createFileRoute("/find/vehicle")({
       },
       { property: "og:title", content: "Find tyres for my car | CarTyres.ng" },
       { property: "og:description", content: "Pick your car and see the tyres that fit it." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: FindByVehicle,

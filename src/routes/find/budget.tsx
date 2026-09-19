@@ -30,6 +30,8 @@ export const Route = createFileRoute("/find/budget")({
       },
       { property: "og:title", content: "Shop tyres by budget | CarTyres.ng" },
       { property: "og:description", content: "See what your naira budget actually buys." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: BudgetFinder,

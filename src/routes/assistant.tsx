@@ -32,6 +32,8 @@ export const Route = createFileRoute("/assistant")({
       },
       { property: "og:title", content: "Ask the tyre assistant | CarTyres.ng" },
       { property: "og:description", content: "Tyre advice based only on real stock and real prices." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AssistantPage,

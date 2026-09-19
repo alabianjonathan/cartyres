@@ -21,6 +21,8 @@ export const Route = createFileRoute("/tyres/$size")({
         { name: "description", content: description },
         { property: "og:title", content: `${size} tyres in Nigeria` },
         { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },

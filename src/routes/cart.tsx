@@ -11,6 +11,8 @@ export const Route = createFileRoute("/cart")({
       { name: "description", content: "Review the tyres you picked and see the estimated total in naira." },
       { property: "og:title", content: "Your tyre cart | CarTyres.ng" },
       { property: "og:description", content: "Review your selected tyres before ordering." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CartPage,
