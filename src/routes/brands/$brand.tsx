@@ -58,7 +58,7 @@ function BrandPage() {
                 {brand.tier ? <TierBadge tier={brand.tier} /> : null}
               </div>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
-                {brand.description ?? `Explore the ${brand.name} tyres currently listed in our catalogue.`}
+                {brand.description ?? (products.length ? `Explore the ${brand.name} tyres currently listed in our catalogue.` : `${brand.name} is part of our tyre brand directory. Verified products will appear here when available.`)}
               </p>
               <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 {brand.origin ? <span><strong className="text-foreground">Origin:</strong> {brand.origin}</span> : null}
@@ -74,7 +74,7 @@ function BrandPage() {
         <div className="grid gap-8 lg:grid-cols-[1fr_19rem]">
           <div>
             <div className="eyebrow text-primary">About the brand</div>
-            <h2 className="mt-2 font-display text-2xl">Why choose {brand.name}?</h2>
+            <h2 className="mt-2 font-display text-2xl">{products.length || brand.description ? `Why choose ${brand.name}?` : `About ${brand.name}`}</h2>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
               {brand.description ?? `${brand.name} is included in our tyre brand directory.`} {products.length ? "Every option shown below comes directly from our verified catalogue, so you can compare sizes and current price ranges without guesswork." : "We do not have a verified product listing for this brand yet. We will show sizes and prices here when confirmed stock is added."}
             </p>
