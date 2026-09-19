@@ -2,6 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getVehiclePage, listVehiclePages } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
+import { ArrowRight, BadgeCheck, Car, Headphones, ShieldCheck, Truck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import heroImage from "@/assets/car-tyres-hero.jpg";
 
 /**
  * SEO landing page for /{make}-{model}-tyres. The slug is resolved against
@@ -35,6 +38,8 @@ export const Route = createFileRoute("/$vehicle")({
         { name: "description", content: description },
         { property: "og:title", content: `${name} tyres in Nigeria` },
         { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -46,56 +51,81 @@ function VehiclePage() {
   const standard = sizes.find((size) => size.isStandard);
 
   return (
-    <div className="container-page py-10">
+    <div>
+      <section className="overflow-hidden border-b border-border bg-card">
+      <div className="container-page pt-6">
       <nav className="text-xs text-muted-foreground">
         <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
         <Link to="/vehicles" className="hover:text-foreground">Cars</Link> / {make.name} {model.name}
       </nav>
 
-      <h1 className="mt-2 font-display text-3xl font-extrabold">
+      </div>
+      <div className="container-page grid min-h-[390px] items-center gap-6 py-8 lg:grid-cols-[0.9fr_1.1fr] lg:py-10">
+      <div className="relative z-10">
+      <div className="eyebrow text-primary">Tyres by car</div>
+      <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-5xl">
         {make.name} {model.name} tyres
       </h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+      <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
         {standard
           ? `The standard size we have recorded for the ${make.name} ${model.name} is ${standard.display_name}.`
           : `We have ${sizes.length} tyre size${sizes.length === 1 ? "" : "s"} recorded for the ${make.name} ${model.name}.`}{" "}
         Always confirm against your own sidewall or door frame sticker, since trims differ.
       </p>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {sizes.map((size) => (
-          <Link
-            key={size.slug}
-            to="/tyres/$size"
-            params={{ size: size.slug }}
-            className="rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary"
-          >
-            {size.display_name}
-            {size.isStandard ? " \u00b7 standard" : ""}
-          </Link>
-        ))}
+       <div className="mt-7 grid grid-cols-2 gap-4 text-xs sm:grid-cols-4">
+         {[{ Icon: Car, label: "Recorded fitment" }, { Icon: ShieldCheck, label: "Trusted brands" }, { Icon: Truck, label: "Delivery request" }, { Icon: Headphones, label: "Expert support" }].map(({ Icon, label }) => <div key={label} className="flex items-center gap-2 font-semibold"><Icon className="h-5 w-5 shrink-0 text-primary" />{label}</div>)}
+       </div>
       </div>
+      <div className="relative min-h-64 self-stretch lg:min-h-[340px]"><img src={heroImage} alt="Modern car beside a set of tyres" width={1536} height={1024} className="absolute inset-0 h-full w-full object-contain" /></div>
+      </div>
+      </section>
 
-      {products.length ? (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+      <section className="container-page grid gap-8 py-10 lg:grid-cols-[1fr_1.05fr] lg:py-14">
+        <div>
+          <div className="eyebrow text-primary">Fitment overview</div>
+          <h2 className="mt-2 font-display text-2xl">About {make.name} {model.name} tyre sizes</h2>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">Our catalogue currently records {sizes.length} tyre size{sizes.length === 1 ? "" : "s"} for this model. Different trims and production years may use different wheels, so check the markings on your fitted tyre before buying.</p>
+          <div className="mt-6 flex items-center gap-3 text-sm font-semibold"><BadgeCheck className="h-5 w-5 text-primary" />Matched only from recorded catalogue fitment</div>
         </div>
-      ) : (
-        <p className="mt-8 rounded-xl border border-border bg-muted/40 p-6 text-sm">
-          We don't have tyres in stock for the recorded sizes right now.
-        </p>
-      )}
+        <div className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">
+          <h2 className="font-display text-lg">Recorded tyre sizes</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {sizes.map((size) => <Link key={size.slug} to="/tyres/$size" params={{ size: size.slug }} className={`flex min-h-12 items-center justify-center rounded-md border px-3 text-center text-sm font-bold transition hover:border-primary ${size.isStandard ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}>{size.display_name}</Link>)}
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">Highlighted size is recorded as standard. Confirm your exact trim before ordering.</p>
+        </div>
+      </section>
 
-      <section className="mt-12 rounded-xl border border-border bg-muted/30 p-6">
+      <section className="border-y border-border bg-muted/35 py-10 sm:py-14">
+        <div className="container-page">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><div className="eyebrow text-primary">Available catalogue</div><h2 className="mt-2 font-display text-2xl">Tyres for {make.name} {model.name}</h2><p className="mt-1 text-sm text-muted-foreground">Showing {products.length} tyre option{products.length === 1 ? "" : "s"} across all recorded sizes.</p></div><Button asChild variant="outline"><Link to="/fitment">Check another tyre <ArrowRight /></Link></Button></div>
+
+          {products.length ? (
+            <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-8 rounded-lg border border-border bg-card p-6 text-sm">
+              We don't have tyres in stock for the recorded sizes right now.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="container-page py-10 sm:py-14">
+      <div className="rounded-lg bg-ink p-6 text-ink-foreground sm:flex sm:items-center sm:justify-between sm:p-8">
+        <div>
         <h2 className="font-display text-lg font-bold">
-          How many tyres does a {make.name} {model.name} need?
+          Not sure which tyre is right for your {model.name}?
         </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          A full set is four. Replacing in pairs on the same axle is acceptable; mixing a new tyre
-          with a badly worn one on the same axle is not.
+        <p className="mt-2 max-w-2xl text-sm text-ink-foreground/65">
+          Tell our tyre assistant your budget and driving needs. Recommendations stay within our listed catalogue.
         </p>
+        </div>
+        <Button asChild className="mt-5 shrink-0 sm:mt-0"><Link to="/assistant">Find my tyres <ArrowRight /></Link></Button>
+      </div>
       </section>
     </div>
   );

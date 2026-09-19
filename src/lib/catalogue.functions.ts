@@ -25,20 +25,51 @@ export const getFinderData = createServerFn({ method: "GET" }).handler(async () 
 
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
-  const [{ data: brands }, { data: sizes }, { data: newProducts }, { data: tokunboProducts }] = await Promise.all([
+  const [{ data: brands }, { data: sizes }, { data: newProducts }, { data: tokunboProducts }, { data: vehicleModels }] = await Promise.all([
     db.from("brands").select("id,name,slug,tier,origin,description,products(id)").order("name"),
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
     db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("price_min").limit(5),
     db.from("products").select(PRODUCT_SELECT).eq("tier", "Tokunbo").order("price_min").limit(5),
+    db.from("vehicle_models").select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))"),
   ]);
   const stockedBrands = (brands ?? [])
     .filter((brand) => brand.products.length > 0)
     .map(({ products: _products, ...brand }) => brand);
+  const preferredVehicles = [
+    "toyota-camry", "toyota-corolla", "toyota-rav4", "toyota-highlander",
+    "lexus-rx350", "honda-accord", "kia-sportage", "toyota-sienna",
+  ];
+  const popularVehicles = (vehicleModels ?? [])
+    .map((row) => {
+      const typed = row as unknown as {
+        slug: string;
+        name: string;
+        vehicle_makes: { slug: string; name: string };
+        vehicle_fitment: { is_standard: boolean; tyre_sizes: { display_name: string; slug: string } }[];
+      };
+      const key = `${typed.vehicle_makes.slug}-${typed.slug}`;
+      const fitment = typed.vehicle_fitment ?? [];
+      return {
+        key,
+        makeSlug: typed.vehicle_makes.slug,
+        makeName: typed.vehicle_makes.name,
+        modelSlug: typed.slug,
+        modelName: typed.name,
+        sizes: fitment.map((item) => ({
+          displayName: item.tyre_sizes.display_name,
+          slug: item.tyre_sizes.slug,
+          isStandard: item.is_standard,
+        })),
+      };
+    })
+    .filter((vehicle) => preferredVehicles.includes(vehicle.key) && vehicle.sizes.length > 0)
+    .sort((a, b) => preferredVehicles.indexOf(a.key) - preferredVehicles.indexOf(b.key));
   return {
     brands: stockedBrands as BrandRow[],
     sizes: (sizes ?? []) as SizeRow[],
     newProducts: (newProducts ?? []) as unknown as ProductRow[],
     tokunboProducts: (tokunboProducts ?? []) as unknown as ProductRow[],
+    popularVehicles,
   };
 });
 
@@ -254,15 +285,26 @@ export const listVehiclePages = createServerFn({ method: "GET" }).handler(async 
   const db = publicDb();
   const { data } = await db
     .from("vehicle_models")
-    .select("slug,name,vehicle_makes(slug,name)")
+    .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))")
     .order("slug");
   return (data ?? []).map((row) => {
-    const make = (row as unknown as { vehicle_makes: { slug: string; name: string } }).vehicle_makes;
+    const typed = row as unknown as {
+      slug: string;
+      name: string;
+      vehicle_makes: { slug: string; name: string };
+      vehicle_fitment: { is_standard: boolean; tyre_sizes: { display_name: string; slug: string } }[];
+    };
+    const make = typed.vehicle_makes;
     return {
       makeSlug: make.slug,
       makeName: make.name,
-      modelSlug: (row as { slug: string }).slug,
-      modelName: (row as { name: string }).name,
+      modelSlug: typed.slug,
+      modelName: typed.name,
+      sizes: (typed.vehicle_fitment ?? []).map((item) => ({
+        displayName: item.tyre_sizes.display_name,
+        slug: item.tyre_sizes.slug,
+        isStandard: item.is_standard,
+      })),
     };
   });
 });
