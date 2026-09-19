@@ -3,6 +3,8 @@ import { getBrandPage } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { TierBadge } from "@/components/tier-badge";
 import { naira } from "@/lib/format";
+import { BrandLogo } from "@/components/brand-logo";
+import { BadgeCheck, CircleDollarSign, Ruler, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/brands/$brand")({
   loader: async ({ params }) => {
@@ -22,6 +24,8 @@ export const Route = createFileRoute("/brands/$brand")({
         { name: "description", content: description },
         { property: "og:title", content: `${name} tyres in Nigeria` },
         { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -31,35 +35,83 @@ export const Route = createFileRoute("/brands/$brand")({
 function BrandPage() {
   const { brand, products } = Route.useLoaderData();
   const sizes = [...new Set(products.map((product) => product.size.display_name))];
+  const lowestPrice = products.length ? Math.min(...products.map((product) => product.price_min)) : null;
+  const highestPrice = products.length ? Math.max(...products.map((product) => product.price_max)) : null;
+  const categories = [...new Set(products.map((product) => product.tier))];
 
   return (
-    <div className="container-page py-10">
-      <nav className="text-xs text-muted-foreground">
-        <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
-        <Link to="/brands" className="hover:text-foreground">Brands</Link> / {brand.name}
-      </nav>
+    <>
+      <section className="border-b border-border bg-card">
+        <div className="container-page py-8 sm:py-12">
+          <nav className="text-xs text-muted-foreground">
+            <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
+            <Link to="/brands" className="hover:text-foreground">Brands</Link> / {brand.name}
+          </nav>
 
-      <div className="mt-2 flex flex-wrap items-center gap-3">
-        <h1 className="font-display text-3xl font-extrabold">{brand.name} tyres</h1>
-        {brand.tier ? <TierBadge tier={brand.tier} /> : null}
-      </div>
-      {brand.origin ? (
-        <div className="mt-1 text-sm text-muted-foreground">Made in {brand.origin}</div>
-      ) : null}
-      {brand.description ? (
-        <p className="mt-4 max-w-2xl text-sm text-muted-foreground">{brand.description}</p>
-      ) : null}
+          <div className="mt-6 grid items-center gap-8 md:grid-cols-[15rem_1fr]">
+            <div className="flex h-36 items-center justify-center rounded-lg border border-border bg-background p-7 shadow-sm">
+              <BrandLogo name={brand.name} slug={brand.slug} className="h-16 w-full" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{brand.name} tyres</h1>
+                {brand.tier ? <TierBadge tier={brand.tier} /> : null}
+              </div>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+                {brand.description ?? `Explore the ${brand.name} tyres currently listed in our catalogue.`}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {brand.origin ? <span><strong className="text-foreground">Origin:</strong> {brand.origin}</span> : null}
+                <span><strong className="text-foreground">Available:</strong> {products.length} listings</span>
+                <span><strong className="text-foreground">Sizes:</strong> {sizes.length}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <p className="mt-4 text-sm text-muted-foreground">
-        {products.length} {brand.name} listings in {sizes.length} sizes
-        {products[0] ? `, from ${naira(products[0].price_min)} per tyre` : ""}.
-      </p>
+      <section className="container-page py-10 sm:py-14">
+        <div className="grid gap-8 lg:grid-cols-[1fr_19rem]">
+          <div>
+            <div className="eyebrow text-primary">About the brand</div>
+            <h2 className="mt-2 font-display text-2xl">Why choose {brand.name}?</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
+              {brand.description ?? `${brand.name} is represented in our current tyre catalogue.`} Every option shown below comes directly from our listed stock, so you can compare sizes and current price ranges without guesswork.
+            </p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-3">
+              <BrandStat Icon={Ruler} label="Size range" value={`${sizes.length} ${sizes.length === 1 ? "size" : "sizes"}`} />
+              <BrandStat Icon={CircleDollarSign} label="Listed prices" value={lowestPrice !== null && highestPrice !== null ? `${naira(lowestPrice)} – ${naira(highestPrice)}` : "Check listings"} />
+              <BrandStat Icon={BadgeCheck} label="Available category" value={categories.join(", ") || brand.tier || "Listed tyres"} />
+            </div>
+          </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
-    </div>
+          <aside className="rounded-lg bg-ink p-6 text-ink-foreground">
+            <ShieldCheck className="h-7 w-7 text-primary" />
+            <h2 className="mt-4 font-display text-lg">Buy with the right fit</h2>
+            <p className="mt-2 text-sm leading-6 text-ink-foreground/65">Tyre fit can vary by vehicle version. Check your sidewall size or use our recorded vehicle fitment before ordering.</p>
+            <Link to="/fitment" className="mt-5 inline-flex text-sm font-bold text-primary">Check tyre fitment →</Link>
+          </aside>
+        </div>
+
+        {sizes.length ? (
+          <div className="mt-10 border-y border-border py-6">
+            <div className="text-xs font-bold uppercase text-muted-foreground">Available {brand.name} sizes</div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {sizes.map((size) => <span key={size} className="rounded-md bg-secondary px-3 py-2 text-xs font-bold">{size}</span>)}
+            </div>
+          </div>
+        ) : null}
+
+        <div className="mt-10 flex items-end justify-between gap-4">
+          <div><div className="eyebrow text-primary">Current catalogue</div><h2 className="mt-2 font-display text-2xl">Shop {brand.name} tyres</h2></div>
+          <span className="text-sm text-muted-foreground">{products.length} options</span>
+        </div>
+        {products.length ? <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4"><>{products.map((product) => <ProductCard key={product.id} product={product} />)}</></div> : <div className="mt-6 rounded-lg border border-border bg-muted/40 p-8 text-center text-sm text-muted-foreground">No {brand.name} tyres are currently listed.</div>}
+      </section>
+    </>
   );
+}
+
+function BrandStat({ Icon, label, value }: { Icon: typeof Ruler; label: string; value: string }) {
+  return <div className="rounded-lg border border-border bg-card p-4"><Icon className="h-5 w-5 text-primary" /><div className="mt-3 text-xs text-muted-foreground">{label}</div><div className="mt-1 text-sm font-bold leading-5">{value}</div></div>;
 }
