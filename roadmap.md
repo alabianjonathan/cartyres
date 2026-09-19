@@ -9,3 +9,5 @@
 - [x] Upgrade the vehicle directory with model search and recorded-size summaries
 - [x] Redesign vehicle pages with size guidance, matching tyres, and assistant support
 - [x] Verify the shop-by-car experience on desktop and mobile
+- [x] Add a site-wide guided make, model, year, and recorded tyre-size finder
+- [ ] Verify the guided finder across desktop, mobile, and multiple pages
