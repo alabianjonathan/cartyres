@@ -11,6 +11,8 @@ export type ProductRow = {
   stock_status: string;
   tags: string[];
   image_key: string | null;
+  image_url: string | null;
+  image_source_url: string | null;
   load_index: string | null;
   speed_rating: string | null;
   brand: { name: string; slug: string; tier: string | null; origin: string | null };
@@ -46,4 +48,4 @@ export type MakeRow = {
 };
 
 export const PRODUCT_SELECT =
-  "id,name,slug,size_id,description,tier,origin,warranty,price_min,price_max,stock_status,tags,image_key,load_index,speed_rating,brand:brands(name,slug,tier,origin),size:tyre_sizes(display_name,slug,width,aspect_ratio,rim_diameter)";
+  "id,name,slug,size_id,description,tier,origin,warranty,price_min,price_max,stock_status,tags,image_key,image_url,image_source_url,load_index,speed_rating,brand:brands(name,slug,tier,origin),size:tyre_sizes(display_name,slug,width,aspect_ratio,rim_diameter)";

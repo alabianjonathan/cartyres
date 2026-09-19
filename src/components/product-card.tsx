@@ -13,7 +13,7 @@ export function ProductCard({ product, note }: { product: ProductRow; note?: str
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="relative flex aspect-[4/3] items-center justify-center bg-muted/40 p-3">
         <img
-          src={productImage(product.image_key, product.tier)}
+          src={productImage(product.image_url)}
           alt={`${product.brand.name} ${product.size.display_name} tyre`}
           loading="lazy"
           width={1024}
@@ -40,7 +40,7 @@ export function ProductCard({ product, note }: { product: ProductRow; note?: str
         <Button
           type="button"
           className="mt-1 w-full"
-          onClick={() => addToCart({ slug: product.slug, name: product.name, brand: product.brand.name, size: product.size.display_name, priceMin: product.price_min, priceMax: product.price_max, imageKey: product.image_key }, 1)}
+          onClick={() => addToCart({ slug: product.slug, name: product.name, brand: product.brand.name, size: product.size.display_name, priceMin: product.price_min, priceMax: product.price_max, imageUrl: product.image_url }, 1)}
         >
           Add to cart
         </Button>

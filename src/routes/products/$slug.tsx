@@ -52,7 +52,7 @@ function ProductPage() {
         size: product.size.display_name,
         priceMin: product.price_min,
         priceMax: product.price_max,
-        imageKey: product.image_key,
+        imageUrl: product.image_url,
       },
       quantity,
     );
@@ -96,15 +96,12 @@ function ProductPage() {
       <div className="mt-4 grid gap-10 lg:grid-cols-2">
         <div className="rounded-2xl border border-border bg-muted/30 p-8">
           <img
-            src={productImage(product.image_key, product.tier)}
+            src={productImage(product.image_url)}
             alt={`${product.brand.name} ${product.size.display_name} tyre`}
             width={912}
             height={912}
             className="mx-auto h-72 w-72 object-contain sm:h-96 sm:w-96"
           />
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            Illustrative photo. Tread pattern varies by production batch.
-          </p>
         </div>
 
         <div>

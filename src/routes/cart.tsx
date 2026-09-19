@@ -47,7 +47,7 @@ function CartPage() {
           {cart.map((item) => (
             <div key={item.slug} className="flex gap-4 rounded-xl border border-border p-4">
               <img
-                src={productImage(item.imageKey)}
+                src={productImage(item.imageUrl)}
                 alt={item.name}
                 loading="lazy"
                 width={912}
