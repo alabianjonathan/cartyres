@@ -64,6 +64,11 @@ function ProductPage() {
     "@type": "Product",
     name: `${product.brand.name} ${product.size.display_name} tyre`,
     brand: { "@type": "Brand", name: product.brand.name },
+    image: [
+      productImage(product.image_url).startsWith("http")
+        ? productImage(product.image_url)
+        : `https://cartyres.ng${productImage(product.image_url)}`,
+    ],
     description: product.description,
     offers: {
       "@type": "AggregateOffer",
