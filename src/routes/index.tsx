@@ -135,7 +135,7 @@ function Home() {
 
           <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4">
             {popularVehicles.map((car) => {
-              const standard = car.sizes.find((item) => item.isStandard) ?? car.sizes[0];
+              const topSizes = car.sizes.slice(0, 3);
               return (
                 <Link
                   key={car.key}
@@ -148,7 +148,12 @@ function Home() {
                     <ChevronRight className="h-5 w-5 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" />
                   </div>
                   <div className="mt-5 font-display text-base">{car.makeName} {car.modelName}</div>
-                  <div className="mt-1 text-xs text-muted-foreground">{standard ? `Popular size: ${standard.displayName}` : `${car.sizes.length} recorded sizes`}</div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {topSizes.map((size) => (
+                      <span key={size.slug} className="rounded border border-border bg-accent px-1.5 py-0.5 text-[11px] font-bold text-foreground">{size.displayName}</span>
+                    ))}
+                  </div>
+                  <div className="mt-2 text-xs text-muted-foreground">{car.sizes.length} recorded {car.sizes.length === 1 ? "size" : "sizes"}</div>
                 </Link>
               );
             })}

@@ -63,17 +63,20 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
     db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("price_min").limit(5),
     db.from("products").select(PRODUCT_SELECT).eq("tier", "Tokunbo").order("price_min").limit(5),
-    db.from("vehicle_models").select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))"),
+    db
+      .from("vehicle_models")
+      .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug,rim_diameter,width))")
+      .in("slug", ["camry", "corolla", "rav4", "rx", "c-class", "accord", "cr-v", "sonata"]),
   ]);
   const stockedBrands = (brands ?? [])
     .filter((brand) => brand.products.length > 0)
     .map(({ products: _products, ...brand }) => brand);
   const preferredVehicles = [
     "toyota-camry", "toyota-corolla", "toyota-rav4",
-    "lexus-rx350", "lexus-es",
-    "mercedes-benz-c-class", "mercedes-benz-e-class",
+    "lexus-rx",
+    "mercedes-benz-c-class",
     "honda-accord", "honda-cr-v",
-    "hyundai-sonata", "hyundai-tucson",
+    "hyundai-sonata",
   ];
   const popularVehicles = (vehicleModels ?? [])
     .map((row) => {
@@ -81,7 +84,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
         slug: string;
         name: string;
         vehicle_makes: { slug: string; name: string };
-        vehicle_fitment: { is_standard: boolean; tyre_sizes: { display_name: string; slug: string } }[];
+        vehicle_fitment: { is_standard: boolean; tyre_sizes: { display_name: string; slug: string; rim_diameter: number; width: number } }[];
       };
       const key = `${typed.vehicle_makes.slug}-${typed.slug}`;
       const fitment = typed.vehicle_fitment ?? [];
@@ -91,15 +94,20 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
         makeName: typed.vehicle_makes.name,
         modelSlug: typed.slug,
         modelName: typed.name,
-        sizes: fitment.map((item) => ({
-          displayName: item.tyre_sizes.display_name,
-          slug: item.tyre_sizes.slug,
-          isStandard: item.is_standard,
-        })),
+        sizes: fitment
+          .map((item) => ({
+            displayName: item.tyre_sizes.display_name,
+            slug: item.tyre_sizes.slug,
+            isStandard: item.is_standard,
+            rimDiameter: item.tyre_sizes.rim_diameter,
+            width: item.tyre_sizes.width,
+          }))
+          .sort((a, b) => (Number(b.isStandard) - Number(a.isStandard)) || a.rimDiameter - b.rimDiameter || a.width - b.width),
       };
     })
     .filter((vehicle) => preferredVehicles.includes(vehicle.key) && vehicle.sizes.length > 0)
-    .sort((a, b) => preferredVehicles.indexOf(a.key) - preferredVehicles.indexOf(b.key));
+    .sort((a, b) => preferredVehicles.indexOf(a.key) - preferredVehicles.indexOf(b.key))
+    .slice(0, 8);
   return {
     brands: stockedBrands as BrandRow[],
     sizes: (sizes ?? []) as SizeRow[],
