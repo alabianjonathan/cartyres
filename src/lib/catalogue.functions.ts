@@ -84,7 +84,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
         slug: string;
         name: string;
         vehicle_makes: { slug: string; name: string };
-        vehicle_fitment: { is_standard: boolean; tyre_sizes: { display_name: string; slug: string } }[];
+        vehicle_fitment: { is_standard: boolean; tyre_sizes: { display_name: string; slug: string; rim_diameter: number; width: number } }[];
       };
       const key = `${typed.vehicle_makes.slug}-${typed.slug}`;
       const fitment = typed.vehicle_fitment ?? [];
@@ -94,15 +94,20 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
         makeName: typed.vehicle_makes.name,
         modelSlug: typed.slug,
         modelName: typed.name,
-        sizes: fitment.map((item) => ({
-          displayName: item.tyre_sizes.display_name,
-          slug: item.tyre_sizes.slug,
-          isStandard: item.is_standard,
-        })),
+        sizes: fitment
+          .map((item) => ({
+            displayName: item.tyre_sizes.display_name,
+            slug: item.tyre_sizes.slug,
+            isStandard: item.is_standard,
+            rimDiameter: item.tyre_sizes.rim_diameter,
+            width: item.tyre_sizes.width,
+          }))
+          .sort((a, b) => (Number(b.isStandard) - Number(a.isStandard)) || a.rimDiameter - b.rimDiameter || a.width - b.width),
       };
     })
     .filter((vehicle) => preferredVehicles.includes(vehicle.key) && vehicle.sizes.length > 0)
-    .sort((a, b) => preferredVehicles.indexOf(a.key) - preferredVehicles.indexOf(b.key));
+    .sort((a, b) => preferredVehicles.indexOf(a.key) - preferredVehicles.indexOf(b.key))
+    .slice(0, 8);
   return {
     brands: stockedBrands as BrandRow[],
     sizes: (sizes ?? []) as SizeRow[],
