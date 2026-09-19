@@ -6,7 +6,7 @@ type Props = {
   makeSlug: string;
   modelSlug: string;
   year?: string;
-  onChange: (next: { makeSlug: string; modelSlug: string; year?: string }) => void;
+  onChange: (next: { makeSlug: string; modelSlug: string; year?: string | undefined }) => void;
   withYear?: boolean;
 };
 
