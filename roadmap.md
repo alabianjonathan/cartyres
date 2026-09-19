@@ -13,4 +13,4 @@
 - [x] Verify the guided finder across desktop, mobile, and multiple pages
 - [x] Expand Shop tyres by car with a broad global and Chinese make/model directory
 - [x] Clearly separate verified-fitment cars from directory-only cars
-- [ ] Verify Chinese-car search, empty fitment guidance, and guided finder states
+- [x] Verify Chinese-car search, empty fitment guidance, and guided finder states

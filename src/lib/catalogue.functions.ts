@@ -313,11 +313,18 @@ export const getVehiclePage = createServerFn({ method: "GET" })
 
 export const listVehiclePages = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
-  const { data } = await db
-    .from("vehicle_models")
-    .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))")
-    .order("slug");
-  return (data ?? []).map((row) => {
+  const rows: unknown[] = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const { data } = await db
+      .from("vehicle_models")
+      .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))")
+      .order("slug")
+      .range(from, from + pageSize - 1);
+    rows.push(...(data ?? []));
+    if (!data || data.length < pageSize) break;
+  }
+  return rows.map((row) => {
     const typed = row as unknown as {
       slug: string;
       name: string;
