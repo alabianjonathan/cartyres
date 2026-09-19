@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowRight, BadgeCheck, Car, Search } from "lucide-react";
 import { listVehiclePages } from "@/lib/catalogue.functions";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/vehicles/")({
   loader: () => listVehiclePages(),
@@ -69,14 +70,16 @@ function VehiclesIndex() {
             ["verified", "Verified sizes"],
             ["chinese", "Chinese cars"],
           ] as const).map(([value, label]) => (
-            <button
+            <Button
               key={value}
               type="button"
+              size="sm"
+              variant={directoryView === value ? "default" : "outline"}
               onClick={() => setDirectoryView(value)}
-              className={`rounded-md border px-4 py-2 text-xs font-bold transition ${directoryView === value ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:border-primary/50"}`}
+              className="text-xs"
             >
               {label}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
