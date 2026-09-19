@@ -79,8 +79,7 @@ function BrandPage() {
             </div>
             <div className="relative hidden min-h-80 items-center justify-center overflow-hidden lg:flex">
               <div className="absolute right-10 h-64 w-64 rounded-full bg-primary/10" />
-              <img src={heroImage} alt="Illustrative tyre" className="relative h-80 w-80 object-contain drop-shadow-2xl" />
-              <span className="absolute bottom-2 right-2 text-[10px] text-muted-foreground">Illustrative tyre image</span>
+              <img src={heroImage} alt={`${brand.name} tyre range`} width={1024} height={1024} className="relative h-80 w-80 object-contain drop-shadow-2xl" />
             </div>
           </div>
         </div>
@@ -140,7 +139,7 @@ function BrandPage() {
           ) : (
             <div className="mt-7 rounded-xl border border-border bg-muted/40 p-8 text-center"><div className="font-display text-lg">No verified {brand.name} tyres yet</div><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-muted-foreground">We only publish products, sizes and prices confirmed in our catalogue. No model family above is being presented as available stock.</p><Link to="/tyres" className="mt-4 inline-flex text-sm font-bold text-primary">Shop available tyres →</Link></div>
           )}
-          {products.length ? <div className="mt-7 grid gap-3 sm:grid-cols-3"><BrandStat Icon={CircleDollarSign} label="Verified price range" value={`${naira(lowestPrice!)} – ${naira(highestPrice!)}`} /><BrandStat Icon={Ruler} label="Listed size range" value={`${sizes.length} ${sizes.length === 1 ? "size" : "sizes"}`} /><BrandStat Icon={BadgeCheck} label="Catalogue categories" value={categories.join(", ")} /></div> : null}
+          {products.length && lowestPrice !== null && highestPrice !== null ? <div className="mt-7 grid gap-3 sm:grid-cols-3"><BrandStat Icon={CircleDollarSign} label="Verified price range" value={`${naira(lowestPrice)} – ${naira(highestPrice)}`} /><BrandStat Icon={Ruler} label="Listed size range" value={`${sizes.length} ${sizes.length === 1 ? "size" : "sizes"}`} /><BrandStat Icon={BadgeCheck} label="Catalogue categories" value={categories.join(", ")} /></div> : null}
         </section>
 
         <section className="border-y border-border bg-card">

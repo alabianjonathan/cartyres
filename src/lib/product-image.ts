@@ -1,18 +1,7 @@
-import premium from "@/assets/tyre-premium.jpg";
-import midRange from "@/assets/tyre-mid-range.jpg";
-import budget from "@/assets/tyre-budget.jpg";
-import tokunbo from "@/assets/tyre-tokunbo.jpg";
-
-const BY_KEY: Record<string, string> = {
-  premium,
-  "mid-range": midRange,
-  budget,
-  tokunbo,
-};
+import universalTyre from "@/assets/universal-tyre.png";
 
 /**
- * Illustrative tread photos by tier. Source catalogue has no product photography,
- * so these are generic and labelled as such on product pages.
+ * The source catalogue has no verified product photography, so every listing
+ * uses the same neutral, unbranded tyre image rather than implying a model.
  */
-export const productImage = (imageKey: string | null | undefined, tier?: string) =>
-  BY_KEY[imageKey ?? ""] ?? BY_KEY[(tier ?? "").toLowerCase()] ?? midRange;
+export const productImage = (_imageKey?: string | null, _tier?: string) => universalTyre;

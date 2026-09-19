@@ -16,8 +16,8 @@ export function ProductCard({ product, note }: { product: ProductRow; note?: str
           src={productImage(product.image_key, product.tier)}
           alt={`${product.brand.name} ${product.size.display_name} tyre`}
           loading="lazy"
-          width={912}
-          height={912}
+          width={1024}
+          height={1024}
           className="h-full w-full object-contain transition-transform group-hover:scale-105"
         />
       </Link>
