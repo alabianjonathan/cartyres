@@ -92,13 +92,13 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export type ProductFilters = {
-  sizeSlug?: string;
-  brandSlugs?: string[];
-  tiers?: string[];
-  maxPrice?: number;
-  minPrice?: number;
-  tags?: string[];
-  sort?: "price-asc" | "price-desc" | "brand";
+  sizeSlug?: string | undefined;
+  brandSlugs?: string[] | undefined;
+  tiers?: string[] | undefined;
+  maxPrice?: number | undefined;
+  minPrice?: number | undefined;
+  tags?: string[] | undefined;
+  sort?: "price-asc" | "price-desc" | "brand" | undefined;
 };
 
 async function queryProducts(filters: ProductFilters) {
