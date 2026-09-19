@@ -23,3 +23,5 @@
 - [x] Change Shop tyres by car to a make-only directory
 - [x] Add a dedicated make page listing that make’s models and verified sizes
 - [x] Verify make-to-model browsing and pagination on desktop and mobile
+- [x] Prioritize brand-new tyres across catalogue and recommendation results
+- [x] Keep Tokunbo visible as a clearly labelled lower-cost alternative

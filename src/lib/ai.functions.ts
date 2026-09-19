@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { publicDb } from "./supabase-public.server";
 import { PRODUCT_SELECT, type ProductRow } from "./catalogue.types";
+import { isTokunbo, rankProducts } from "./product-ranking";
 
 export type RecommendInput = {
   prompt: string;
@@ -26,6 +27,8 @@ Hard rules:
 - If no candidate suits the shopper, say so plainly and suggest what they could change (budget, size, brand).
 - Prices are in Nigerian naira and are per single tyre, quoted as a range.
 - Never claim a tyre fits a car unless the candidate data says so.
+- Recommend brand-new tyres first. Use Tokunbo only when no suitable brand-new option fits the stated budget or stock, or when the shopper explicitly asks for Tokunbo/used tyres.
+- When Tokunbo is included, clearly identify it as a lower-cost alternative rather than the primary recommendation.
 - Do not mention any other shop, supplier or website.
 - Be brief, warm and practical. Nigerian road conditions matter: potholes, heat, long highway trips, heavy traffic.
 
@@ -111,8 +114,8 @@ async function candidateProducts(input: RecommendInput) {
     input.budgetTotal && input.quantity ? input.budgetTotal / input.quantity : undefined;
   if (perTyreBudget) query = query.lte("price_min", Math.round(perTyreBudget));
 
-  const { data } = await query.limit(40);
-  return (data ?? []) as unknown as ProductRow[];
+  const { data } = await query.limit(200);
+  return rankProducts((data ?? []) as unknown as ProductRow[]).slice(0, 40);
 }
 
 export const recommendTyres = createServerFn({ method: "POST" })
@@ -143,6 +146,7 @@ export const recommendTyres = createServerFn({ method: "POST" })
       brand: product.brand.name,
       size: product.size.display_name,
       tier: product.tier,
+      condition: isTokunbo(product) ? "Tokunbo" : "Brand new",
       origin: product.origin,
       warranty: product.warranty,
       price_per_tyre_ngn: [product.price_min, product.price_max],
@@ -204,8 +208,14 @@ export const recommendTyres = createServerFn({ method: "POST" })
 
     const bySlug = new Map(products.map((product) => [product.slug, product]));
     // Anything the model names that is not a real listing is dropped.
-    const picks = (parsed.picks ?? [])
+    const modelPicks = (parsed.picks ?? [])
       .filter((pick) => bySlug.has(pick.slug))
+      .sort((a, b) => {
+        const productA = bySlug.get(a.slug);
+        const productB = bySlug.get(b.slug);
+        if (!productA || !productB) return 0;
+        return Number(isTokunbo(productA)) - Number(isTokunbo(productB));
+      })
       .slice(0, 3)
       .map((pick) => ({
         slug: pick.slug,
@@ -213,13 +223,41 @@ export const recommendTyres = createServerFn({ method: "POST" })
         label: String(pick.label ?? "Recommended").slice(0, 40),
       }));
 
+    const askedForTokunbo = /\b(tokunbo|used|second[ -]?hand)\b/i.test(enriched.prompt);
+    const newProducts = products.filter((product) => !isTokunbo(product));
+    let picks = modelPicks;
+
+    if (!askedForTokunbo && newProducts.length) {
+      const newPicks = modelPicks.filter((pick) => {
+        const product = bySlug.get(pick.slug);
+        return product ? !isTokunbo(product) : false;
+      });
+      const tokunboPick = modelPicks.find((pick) => {
+        const product = bySlug.get(pick.slug);
+        return product ? isTokunbo(product) : false;
+      });
+      const pickedSlugs = new Set(newPicks.map((pick) => pick.slug));
+      const addedNew = newProducts
+        .filter((product) => !pickedSlugs.has(product.slug))
+        .slice(0, Math.max(0, 2 - newPicks.length))
+        .map((product) => ({
+          slug: product.slug,
+          label: "Brand-new choice",
+          reason: "A brand-new option from our current catalogue that matches the filters provided.",
+        }));
+      picks = [...newPicks, ...addedNew, ...(tokunboPick ? [tokunboPick] : [])].slice(0, 3);
+    }
+
     return {
       answer:
         parsed.answer?.slice(0, 900) ||
         "Here are the closest options we have in stock for what you described.",
       picks,
       products: picks.length
-        ? picks.map((pick) => bySlug.get(pick.slug)!)
+        ? picks.flatMap((pick) => {
+            const product = bySlug.get(pick.slug);
+            return product ? [product] : [];
+          })
         : products.slice(0, 6),
     };
   });

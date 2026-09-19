@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { publicDb } from "./supabase-public.server";
 import { PRODUCT_SELECT, type BrandDirectoryRow, type BrandRow, type MakeRow, type ProductRow, type SizeRow } from "./catalogue.types";
+import { rankProducts } from "./product-ranking";
 
 const str = (value: unknown, fallback = "") =>
   typeof value === "string" ? value : fallback;
@@ -153,7 +154,7 @@ async function queryProducts(filters: ProductFilters) {
   else query = query.order("price_min", { ascending: true });
 
   const { data } = await query.limit(200);
-  return (data ?? []) as unknown as ProductRow[];
+  return rankProducts((data ?? []) as unknown as ProductRow[], filters.sort);
 }
 
 export const listProducts = createServerFn({ method: "GET" })
@@ -187,7 +188,7 @@ export const getProduct = createServerFn({ method: "GET" })
         .eq("size_id", (product as unknown as { size_id: string }).size_id ?? "")
         .neq("slug", data.slug)
         .order("price_min")
-        .limit(6),
+        .limit(40),
       db
         .from("vehicle_fitment")
         .select("is_standard,vehicle_models(slug,name,vehicle_makes(slug,name)),tyre_sizes!inner(slug)")
@@ -208,7 +209,7 @@ export const getProduct = createServerFn({ method: "GET" })
       };
     });
 
-    return { product: typed, alternatives: (sameSize ?? []) as unknown as ProductRow[], vehicles };
+    return { product: typed, alternatives: rankProducts((sameSize ?? []) as unknown as ProductRow[]).slice(0, 6), vehicles };
   });
 
 export const getSizePage = createServerFn({ method: "GET" })
@@ -333,7 +334,7 @@ export const getVehiclePage = createServerFn({ method: "GET" })
       make: { slug: make.slug, name: make.name },
       model: { slug: model.slug, name: model.name },
       sizes,
-      products: products as ProductRow[],
+      products: rankProducts(products as ProductRow[]),
     };
   });
 

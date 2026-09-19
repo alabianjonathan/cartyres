@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { listProducts, listBrands, listSizes } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
+import { rankProducts } from "@/lib/product-ranking";
 
 const TIERS = ["Premium", "Mid-range", "Budget", "Tokunbo"];
 
@@ -50,13 +51,7 @@ function TyresIndex() {
       if (maxPrice && product.price_min > maxPrice) return false;
       return true;
     });
-    return rows.sort((a, b) =>
-      sort === "price-desc"
-        ? b.price_max - a.price_max
-        : sort === "brand"
-          ? a.brand.name.localeCompare(b.brand.name)
-          : a.price_min - b.price_min,
-    );
+    return rankProducts(rows, sort as "price-asc" | "price-desc" | "brand");
   }, [products, brandFilter, tierFilter, sizeFilter, maxPrice, sort]);
 
   const toggle = (list: string[], value: string, setter: (next: string[]) => void) =>
@@ -143,7 +138,7 @@ function TyresIndex() {
 
         <div>
           <div className="flex items-center justify-between gap-3">
-            <div className="text-sm text-muted-foreground">{filtered.length} tyres</div>
+            <div className="text-sm text-muted-foreground">{filtered.length} tyres · Brand-new shown first</div>
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
