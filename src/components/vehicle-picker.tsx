@@ -41,10 +41,10 @@ export function VehiclePicker({ makes, makeSlug, modelSlug, year, onChange, with
         <select
           className={selectClass}
           value={modelSlug}
-          disabled={!makeSlug}
+          disabled={!makeSlug || loading}
           onChange={(event) => onChange({ makeSlug, modelSlug: event.target.value, year })}
         >
-          <option value="">{makeSlug ? "Select model" : "Select make first"}</option>
+          <option value="">{!makeSlug ? "Select make first" : loading ? "Loading models…" : "Select model"}</option>
           {models.map((model) => (
             <option key={model.slug} value={model.slug}>
               {model.name}
