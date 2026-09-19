@@ -108,7 +108,7 @@ function ProductPage() {
           <div className="flex flex-wrap items-center gap-3">
             <TierBadge tier={product.tier} />
             {product.origin ? (
-              <span className="text-xs font-medium text-muted-foreground">Made in {product.origin}</span>
+              <span className="text-xs font-medium text-muted-foreground">Origin: {product.origin}</span>
             ) : null}
           </div>
 

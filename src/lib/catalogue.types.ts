@@ -42,4 +42,4 @@ export type MakeRow = {
 };
 
 export const PRODUCT_SELECT =
-  "id,name,slug,description,tier,origin,warranty,price_min,price_max,stock_status,tags,image_key,load_index,speed_rating,brand:brands(name,slug,tier,origin),size:tyre_sizes(display_name,slug,width,aspect_ratio,rim_diameter)";
+  "id,name,slug,size_id,description,tier,origin,warranty,price_min,price_max,stock_status,tags,image_key,load_index,speed_rating,brand:brands(name,slug,tier,origin),size:tyre_sizes(display_name,slug,width,aspect_ratio,rim_diameter)";
