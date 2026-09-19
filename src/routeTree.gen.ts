@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BrandsIndexRouteImport } from './routes/brands/index'
 import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
+import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
 import { Route as SizesIndexRouteImport } from './routes/sizes/index'
 import { Route as TyresIndexRouteImport } from './routes/tyres/index'
 import { Route as TyresSizeRouteImport } from './routes/tyres/$size'
@@ -30,6 +31,11 @@ const BrandsIndexRoute = BrandsIndexRouteImport.update({
 const BrandsBrandRoute = BrandsBrandRouteImport.update({
   id: '/brands/$brand',
   path: '/brands/$brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SizesIndexRoute = SizesIndexRouteImport.update({
@@ -57,6 +63,7 @@ const ApiPublicImportCatalogueRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/brands/$brand': typeof BrandsBrandRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands/': typeof BrandsIndexRoute
   '/sizes/': typeof SizesIndexRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/brands/$brand': typeof BrandsBrandRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands': typeof BrandsIndexRoute
   '/sizes': typeof SizesIndexRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/brands/$brand': typeof BrandsBrandRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands/': typeof BrandsIndexRoute
   '/sizes/': typeof SizesIndexRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/brands/$brand'
+    | '/products/$slug'
     | '/tyres/$size'
     | '/brands/'
     | '/sizes/'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/brands/$brand'
+    | '/products/$slug'
     | '/tyres/$size'
     | '/brands'
     | '/sizes'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/brands/$brand'
+    | '/products/$slug'
     | '/tyres/$size'
     | '/brands/'
     | '/sizes/'
@@ -115,6 +127,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
   TyresSizeRoute: typeof TyresSizeRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   SizesIndexRoute: typeof SizesIndexRoute
@@ -143,6 +156,13 @@ declare module '@tanstack/react-router' {
       path: '/brands/$brand'
       fullPath: '/brands/$brand'
       preLoaderRoute: typeof BrandsBrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sizes/': {
@@ -179,6 +199,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BrandsBrandRoute: BrandsBrandRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
   TyresSizeRoute: TyresSizeRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   SizesIndexRoute: SizesIndexRoute,

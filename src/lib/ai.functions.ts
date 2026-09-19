@@ -4,12 +4,12 @@ import { PRODUCT_SELECT, type ProductRow } from "./catalogue.types";
 
 export type RecommendInput = {
   prompt: string;
-  makeSlug?: string;
-  modelSlug?: string;
-  sizeSlug?: string;
-  budgetTotal?: number;
-  quantity?: number;
-  priorities?: string[];
+  makeSlug?: string | undefined;
+  modelSlug?: string | undefined;
+  sizeSlug?: string | undefined;
+  budgetTotal?: number | undefined;
+  quantity?: number | undefined;
+  priorities?: string[] | undefined;
 };
 
 export type Recommendation = {
