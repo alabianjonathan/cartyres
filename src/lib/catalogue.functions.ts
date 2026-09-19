@@ -6,40 +6,55 @@ import { PRODUCT_SELECT, type BrandDirectoryRow, type BrandRow, type MakeRow, ty
 const str = (value: unknown, fallback = "") =>
   typeof value === "string" ? value : fallback;
 
+// Keep this payload small: it is loaded on every page. Models are fetched per
+// make on demand through getMakeModels.
 export const getFinderData = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
   const [{ data: makes }, { data: sizes }] = await Promise.all([
-    db.from("vehicle_makes").select("slug,name,vehicle_models(slug,name,year_from,year_to,vehicle_fitment(is_standard,tyre_sizes(id,display_name,slug,width,aspect_ratio,rim_diameter)))").order("name"),
+    db.from("vehicle_makes").select("slug,name").order("name"),
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
   ]);
 
-  const makeList: MakeRow[] = (makes ?? []).map((m) => ({
-    slug: m.slug,
-    name: m.name,
-    models: ((m as unknown as {
-      vehicle_models: Array<{
+  const makeList: MakeRow[] = (makes ?? []).map((m) => ({ slug: m.slug, name: m.name, models: [] }));
+
+  return { makes: makeList, sizes: (sizes ?? []) as SizeRow[] };
+});
+
+export const getMakeModels = createServerFn({ method: "GET" })
+  .inputValidator((data: { makeSlug: string }) => ({
+    makeSlug: z.string().trim().regex(/^[a-z0-9-]+$/).max(80).parse(data?.makeSlug),
+  }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const { data: make } = await db.from("vehicle_makes").select("id").eq("slug", data.makeSlug).maybeSingle();
+    if (!make) return { models: [] };
+
+    const { data: rows } = await db
+      .from("vehicle_models")
+      .select("slug,name,year_from,year_to,vehicle_fitment(is_standard,tyre_sizes(id,display_name,slug,width,aspect_ratio,rim_diameter))")
+      .eq("make_id", make.id)
+      .order("name")
+      .limit(1000);
+
+    const models = (rows ?? []).map((row) => {
+      const typed = row as unknown as {
         slug: string;
         name: string;
         year_from: number | null;
         year_to: number | null;
         vehicle_fitment: Array<{ is_standard: boolean; tyre_sizes: SizeRow }>;
-      }>;
-    }).vehicle_models ?? [])
-      .map((model) => ({
-        slug: model.slug,
-        name: model.name,
-        yearFrom: model.year_from,
-        yearTo: model.year_to,
-        sizes: (model.vehicle_fitment ?? []).map((fitment) => ({
-          ...fitment.tyre_sizes,
-          isStandard: fitment.is_standard,
-        })),
-      }))
-      .sort((a, b) => a.name.localeCompare(b.name)),
-  }));
+      };
+      return {
+        slug: typed.slug,
+        name: typed.name,
+        yearFrom: typed.year_from,
+        yearTo: typed.year_to,
+        sizes: (typed.vehicle_fitment ?? []).map((fitment) => ({ ...fitment.tyre_sizes, isStandard: fitment.is_standard })),
+      };
+    });
 
-  return { makes: makeList, sizes: (sizes ?? []) as SizeRow[] };
-});
+    return { models };
+  });
 
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
