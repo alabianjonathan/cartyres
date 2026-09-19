@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { ArrowRight, BadgeCheck, Car, Search } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, BadgeCheck, Car, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { listVehiclePages } from "@/lib/catalogue.functions";
 import { Button } from "@/components/ui/button";
 
@@ -24,9 +24,11 @@ export const Route = createFileRoute("/vehicles/")({
 });
 
 function VehiclesIndex() {
+  const pageSize = 48;
   const vehicles = Route.useLoaderData();
   const [query, setQuery] = useState("");
   const [directoryView, setDirectoryView] = useState<"all" | "verified" | "chinese">("all");
+  const [page, setPage] = useState(1);
   const chineseMakes = new Set([
     "baic", "baojun", "bestune", "brilliance", "byd", "changan", "chery", "dongfeng", "exeed", "faw",
     "foton", "gac", "geely", "great-wall", "haval", "hongqi", "jac", "jaecoo", "jetour", "leapmotor",
@@ -42,10 +44,21 @@ function VehiclesIndex() {
       return matchesSearch && matchesView;
     });
   }, [directoryView, query, vehicles]);
-  const byMake = filtered.reduce<Record<string, typeof vehicles>>((acc, vehicle) => {
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
+  const byMake = paginated.reduce<Record<string, typeof vehicles>>((acc, vehicle) => {
     (acc[vehicle.makeName] ??= []).push(vehicle);
     return acc;
   }, {});
+
+  useEffect(() => {
+    setPage(1);
+  }, [directoryView, query]);
+
+  const goToPage = (nextPage: number) => {
+    setPage(Math.min(Math.max(nextPage, 1), pageCount));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div>
@@ -86,6 +99,10 @@ function VehiclesIndex() {
       </section>
 
        <div className="container-page space-y-10 py-10 sm:py-14">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 text-sm text-muted-foreground">
+          <span>Showing {filtered.length ? (page - 1) * pageSize + 1 : 0}–{Math.min(page * pageSize, filtered.length)} of {filtered.length.toLocaleString()} cars</span>
+          <span>Page {page} of {pageCount}</span>
+        </div>
         {Object.entries(byMake).map(([make, models]) => (
           <div key={make}>
              <div className="flex items-center gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-primary"><Car className="h-5 w-5" /></div><h2 className="font-display text-lg font-bold">{make}</h2></div>
@@ -100,7 +117,10 @@ function VehiclesIndex() {
                     <span>
                       <span className="block font-display text-sm">{model.makeName} {model.modelName}</span>
                       {model.sizes.length ? (
-                        <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-success"><BadgeCheck className="h-3.5 w-3.5" />{model.sizes.length} verified size{model.sizes.length === 1 ? "" : "s"}</span>
+                         <span className="mt-1 block text-xs font-semibold text-success">
+                           <span className="flex items-center gap-1"><BadgeCheck className="h-3.5 w-3.5" />{model.sizes.length} verified size{model.sizes.length === 1 ? "" : "s"}</span>
+                           <span className="mt-1 block font-normal text-muted-foreground">{model.sizes.slice(0, 2).map((size) => size.displayName).join(" · ")}</span>
+                         </span>
                       ) : (
                         <span className="mt-1 block text-xs text-muted-foreground">Check size on your vehicle</span>
                       )}
@@ -112,6 +132,20 @@ function VehiclesIndex() {
            </div>
         ))}
          {!filtered.length ? <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">No car model matches “{query}”. Try another make or model.</div> : null}
+         {filtered.length > pageSize ? (
+           <nav className="flex items-center justify-center gap-2 border-t border-border pt-8" aria-label="Car directory pages">
+             <Button type="button" variant="outline" size="icon" onClick={() => goToPage(page - 1)} disabled={page === 1} aria-label="Previous page"><ChevronLeft /></Button>
+             {Array.from({ length: pageCount }, (_, index) => index + 1)
+               .filter((number) => number === 1 || number === pageCount || Math.abs(number - page) <= 1)
+               .map((number, index, visible) => (
+                 <span key={number} className="flex items-center gap-2">
+                   {index > 0 && number - (visible[index - 1] ?? number) > 1 ? <span className="px-1 text-muted-foreground">…</span> : null}
+                   <Button type="button" variant={page === number ? "default" : "outline"} size="icon" onClick={() => goToPage(number)} aria-label={`Page ${number}`} aria-current={page === number ? "page" : undefined}>{number}</Button>
+                 </span>
+               ))}
+             <Button type="button" variant="outline" size="icon" onClick={() => goToPage(page + 1)} disabled={page === pageCount} aria-label="Next page"><ChevronRight /></Button>
+           </nav>
+         ) : null}
       </div>
     </div>
   );

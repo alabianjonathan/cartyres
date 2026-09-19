@@ -14,3 +14,7 @@
 - [x] Expand Shop tyres by car with a broad global and Chinese make/model directory
 - [x] Clearly separate verified-fitment cars from directory-only cars
 - [x] Verify Chinese-car search, empty fitment guidance, and guided finder states
+- [ ] Research authoritative tyre-size coverage for the expanded car directory
+- [ ] Add only sourced car tyre-size records, with no inferred compatibility
+- [x] Add pagination to Shop tyres by car
+- [ ] Verify pagination, search, filters, and tyre-size labels
