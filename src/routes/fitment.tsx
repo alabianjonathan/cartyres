@@ -26,6 +26,8 @@ export const Route = createFileRoute("/fitment")({
       },
       { property: "og:title", content: "Will this tyre fit my car?" },
       { property: "og:description", content: "Check tyre fitment against your vehicle before buying." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: FitmentPage,

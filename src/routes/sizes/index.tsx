@@ -13,6 +13,8 @@ export const Route = createFileRoute("/sizes/")({
       },
       { property: "og:title", content: "Shop tyres by size | CarTyres.ng" },
       { property: "og:description", content: "Pick your tyre size and compare real naira prices." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SizesIndex,
