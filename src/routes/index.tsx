@@ -11,6 +11,7 @@ import { ProductCard } from "@/components/product-card";
 import { useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import type { ProductRow } from "@/lib/catalogue.types";
+import { BrandLogo } from "@/components/brand-logo";
 import heroImage from "@/assets/car-tyres-hero.jpg";
 
 export const Route = createFileRoute("/")({
@@ -137,7 +138,7 @@ function Home() {
 
       <section className="container-page py-12 sm:py-16">
         <div className="flex items-end justify-between"><div><h2 className="font-display text-2xl">Top brands</h2><p className="mt-1 text-sm text-muted-foreground">Shop trusted tyre names in our catalogue.</p></div><Link to="/brands" className="text-sm font-bold text-primary">View all brands <ArrowRight className="inline h-4 w-4" /></Link></div>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{brands.slice(0, 12).map((brand) => <Link key={brand.slug} to="/brands/$brand" params={{ brand: brand.slug }} className="flex min-h-16 items-center justify-center rounded-lg border border-border bg-card px-3 text-center font-display text-xs shadow-sm transition hover:border-primary/40 hover:text-primary">{brand.name}</Link>)}</div>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{brands.slice(0, 12).map((brand) => <Link key={brand.slug} to="/brands/$brand" params={{ brand: brand.slug }} aria-label={`Shop ${brand.name} tyres`} className="group flex min-h-20 items-center justify-center rounded-lg border border-border bg-card px-4 py-3 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"><BrandLogo name={brand.name} slug={brand.slug} className="h-8 w-full max-w-32 transition group-hover:scale-105" /></Link>)}</div>
         <div className="relative mt-10 overflow-hidden rounded-xl bg-ink px-6 py-8 text-ink-foreground sm:px-10"><div className="relative z-10 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center"><div><div className="font-display text-xl">Not sure what you need?</div><p className="mt-1 text-sm text-ink-foreground/65">Let CarTyres.ng find the right option from our listed stock.</p></div><Button asChild><Link to="/assistant">Use tyre assistant <ArrowRight /></Link></Button></div><div className="absolute -right-8 -top-16 h-52 w-52 rounded-full border-[42px] border-ink-foreground/10" /></div>
       </section>
     </>
