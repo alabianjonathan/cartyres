@@ -4,8 +4,8 @@ import { publicDb } from "@/lib/supabase-public.server";
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
-        const origin = new URL(request.url).origin;
+      GET: async () => {
+        const origin = "https://cartyres.ng";
         const db = publicDb();
 
         const [{ data: products }, { data: sizes }, { data: brands }, { data: models }] =
