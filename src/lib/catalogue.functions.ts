@@ -28,8 +28,8 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const [{ data: brands }, { data: sizes }, { data: newProducts }, { data: tokunboProducts }] = await Promise.all([
     db.from("brands").select("id,name,slug,tier,origin,description").order("name"),
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
-    db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("price_min").limit(4),
-    db.from("products").select(PRODUCT_SELECT).eq("tier", "Tokunbo").order("price_min").limit(4),
+    db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("price_min").limit(5),
+    db.from("products").select(PRODUCT_SELECT).eq("tier", "Tokunbo").order("price_min").limit(5),
   ]);
   return {
     brands: (brands ?? []) as BrandRow[],

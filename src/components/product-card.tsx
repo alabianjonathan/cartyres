@@ -3,40 +3,48 @@ import type { ProductRow } from "@/lib/catalogue.types";
 import { priceRange } from "@/lib/format";
 import { productImage } from "@/lib/product-image";
 import { TierBadge } from "@/components/tier-badge";
+import { Button } from "@/components/ui/button";
+import { useStore } from "@/lib/store";
+import { Car } from "lucide-react";
 
 export function ProductCard({ product, note }: { product: ProductRow; note?: string }) {
+  const { addToCart } = useStore();
   return (
-    <Link
-      to="/products/$slug"
-      params={{ slug: product.slug }}
-      className="group flex flex-col overflow-hidden rounded-sm border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
-    >
-      <div className="relative flex items-center justify-center bg-muted/50 p-4 after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform group-hover:after:scale-x-100">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+      <Link to="/products/$slug" params={{ slug: product.slug }} className="relative flex aspect-[4/3] items-center justify-center bg-muted/40 p-3">
         <img
           src={productImage(product.image_key, product.tier)}
           alt={`${product.brand.name} ${product.size.display_name} tyre`}
           loading="lazy"
           width={912}
           height={912}
-          className="h-36 w-36 object-contain transition-transform group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform group-hover:scale-105"
         />
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      </Link>
+      <div className="flex flex-1 flex-col gap-2 p-3.5">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="text-sm font-semibold">{product.brand.name}</div>
-            <div className="font-display text-lg uppercase">{product.size.display_name}</div>
+            <div className="text-xs font-bold text-muted-foreground">{product.brand.name}</div>
+            <Link to="/products/$slug" params={{ slug: product.slug }} className="mt-0.5 block font-display text-sm leading-snug hover:text-primary">{product.name}</Link>
           </div>
           <TierBadge tier={product.tier} />
         </div>
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground"><Car className="h-3.5 w-3.5" /> Size {product.size.display_name}</div>
         <div className="mt-auto pt-2">
-          <div className="font-display text-base font-bold text-foreground">
+          <div className="font-display text-lg font-bold text-foreground">
             {priceRange(product.price_min, product.price_max)}
           </div>
           <div className="text-xs text-muted-foreground">per tyre</div>
           {note ? <p className="mt-2 text-xs text-accent-foreground">{note}</p> : null}
         </div>
+        <Button
+          type="button"
+          className="mt-1 w-full"
+          onClick={() => addToCart({ slug: product.slug, name: product.name, brand: product.brand.name, size: product.size.display_name, priceMin: product.price_min, priceMax: product.price_max, imageKey: product.image_key }, 1)}
+        >
+          Add to cart
+        </Button>
       </div>
-    </Link>
+    </article>
   );
 }

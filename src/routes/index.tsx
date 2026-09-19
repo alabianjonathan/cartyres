@@ -1,14 +1,16 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Car, Ruler, ShieldCheck, BadgeCheck, Truck, Sparkles } from "lucide-react";
+import {
+  ArrowRight, BadgeCheck, Car, CircleDollarSign, Gauge, Headphones,
+  MapPin, Mountain, ShieldCheck, Sparkles, Truck, Volume2, Waypoints,
+} from "lucide-react";
 import { getHomeData, getFinderData } from "@/lib/catalogue.functions";
 import { VehiclePicker } from "@/components/vehicle-picker";
 import { SizePicker } from "@/components/size-picker";
 import { ProductCard } from "@/components/product-card";
 import { useStore } from "@/lib/store";
-import { naira } from "@/lib/format";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/tyre-workshop-hero.jpg";
+import heroImage from "@/assets/car-tyres-hero.jpg";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -18,16 +20,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "CarTyres.ng | Tell us your car, we'll find the right tyres" },
-      {
-        name: "description",
-        content:
-          "Find car tyres in Nigeria by vehicle, tyre size or budget. Compare real naira prices across Michelin, Bridgestone, Dunlop, Maxxis and more.",
-      },
+      { name: "description", content: "Find brand-new and Tokunbo car tyres in Nigeria by vehicle, tyre size or budget. Compare real naira prices from tyres currently listed." },
       { property: "og:title", content: "CarTyres.ng | Find the right tyres for your car" },
-      {
-        property: "og:description",
-        content: "Search by car or tyre size, compare real naira prices, and buy with confidence.",
-      },
+      { property: "og:description", content: "Search by car or tyre size, compare real naira prices, and shop with confidence." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -35,219 +30,124 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+const NEEDS = [
+  { label: "Find tyres for my car", Icon: Car, to: "/find/vehicle" as const },
+  { label: "Shop by tyre size", Icon: Waypoints, to: "/sizes" as const },
+  { label: "Shop by budget", Icon: CircleDollarSign, to: "/find/budget" as const },
+  { label: "Highway driving", Icon: Mountain, to: "/assistant" as const },
+  { label: "Wet-road driving", Icon: Sparkles, to: "/assistant" as const },
+  { label: "Premium tyres", Icon: BadgeCheck, to: "/tyres" as const },
+  { label: "City driving", Icon: Car, to: "/assistant" as const },
+  { label: "Long-distance driving", Icon: MapPin, to: "/assistant" as const },
+  { label: "4x4 & SUV tyres", Icon: Truck, to: "/assistant" as const },
+  { label: "Performance tyres", Icon: Gauge, to: "/assistant" as const },
+  { label: "Comfort & quiet ride", Icon: Volume2, to: "/assistant" as const },
+  { label: "Replace all four tyres", Icon: Waypoints, to: "/find/budget" as const },
+];
+
 function Home() {
-  const { brands, sizes, newProducts, tokunboProducts, makes } = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  const brands = data.brands ?? [];
+  const sizes = data.sizes ?? [];
+  const newProducts = data.newProducts ?? [];
+  const tokunboProducts = data.tokunboProducts ?? [];
+  const makes = data.makes ?? [];
   const navigate = useNavigate();
   const { saveVehicle } = useStore();
   const [mode, setMode] = useState<"car" | "size">("car");
   const [vehicle, setVehicle] = useState({ makeSlug: "", modelSlug: "", year: "" as string | undefined });
   const [size, setSize] = useState({ width: "", aspect: "", rim: "" });
+  const [assistantPrompt, setAssistantPrompt] = useState("");
 
   const findTyres = () => {
     if (mode === "car") {
       if (!vehicle.makeSlug || !vehicle.modelSlug) return;
-      const make = makes.find((m) => m.slug === vehicle.makeSlug);
-      const model = make?.models.find((m) => m.slug === vehicle.modelSlug);
-      if (make && model) {
-        saveVehicle({
-          makeSlug: make.slug,
-          makeName: make.name,
-          modelSlug: model.slug,
-          modelName: model.name,
-          ...(vehicle.year ? { year: vehicle.year } : {}),
-        });
-      }
+      const make = makes.find((item) => item.slug === vehicle.makeSlug);
+      const model = make?.models.find((item) => item.slug === vehicle.modelSlug);
+      if (make && model) saveVehicle({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, ...(vehicle.year ? { year: vehicle.year } : {}) });
       navigate({ to: "/$vehicle", params: { vehicle: `${vehicle.makeSlug}-${vehicle.modelSlug}-tyres` } });
       return;
     }
-    const match = sizes.find(
-      (row) =>
-        String(row.width) === size.width &&
-        String(row.aspect_ratio) === size.aspect &&
-        String(row.rim_diameter) === size.rim,
-    );
+    const match = sizes.find((row) => String(row.width) === size.width && String(row.aspect_ratio) === size.aspect && String(row.rim_diameter) === size.rim);
     if (match) navigate({ to: "/tyres/$size", params: { size: match.slug } });
   };
 
-  const popularSizes = sizes.slice(0, 12);
-
   return (
     <>
-      <section className="relative min-h-[660px] overflow-hidden bg-ink text-ink-foreground">
-        <img src={heroImage} alt="Performance car tyre in a professional workshop" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover object-[68%_center]" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-ink)_0%,color-mix(in_oklab,var(--color-ink)_95%,transparent)_42%,color-mix(in_oklab,var(--color-ink)_42%,transparent)_75%,color-mix(in_oklab,var(--color-ink)_20%,transparent)_100%)]" />
-        <div className="container-page relative grid min-h-[660px] items-center gap-10 py-12 lg:grid-cols-12 lg:py-16">
-          <div className="lg:col-span-7">
-            <div className="mb-5 inline-flex items-center gap-2 border border-primary/50 bg-primary/10 px-3 py-1 text-xs font-bold uppercase text-primary">
-              <span className="h-1.5 w-1.5 bg-primary" /> Built for Nigerian roads
-            </div>
-            <h1 className="max-w-3xl font-display text-5xl uppercase leading-[0.96] sm:text-6xl lg:text-7xl">
-              Grip every road.<br /><span className="text-primary">Drive with confidence.</span>
+      <section className="relative overflow-hidden bg-card soft-panel">
+        <div className="container-page grid min-h-[600px] items-center gap-6 py-12 lg:grid-cols-2 lg:py-16">
+          <div className="relative z-10 max-w-xl">
+            <div className="eyebrow text-primary">Nigeria's smart tyre shop</div>
+            <h1 className="mt-4 font-display text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
+              Tell us your car.<br /><span className="text-primary">We'll find the right tyres.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-foreground/65">
-              Shop brand-new and quality Tokunbo tyres from trusted brands, matched to your car and budget.
+            <p className="mt-4 max-w-lg text-base leading-7 text-muted-foreground">
+              Get smart recommendations based on your vehicle, tyre size, budget and driving needs.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="h-12 rounded-sm px-7 font-bold uppercase">
-                <Link to="/tyres">Browse all tyres <ArrowRight /></Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="h-12 rounded-sm border-ink-foreground/30 bg-transparent px-7 font-bold uppercase text-ink-foreground hover:bg-ink-foreground hover:text-ink">
-                <Link to="/fitment">Check fitment</Link>
-              </Button>
-            </div>
-          </div>
 
-          <div className="border border-ink-foreground/15 bg-ink/85 p-5 shadow-2xl backdrop-blur-md lg:col-span-5 sm:p-7">
-            <div className="flex items-center gap-3 border-b border-ink-foreground/15 pb-5">
-              <span className="h-7 w-1 bg-primary" />
-              <h2 className="font-display text-xl uppercase">Find the right tyre</h2>
-            </div>
-            <div className="mt-5 grid grid-cols-2 border-b border-ink-foreground/15">
-              {(
-                [
-                  ["car", "By vehicle", Car],
-                  ["size", "By tyre size", Ruler],
-                ] as const
-              ).map(([value, label, Icon]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setMode(value)}
-                  className={`inline-flex items-center justify-center gap-2 border-b-2 px-3 py-3 text-xs font-bold uppercase transition-colors ${
-                    mode === value
-                      ? "border-primary text-primary"
-                      : "border-transparent text-ink-foreground/45 hover:text-ink-foreground"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-6 [&_select]:border-ink-foreground/15 [&_select]:bg-ink [&_select]:text-ink-foreground">
+            <div className="mt-7 rounded-xl border border-border bg-card/95 p-3 shadow-lg sm:p-5">
+              <div className="mb-4 flex gap-6 border-b border-border">
+                <Button type="button" variant="ghost" onClick={() => setMode("car")} className={`rounded-none border-b-2 px-1 ${mode === "car" ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}>By vehicle</Button>
+                <Button type="button" variant="ghost" onClick={() => setMode("size")} className={`rounded-none border-b-2 px-1 ${mode === "size" ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}>By tyre size</Button>
+              </div>
               {mode === "car" ? (
-                <VehiclePicker
-                  makes={makes}
-                  makeSlug={vehicle.makeSlug}
-                  modelSlug={vehicle.modelSlug}
-                  year={vehicle.year}
-                  onChange={(next) => setVehicle({ ...next, year: next.year ?? "" })}
-                />
-              ) : (
-                <SizePicker sizes={sizes} {...size} onChange={setSize} />
-              )}
+                <VehiclePicker makes={makes} makeSlug={vehicle.makeSlug} modelSlug={vehicle.modelSlug} year={vehicle.year} onChange={(next) => setVehicle({ ...next, year: next.year ?? "" })} />
+              ) : <SizePicker sizes={sizes} {...size} onChange={setSize} />}
+              <Button type="button" onClick={findTyres} className="mt-3 h-12 w-full sm:w-auto">Find my tyres <ArrowRight /></Button>
             </div>
 
-            <Button
-              type="button"
-              onClick={findTyres}
-              className="mt-5 h-12 w-full rounded-sm font-bold uppercase"
-            >
-              Search available tyres <ArrowRight />
-            </Button>
+            <form className="mt-4 flex gap-2 rounded-xl border border-border bg-card p-2 shadow-sm" onSubmit={(event) => { event.preventDefault(); if (assistantPrompt.trim()) navigate({ to: "/assistant", search: { q: assistantPrompt.trim() } }); }}>
+              <Sparkles className="ml-2 mt-3 h-5 w-5 shrink-0 text-primary" />
+              <input value={assistantPrompt} onChange={(event) => setAssistantPrompt(event.target.value)} className="min-w-0 flex-1 bg-transparent px-1 text-sm outline-none" placeholder="Ask our tyre assistant about your car and budget" aria-label="Ask our tyre assistant" />
+              <Button type="submit" className="h-11 shrink-0">Ask <ArrowRight /></Button>
+            </form>
+          </div>
 
-            <p className="mt-3 text-xs text-ink-foreground/45">
-              Your tyre size is printed on the sidewall, for example 205/55 R16.
-            </p>
+          <div className="relative min-h-80 self-stretch lg:min-h-[520px]">
+            <img src={heroImage} alt="Modern car with a set of new tyres" width={1536} height={1024} className="absolute inset-0 h-full w-full object-contain object-center" />
+            <div className="absolute right-2 top-4 hidden rotate-[-7deg] font-display text-sm leading-tight lg:block">Better tyres.<br />Smoother rides.</div>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border bg-card">
-        <div className="container-page grid grid-cols-2 divide-x divide-border md:grid-cols-4">
+      <section className="border-y border-border bg-background py-12 sm:py-16">
+        <div className="container-page">
+          <div className="flex items-end justify-between gap-4"><div><h2 className="font-display text-2xl sm:text-3xl">Shop by your needs</h2><p className="mt-1 text-sm text-muted-foreground">Find the right tyres for your driving style and budget.</p></div><Link to="/tyres" className="hidden text-sm font-bold text-primary sm:flex">View all options <ArrowRight className="ml-1 h-4 w-4" /></Link></div>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {NEEDS.map(({ label, Icon, to }) => <Link key={label} to={to} className="flex min-h-28 flex-col items-center justify-center rounded-lg border border-border bg-card p-3 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"><Icon className="h-6 w-6 text-primary" /><span className="mt-3 text-xs font-bold leading-tight">{label}</span></Link>)}
+          </div>
+        </div>
+      </section>
+
+      <ProductSection title="Popular brand-new tyres" subtitle="Fresh tread, trusted brands and real listed prices." products={newProducts} />
+
+      <section className="border-y border-border bg-muted/40">
+        <div className="container-page grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           {[
-            { title: "Verified fitment", body: "Matched to your vehicle", Icon: ShieldCheck },
-            { title: "Real stock", body: "Only listed tyres shown", Icon: BadgeCheck },
-            { title: "Nationwide orders", body: "Request delivery anywhere", Icon: Truck },
-            { title: "Smart guidance", body: "Recommendations from stock", Icon: Sparkles },
-          ].map(({ title, body, Icon }) => (
-            <div key={title} className="flex min-h-28 items-center gap-3 px-4 py-5 sm:px-6">
-              <Icon className="h-5 w-5 text-primary" />
-              <div><div className="font-display text-xs uppercase sm:text-sm">{title}</div><p className="text-xs text-muted-foreground">{body}</p></div>
-            </div>
-          ))}
+            { Icon: ShieldCheck, title: "Verified listings", body: "Only tyres from our catalogue" },
+            { Icon: Truck, title: "Nationwide orders", body: "Request delivery across Nigeria" },
+            { Icon: Headphones, title: "Expert support", body: "Guidance when you need it" },
+            { Icon: BadgeCheck, title: "Fitment guidance", body: "Match tyres to your vehicle" },
+          ].map(({ Icon, title, body }) => <div key={title} className="flex items-center gap-3 px-5 py-7"><Icon className="h-6 w-6 shrink-0 text-foreground" /><div><div className="text-sm font-bold">{title}</div><div className="text-xs text-muted-foreground">{body}</div></div></div>)}
         </div>
       </section>
 
-      <section className="container-page py-14 sm:py-20">
-        <div className="grid overflow-hidden border border-border bg-ink text-ink-foreground md:grid-cols-2">
-          <Link to="/tyres" className="group relative min-h-72 overflow-hidden border-b border-ink-foreground/15 p-7 md:border-b-0 md:border-r">
-            <div className="relative z-10 max-w-sm"><div className="text-xs font-bold uppercase text-primary">Factory fresh</div><h2 className="mt-3 font-display text-3xl uppercase sm:text-4xl">Brand-new tyres</h2><p className="mt-3 text-ink-foreground/60">Fresh tread, full service life and options across premium, mid-range and budget tiers.</p><div className="mt-8 inline-flex items-center gap-2 text-sm font-bold uppercase text-primary">Shop brand new <ArrowRight className="h-4 w-4" /></div></div>
-            <div className="absolute -bottom-14 -right-10 h-56 w-56 rounded-full border-[44px] border-ink-foreground/10 transition-transform group-hover:-rotate-12" />
-          </Link>
-          <Link to="/tyres" className="group relative min-h-72 overflow-hidden p-7">
-            <div className="relative z-10 max-w-sm"><div className="text-xs font-bold uppercase text-primary">Quality inspected</div><h2 className="mt-3 font-display text-3xl uppercase sm:text-4xl">Tokunbo tyres</h2><p className="mt-3 text-ink-foreground/60">Lower-cost tyre options for drivers who need practical value from available stock.</p><div className="mt-8 inline-flex items-center gap-2 text-sm font-bold uppercase text-primary">Shop Tokunbo <ArrowRight className="h-4 w-4" /></div></div>
-            <div className="absolute -bottom-14 -right-10 h-56 w-56 rounded-full border-[44px] border-primary/25 transition-transform group-hover:rotate-12" />
-          </Link>
-        </div>
-      </section>
+      <ProductSection title="Quality Tokunbo tyres" subtitle="Inspected lower-cost options from available stock." products={tokunboProducts} />
 
-      <section className="border-y border-border bg-muted/55 py-14 industrial-grid">
-        <div className="container-page">
-        <div className="flex items-end justify-between gap-4">
-          <div><div className="eyebrow text-primary">Quick shop</div><h2 className="mt-2 font-display text-2xl uppercase sm:text-3xl">Popular tyre sizes</h2></div>
-          <Link to="/sizes" className="text-sm font-bold uppercase text-primary">
-            All sizes
-          </Link>
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
-          {popularSizes.map((size) => (
-            <Link
-              key={size.slug}
-              to="/tyres/$size"
-              params={{ size: size.slug }}
-              className="border border-border bg-card px-4 py-3 text-center font-display text-sm uppercase transition-colors hover:border-primary hover:text-primary"
-            >
-              {size.display_name}
-            </Link>
-          ))}
-        </div>
-        </div>
-      </section>
-
-      <section className="container-page py-14 sm:py-20">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <div className="eyebrow text-primary">Unused tread. Full value.</div>
-            <h2 className="mt-2 font-display text-2xl uppercase sm:text-3xl">Brand-new tyres</h2>
-            <p className="text-sm text-muted-foreground">
-              Starting from {naira(Math.min(...newProducts.map((p) => p.price_min)))} per tyre.
-            </p>
-          </div>
-          <Link to="/tyres" className="text-sm font-semibold text-primary">
-            Shop all
-          </Link>
-        </div>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {newProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-ink py-14 text-ink-foreground sm:py-20">
-        <div className="container-page">
-          <div className="flex items-end justify-between gap-4"><div><div className="eyebrow text-primary">Inspected value</div><h2 className="mt-2 font-display text-2xl uppercase sm:text-3xl">Tokunbo tyres</h2></div><Link to="/tyres" className="text-sm font-bold uppercase text-primary">View all</Link></div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{tokunboProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>
-        </div>
-      </section>
-
-      <section className="container-page py-14 sm:py-20">
-        <div className="flex items-end justify-between"><div><div className="eyebrow text-primary">Trusted names</div><h2 className="mt-2 font-display text-2xl uppercase sm:text-3xl">Brands we stock</h2></div><Link to="/brands" className="text-sm font-bold uppercase text-primary">All brands</Link></div>
-        <div className="mt-6 grid grid-cols-2 border-l border-t border-border sm:grid-cols-3 lg:grid-cols-6">
-          {brands.map((brand) => (
-            <Link
-              key={brand.slug}
-              to="/brands/$brand"
-              params={{ brand: brand.slug }}
-              className="border-b border-r border-border bg-card p-5 text-center font-display text-xs uppercase transition-colors hover:bg-ink hover:text-ink-foreground"
-            >
-              {brand.name}
-            </Link>
-          ))}
-        </div>
+      <section className="container-page py-12 sm:py-16">
+        <div className="flex items-end justify-between"><div><h2 className="font-display text-2xl">Top brands</h2><p className="mt-1 text-sm text-muted-foreground">Shop trusted tyre names in our catalogue.</p></div><Link to="/brands" className="text-sm font-bold text-primary">View all brands <ArrowRight className="inline h-4 w-4" /></Link></div>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{brands.slice(0, 12).map((brand) => <Link key={brand.slug} to="/brands/$brand" params={{ brand: brand.slug }} className="flex min-h-16 items-center justify-center rounded-lg border border-border bg-card px-3 text-center font-display text-xs shadow-sm transition hover:border-primary/40 hover:text-primary">{brand.name}</Link>)}</div>
+        <div className="relative mt-10 overflow-hidden rounded-xl bg-ink px-6 py-8 text-ink-foreground sm:px-10"><div className="relative z-10 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center"><div><div className="font-display text-xl">Not sure what you need?</div><p className="mt-1 text-sm text-ink-foreground/65">Let CarTyres.ng find the right option from our listed stock.</p></div><Button asChild><Link to="/assistant">Use tyre assistant <ArrowRight /></Link></Button></div><div className="absolute -right-8 -top-16 h-52 w-52 rounded-full border-[42px] border-ink-foreground/10" /></div>
       </section>
     </>
+  );
+}
+
+function ProductSection({ title, subtitle, products }: { title: string; subtitle: string; products: ReturnType<typeof Route.useLoaderData>["newProducts"] }) {
+  return (
+    <section className="container-page py-12 sm:py-16">
+      <div className="flex items-end justify-between gap-4"><div><h2 className="font-display text-2xl sm:text-3xl">{title}</h2><p className="mt-1 text-sm text-muted-foreground">{subtitle}</p></div><Link to="/tyres" className="text-sm font-bold text-primary">View all tyres <ArrowRight className="inline h-4 w-4" /></Link></div>
+      {products.length ? <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5"><>{products.map((product) => <ProductCard key={product.id} product={product} />)}</></div> : <div className="mt-6 rounded-lg border border-border bg-muted/40 p-8 text-center text-sm text-muted-foreground">No tyres are currently listed in this section.</div>}
+    </section>
   );
 }
