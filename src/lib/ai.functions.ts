@@ -126,7 +126,8 @@ export const recommendTyres = createServerFn({ method: "POST" })
     priorities: data?.priorities ?? [],
   }))
   .handler(async ({ data }): Promise<Recommendation> => {
-    const products = await candidateProducts(data);
+    const enriched = await enrichFromPrompt(data);
+    const products = await candidateProducts(enriched);
 
     if (!products.length) {
       return {
