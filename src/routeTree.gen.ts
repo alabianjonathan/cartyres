@@ -10,33 +10,44 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicImportCatalogueRouteImport } from './routes/api/public/import-catalogue'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicImportCatalogueRoute =
+  ApiPublicImportCatalogueRouteImport.update({
+    id: '/api/public/import-catalogue',
+    path: '/api/public/import-catalogue',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/api/public/import-catalogue'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/public/import-catalogue'
+  id: '__root__' | '/' | '/api/public/import-catalogue'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicImportCatalogueRoute: typeof ApiPublicImportCatalogueRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +59,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/import-catalogue': {
+      id: '/api/public/import-catalogue'
+      path: '/api/public/import-catalogue'
+      fullPath: '/api/public/import-catalogue'
+      preLoaderRoute: typeof ApiPublicImportCatalogueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicImportCatalogueRoute: ApiPublicImportCatalogueRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

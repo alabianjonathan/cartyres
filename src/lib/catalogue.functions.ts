@@ -1,0 +1,351 @@
+import { createServerFn } from "@tanstack/react-start";
+import { publicDb } from "./supabase-public.server";
+import { PRODUCT_SELECT, type BrandRow, type MakeRow, type ProductRow, type SizeRow } from "./catalogue.types";
+
+const str = (value: unknown, fallback = "") =>
+  typeof value === "string" ? value : fallback;
+
+export const getFinderData = createServerFn({ method: "GET" }).handler(async () => {
+  const db = publicDb();
+  const [{ data: makes }, { data: sizes }] = await Promise.all([
+    db.from("vehicle_makes").select("slug,name,vehicle_models(slug,name)").order("name"),
+    db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
+  ]);
+
+  const makeList: MakeRow[] = (makes ?? []).map((m) => ({
+    slug: m.slug,
+    name: m.name,
+    models: ((m as unknown as { vehicle_models: { slug: string; name: string }[] }).vehicle_models ?? []).sort(
+      (a, b) => a.name.localeCompare(b.name),
+    ),
+  }));
+
+  return { makes: makeList, sizes: (sizes ?? []) as SizeRow[] };
+});
+
+export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
+  const db = publicDb();
+  const [{ data: brands }, { data: sizes }, { data: products }] = await Promise.all([
+    db.from("brands").select("id,name,slug,tier,origin,description").order("name"),
+    db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
+    db.from("products").select(PRODUCT_SELECT).order("price_min").limit(8),
+  ]);
+  return {
+    brands: (brands ?? []) as BrandRow[],
+    sizes: (sizes ?? []) as SizeRow[],
+    cheapest: (products ?? []) as unknown as ProductRow[],
+  };
+});
+
+export type ProductFilters = {
+  sizeSlug?: string;
+  brandSlugs?: string[];
+  tiers?: string[];
+  maxPrice?: number;
+  minPrice?: number;
+  tags?: string[];
+  sort?: "price-asc" | "price-desc" | "brand";
+};
+
+async function queryProducts(filters: ProductFilters) {
+  const db = publicDb();
+  let query = db.from("products").select(PRODUCT_SELECT);
+
+  if (filters.sizeSlug) {
+    const { data: size } = await db
+      .from("tyre_sizes")
+      .select("id")
+      .eq("slug", filters.sizeSlug)
+      .maybeSingle();
+    if (!size) return [];
+    query = query.eq("size_id", size.id);
+  }
+  if (filters.brandSlugs?.length) {
+    const { data: brandIds } = await db.from("brands").select("id").in("slug", filters.brandSlugs);
+    query = query.in("brand_id", (brandIds ?? []).map((b) => b.id));
+  }
+  if (filters.tiers?.length) query = query.in("tier", filters.tiers);
+  if (typeof filters.maxPrice === "number") query = query.lte("price_min", filters.maxPrice);
+  if (typeof filters.minPrice === "number") query = query.gte("price_max", filters.minPrice);
+  if (filters.tags?.length) query = query.overlaps("tags", filters.tags);
+
+  if (filters.sort === "price-desc") query = query.order("price_max", { ascending: false });
+  else query = query.order("price_min", { ascending: true });
+
+  const { data } = await query.limit(200);
+  return (data ?? []) as unknown as ProductRow[];
+}
+
+export const listProducts = createServerFn({ method: "GET" })
+  .inputValidator((data: ProductFilters) => data ?? {})
+  .handler(async ({ data }) => queryProducts(data));
+
+export const getProduct = createServerFn({ method: "GET" })
+  .inputValidator((data: { slug: string }) => ({ slug: str(data?.slug) }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const { data: product } = await db
+      .from("products")
+      .select(PRODUCT_SELECT)
+      .eq("slug", data.slug)
+      .maybeSingle();
+    if (!product) return null;
+    const typed = product as unknown as ProductRow;
+
+    const [{ data: sameSize }, { data: fitment }] = await Promise.all([
+      db
+        .from("products")
+        .select(PRODUCT_SELECT)
+        .eq("size_id", (product as unknown as { size_id: string }).size_id ?? "")
+        .neq("slug", data.slug)
+        .order("price_min")
+        .limit(6),
+      db
+        .from("vehicle_fitment")
+        .select("is_standard,vehicle_models(slug,name,vehicle_makes(slug,name)),tyre_sizes!inner(slug)")
+        .eq("tyre_sizes.slug", typed.size.slug)
+        .limit(40),
+    ]);
+
+    const vehicles = (fitment ?? []).map((row) => {
+      const model = (row as unknown as {
+        vehicle_models: { slug: string; name: string; vehicle_makes: { slug: string; name: string } };
+      }).vehicle_models;
+      return {
+        makeSlug: model.vehicle_makes.slug,
+        makeName: model.vehicle_makes.name,
+        modelSlug: model.slug,
+        modelName: model.name,
+        isStandard: (row as { is_standard: boolean }).is_standard,
+      };
+    });
+
+    return { product: typed, alternatives: (sameSize ?? []) as unknown as ProductRow[], vehicles };
+  });
+
+export const getSizePage = createServerFn({ method: "GET" })
+  .inputValidator((data: { slug: string }) => ({ slug: str(data?.slug) }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const { data: size } = await db
+      .from("tyre_sizes")
+      .select("id,display_name,slug,width,aspect_ratio,rim_diameter")
+      .eq("slug", data.slug)
+      .maybeSingle();
+    if (!size) return null;
+
+    const [products, { data: fitment }] = await Promise.all([
+      queryProducts({ sizeSlug: data.slug }),
+      db
+        .from("vehicle_fitment")
+        .select("is_standard,vehicle_models(slug,name,vehicle_makes(slug,name))")
+        .eq("size_id", size.id)
+        .limit(40),
+    ]);
+
+    const vehicles = (fitment ?? []).map((row) => {
+      const model = (row as unknown as {
+        vehicle_models: { slug: string; name: string; vehicle_makes: { slug: string; name: string } };
+      }).vehicle_models;
+      return {
+        makeSlug: model.vehicle_makes.slug,
+        makeName: model.vehicle_makes.name,
+        modelSlug: model.slug,
+        modelName: model.name,
+        isStandard: (row as { is_standard: boolean }).is_standard,
+      };
+    });
+
+    return { size: size as SizeRow, products, vehicles };
+  });
+
+export const listSizes = createServerFn({ method: "GET" }).handler(async () => {
+  const db = publicDb();
+  const { data } = await db
+    .from("tyre_sizes")
+    .select("id,display_name,slug,width,aspect_ratio,rim_diameter")
+    .order("rim_diameter")
+    .order("width");
+  return (data ?? []) as SizeRow[];
+});
+
+export const listBrands = createServerFn({ method: "GET" }).handler(async () => {
+  const db = publicDb();
+  const { data } = await db
+    .from("brands")
+    .select("id,name,slug,tier,origin,description")
+    .order("name");
+  return (data ?? []) as BrandRow[];
+});
+
+export const getBrandPage = createServerFn({ method: "GET" })
+  .inputValidator((data: { slug: string }) => ({ slug: str(data?.slug) }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const { data: brand } = await db
+      .from("brands")
+      .select("id,name,slug,tier,origin,description")
+      .eq("slug", data.slug)
+      .maybeSingle();
+    if (!brand) return null;
+    const products = await queryProducts({ brandSlugs: [data.slug] });
+    return { brand: brand as BrandRow, products };
+  });
+
+export const getVehiclePage = createServerFn({ method: "GET" })
+  .inputValidator((data: { makeSlug: string; modelSlug: string }) => ({
+    makeSlug: str(data?.makeSlug),
+    modelSlug: str(data?.modelSlug),
+  }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const { data: make } = await db
+      .from("vehicle_makes")
+      .select("id,slug,name")
+      .eq("slug", data.makeSlug)
+      .maybeSingle();
+    if (!make) return null;
+    const { data: model } = await db
+      .from("vehicle_models")
+      .select("id,slug,name")
+      .eq("make_id", make.id)
+      .eq("slug", data.modelSlug)
+      .maybeSingle();
+    if (!model) return null;
+
+    const { data: fitment } = await db
+      .from("vehicle_fitment")
+      .select("is_standard,tyre_sizes(id,display_name,slug,width,aspect_ratio,rim_diameter)")
+      .eq("model_id", model.id);
+
+    const sizes = (fitment ?? []).map((row) => ({
+      ...((row as unknown as { tyre_sizes: SizeRow }).tyre_sizes),
+      isStandard: (row as { is_standard: boolean }).is_standard,
+    }));
+
+    const db2 = publicDb();
+    const { data: products } = await db2
+      .from("products")
+      .select(PRODUCT_SELECT)
+      .in("size_id", sizes.map((s) => s.id))
+      .order("price_min");
+
+    return {
+      make: { slug: make.slug, name: make.name },
+      model: { slug: model.slug, name: model.name },
+      sizes,
+      products: (products ?? []) as unknown as ProductRow[],
+    };
+  });
+
+export const listVehiclePages = createServerFn({ method: "GET" }).handler(async () => {
+  const db = publicDb();
+  const { data } = await db
+    .from("vehicle_models")
+    .select("slug,name,vehicle_makes(slug,name)")
+    .order("slug");
+  return (data ?? []).map((row) => {
+    const make = (row as unknown as { vehicle_makes: { slug: string; name: string } }).vehicle_makes;
+    return {
+      makeSlug: make.slug,
+      makeName: make.name,
+      modelSlug: (row as { slug: string }).slug,
+      modelName: (row as { name: string }).name,
+    };
+  });
+});
+
+/**
+ * Fitment check. Only ever answers from recorded fitment data — an unknown
+ * combination is reported as "needs confirmation", never guessed.
+ */
+export const checkFitment = createServerFn({ method: "GET" })
+  .inputValidator((data: { productSlug: string; makeSlug: string; modelSlug: string }) => ({
+    productSlug: str(data?.productSlug),
+    makeSlug: str(data?.makeSlug),
+    modelSlug: str(data?.modelSlug),
+  }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const { data: product } = await db
+      .from("products")
+      .select("slug,name,size_id,tyre_sizes(display_name,slug)")
+      .eq("slug", data.productSlug)
+      .maybeSingle();
+    if (!product) return { status: "unknown" as const, message: "We couldn't find that tyre." };
+
+    const { data: make } = await db
+      .from("vehicle_makes")
+      .select("id,name")
+      .eq("slug", data.makeSlug)
+      .maybeSingle();
+    const { data: model } = make
+      ? await db
+          .from("vehicle_models")
+          .select("id,name")
+          .eq("make_id", make.id)
+          .eq("slug", data.modelSlug)
+          .maybeSingle()
+      : { data: null };
+
+    const size = (product as unknown as { tyre_sizes: { display_name: string; slug: string } }).tyre_sizes;
+
+    if (!make || !model) {
+      return {
+        status: "confirm" as const,
+        vehicle: `${data.makeSlug} ${data.modelSlug}`,
+        size: size.display_name,
+        message:
+          "We don't have fitment data for that vehicle yet. Check your current tyre sidewall or your door frame sticker before ordering.",
+      };
+    }
+
+    const { data: fit } = await db
+      .from("vehicle_fitment")
+      .select("is_standard")
+      .eq("model_id", model.id)
+      .eq("size_id", (product as unknown as { size_id: string }).size_id)
+      .maybeSingle();
+
+    const { data: recorded } = await db
+      .from("vehicle_fitment")
+      .select("is_standard,tyre_sizes(display_name,slug)")
+      .eq("model_id", model.id);
+
+    const recordedSizes = (recorded ?? []).map((row) => ({
+      ...((row as unknown as { tyre_sizes: { display_name: string; slug: string } }).tyre_sizes),
+      isStandard: (row as { is_standard: boolean }).is_standard,
+    }));
+
+    if (fit) {
+      return {
+        status: "fits" as const,
+        vehicle: `${make.name} ${model.name}`,
+        size: size.display_name,
+        isStandard: fit.is_standard,
+        recordedSizes,
+        message: fit.is_standard
+          ? `${size.display_name} is the standard size recorded for the ${make.name} ${model.name}.`
+          : `${size.display_name} is recorded as a fitting size for the ${make.name} ${model.name}.`,
+      };
+    }
+
+    if (recordedSizes.length) {
+      return {
+        status: "not-compatible" as const,
+        vehicle: `${make.name} ${model.name}`,
+        size: size.display_name,
+        recordedSizes,
+        message: `${size.display_name} is not among the sizes we have recorded for the ${make.name} ${model.name}.`,
+      };
+    }
+
+    return {
+      status: "confirm" as const,
+      vehicle: `${make.name} ${model.name}`,
+      size: size.display_name,
+      recordedSizes,
+      message:
+        "We don't have recorded sizes for this model yet. Confirm the size on your tyre sidewall or door frame sticker.",
+    };
+  });
