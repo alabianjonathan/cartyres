@@ -34,15 +34,27 @@ function VehiclesIndex() {
     "foton", "gac", "geely", "great-wall", "haval", "hongqi", "jac", "jaecoo", "jetour", "leapmotor",
     "maxus", "mg", "nio", "omoda", "seres", "wuling", "xpeng", "zeekr", "zotye",
   ]);
+  const priorityMakes = ["toyota", "lexus", "mercedes-benz", "honda", "hyundai"];
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return vehicles.filter((vehicle) => {
-      const matchesSearch = !needle || `${vehicle.makeName} ${vehicle.modelName}`.toLowerCase().includes(needle);
-      const matchesView = directoryView === "all"
-        || (directoryView === "verified" && vehicle.sizes.length > 0)
-        || (directoryView === "chinese" && chineseMakes.has(vehicle.makeSlug));
-      return matchesSearch && matchesView;
-    });
+    return vehicles
+      .filter((vehicle) => {
+        const matchesSearch = !needle || `${vehicle.makeName} ${vehicle.modelName}`.toLowerCase().includes(needle);
+        const matchesView = directoryView === "all"
+          || (directoryView === "verified" && vehicle.sizes.length > 0)
+          || (directoryView === "chinese" && chineseMakes.has(vehicle.makeSlug));
+        return matchesSearch && matchesView;
+      })
+      .sort((a, b) => {
+        const aPriority = priorityMakes.indexOf(a.makeSlug);
+        const bPriority = priorityMakes.indexOf(b.makeSlug);
+        const aRank = aPriority === -1 ? priorityMakes.length : aPriority;
+        const bRank = bPriority === -1 ? priorityMakes.length : bPriority;
+        if (aRank !== bRank) return aRank - bRank;
+        if (a.makeName !== b.makeName) return a.makeName.localeCompare(b.makeName);
+        if (Boolean(a.sizes.length) !== Boolean(b.sizes.length)) return b.sizes.length - a.sizes.length;
+        return a.modelName.localeCompare(b.modelName);
+      });
   }, [directoryView, query, vehicles]);
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
@@ -92,6 +104,14 @@ function VehiclesIndex() {
               className="text-xs"
             >
               {label}
+            </Button>
+          ))}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <span className="font-bold text-foreground">Popular first:</span>
+          {["Toyota", "Lexus", "Mercedes-Benz", "Honda", "Hyundai"].map((make) => (
+            <Button key={make} type="button" size="sm" variant="outline" onClick={() => setQuery(make)} className="h-8 text-xs">
+              {make}
             </Button>
           ))}
         </div>
