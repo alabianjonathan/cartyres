@@ -292,18 +292,22 @@ export const getVehiclePage = createServerFn({ method: "GET" })
       isStandard: (row as { is_standard: boolean }).is_standard,
     }));
 
-    const db2 = publicDb();
-    const { data: products } = await db2
-      .from("products")
-      .select(PRODUCT_SELECT)
-      .in("size_id", sizes.map((s) => s.id))
-      .order("price_min");
+    let products: unknown[] = [];
+    if (sizes.length > 0) {
+      const db2 = publicDb();
+      const { data } = await db2
+        .from("products")
+        .select(PRODUCT_SELECT)
+        .in("size_id", sizes.map((s) => s.id))
+        .order("price_min");
+      products = data ?? [];
+    }
 
     return {
       make: { slug: make.slug, name: make.name },
       model: { slug: model.slug, name: model.name },
       sizes,
-      products: (products ?? []) as unknown as ProductRow[],
+      products: products as ProductRow[],
     };
   });
 

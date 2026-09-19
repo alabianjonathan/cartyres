@@ -49,6 +49,7 @@ export const Route = createFileRoute("/$vehicle")({
 function VehiclePage() {
   const { make, model, sizes, products } = Route.useLoaderData();
   const standard = sizes.find((size) => size.isStandard);
+  const hasVerifiedFitment = sizes.length > 0;
 
   return (
     <div>
@@ -67,13 +68,15 @@ function VehiclePage() {
         {make.name} {model.name} tyres
       </h1>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-        {standard
+         {standard
           ? `The standard size we have recorded for the ${make.name} ${model.name} is ${standard.display_name}.`
-          : `We have ${sizes.length} tyre size${sizes.length === 1 ? "" : "s"} recorded for the ${make.name} ${model.name}.`}{" "}
+           : hasVerifiedFitment
+             ? `We have ${sizes.length} tyre size${sizes.length === 1 ? "" : "s"} recorded for the ${make.name} ${model.name}.`
+             : `This model is in our car directory, but we do not have a verified tyre size for it yet.`}{" "}
         Always confirm against your own sidewall or door frame sticker, since trims differ.
       </p>
        <div className="mt-7 grid grid-cols-2 gap-4 text-xs sm:grid-cols-4">
-         {[{ Icon: Car, label: "Recorded fitment" }, { Icon: ShieldCheck, label: "Trusted brands" }, { Icon: Truck, label: "Delivery request" }, { Icon: Headphones, label: "Expert support" }].map(({ Icon, label }) => <div key={label} className="flex items-center gap-2 font-semibold"><Icon className="h-5 w-5 shrink-0 text-primary" />{label}</div>)}
+          {[{ Icon: Car, label: hasVerifiedFitment ? "Verified fitment" : "Model directory" }, { Icon: ShieldCheck, label: "Trusted brands" }, { Icon: Truck, label: "Delivery request" }, { Icon: Headphones, label: "Expert support" }].map(({ Icon, label }) => <div key={label} className="flex items-center gap-2 font-semibold"><Icon className="h-5 w-5 shrink-0 text-primary" />{label}</div>)}
        </div>
       </div>
       <div className="relative min-h-64 self-stretch lg:min-h-[340px]"><img src={heroImage} alt="Modern car beside a set of tyres" width={1536} height={1024} className="absolute inset-0 h-full w-full object-contain" /></div>
@@ -84,21 +87,21 @@ function VehiclePage() {
         <div>
           <div className="eyebrow text-primary">Fitment overview</div>
           <h2 className="mt-2 font-display text-2xl">About {make.name} {model.name} tyre sizes</h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">Our catalogue currently records {sizes.length} tyre size{sizes.length === 1 ? "" : "s"} for this model. Different trims and production years may use different wheels, so check the markings on your fitted tyre before buying.</p>
-          <div className="mt-6 flex items-center gap-3 text-sm font-semibold"><BadgeCheck className="h-5 w-5 text-primary" />Matched only from recorded catalogue fitment</div>
+           <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{hasVerifiedFitment ? `Our catalogue currently records ${sizes.length} tyre size${sizes.length === 1 ? "" : "s"} for this model.` : "We have not attached a tyre size to this model because we only publish fitment details from verified records."} Different trims and production years may use different wheels, so check the markings on your fitted tyre before buying.</p>
+           <div className="mt-6 flex items-center gap-3 text-sm font-semibold"><BadgeCheck className="h-5 w-5 text-primary" />{hasVerifiedFitment ? "Matched only from recorded catalogue fitment" : "No size has been guessed or inferred"}</div>
         </div>
         <div className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">
           <h2 className="font-display text-lg">Recorded tyre sizes</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {sizes.map((size) => <Link key={size.slug} to="/tyres/$size" params={{ size: size.slug }} className={`flex min-h-12 items-center justify-center rounded-md border px-3 text-center text-sm font-bold transition hover:border-primary ${size.isStandard ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}>{size.display_name}</Link>)}
-          </div>
-          <p className="mt-4 text-xs text-muted-foreground">Highlighted size is recorded as standard. Confirm your exact trim before ordering.</p>
+           {hasVerifiedFitment ? <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+             {sizes.map((size) => <Link key={size.slug} to="/tyres/$size" params={{ size: size.slug }} className={`flex min-h-12 items-center justify-center rounded-md border px-3 text-center text-sm font-bold transition hover:border-primary ${size.isStandard ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}>{size.display_name}</Link>)}
+           </div> : <div className="mt-4 rounded-md bg-muted p-4 text-sm leading-6 text-muted-foreground">Find the code on your tyre sidewall, such as 205/55 R16, then browse our catalogue by that exact size.</div>}
+           <p className="mt-4 text-xs text-muted-foreground">{hasVerifiedFitment ? "Highlighted size is recorded as standard. Confirm your exact trim before ordering." : "Never order using the model name alone. Confirm the exact size on the vehicle."}</p>
         </div>
       </section>
 
       <section className="border-y border-border bg-muted/35 py-10 sm:py-14">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><div className="eyebrow text-primary">Available catalogue</div><h2 className="mt-2 font-display text-2xl">Tyres for {make.name} {model.name}</h2><p className="mt-1 text-sm text-muted-foreground">Showing {products.length} tyre option{products.length === 1 ? "" : "s"} across all recorded sizes.</p></div><Button asChild variant="outline"><Link to="/fitment">Check another tyre <ArrowRight /></Link></Button></div>
+           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><div className="eyebrow text-primary">{hasVerifiedFitment ? "Available catalogue" : "Shop safely by size"}</div><h2 className="mt-2 font-display text-2xl">{hasVerifiedFitment ? `Tyres for ${make.name} ${model.name}` : "Use the size on your tyre"}</h2><p className="mt-1 text-sm text-muted-foreground">{hasVerifiedFitment ? `Showing ${products.length} tyre option${products.length === 1 ? "" : "s"} across all recorded sizes.` : "Once you have the exact sidewall size, compare only matching catalogue tyres."}</p></div><Button asChild variant="outline"><Link to={hasVerifiedFitment ? "/fitment" : "/find/size"}>{hasVerifiedFitment ? "Check another tyre" : "Shop by tyre size"} <ArrowRight /></Link></Button></div>
 
           {products.length ? (
             <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
@@ -107,8 +110,8 @@ function VehiclePage() {
               ))}
             </div>
           ) : (
-            <p className="mt-8 rounded-lg border border-border bg-card p-6 text-sm">
-              We don't have tyres in stock for the recorded sizes right now.
+             <p className="mt-8 rounded-lg border border-border bg-card p-6 text-sm">
+               {hasVerifiedFitment ? "We don't have tyres in stock for the recorded sizes right now." : "Verified fitment for this model is still being added. Use the exact size on your vehicle to shop without guessing."}
             </p>
           )}
         </div>
