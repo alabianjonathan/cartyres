@@ -73,10 +73,10 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     .map(({ products: _products, ...brand }) => brand);
   const preferredVehicles = [
     "toyota-camry", "toyota-corolla", "toyota-rav4",
-    "lexus-rx350", "lexus-es",
-    "mercedes-benz-c-class", "mercedes-benz-e-class",
+    "lexus-rx",
+    "mercedes-benz-c-class",
     "honda-accord", "honda-cr-v",
-    "hyundai-sonata", "hyundai-tucson",
+    "hyundai-sonata",
   ];
   const popularVehicles = (vehicleModels ?? [])
     .map((row) => {
