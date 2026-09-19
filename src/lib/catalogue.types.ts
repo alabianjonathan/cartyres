@@ -35,6 +35,10 @@ export type BrandRow = {
   description: string | null;
 };
 
+export type BrandDirectoryRow = BrandRow & {
+  product_count: number;
+};
+
 export type MakeRow = {
   slug: string;
   name: string;
