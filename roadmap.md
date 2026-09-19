@@ -18,8 +18,8 @@
 - [ ] Prioritize Toyota, Lexus, Mercedes-Benz, Honda, and Hyundai size coverage before other makes
 - [ ] Add only sourced car tyre-size records, with no inferred compatibility
 - [x] Add pagination to Shop tyres by car
-- [ ] Verify pagination, search, filters, and tyre-size labels
+- [x] Verify pagination, search, filters, and tyre-size labels
 - [x] Review AffordableTyres.ng vehicle directory for useful structure and sourcing patterns
-- [ ] Change Shop tyres by car to a make-only directory
-- [ ] Add a dedicated make page listing that make’s models and verified sizes
-- [ ] Verify make-to-model browsing and pagination on desktop and mobile
+- [x] Change Shop tyres by car to a make-only directory
+- [x] Add a dedicated make page listing that make’s models and verified sizes
+- [x] Verify make-to-model browsing and pagination on desktop and mobile
