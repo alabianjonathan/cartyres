@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  ArrowRight, BadgeCheck, Car, CircleDollarSign, Gauge, Headphones,
+  ArrowRight, BadgeCheck, Car, ChevronRight, CircleDollarSign, Gauge, Headphones,
   MapPin, Mountain, ShieldCheck, Sparkles, Truck, Volume2, Waypoints,
 } from "lucide-react";
 import { getHomeData, getFinderData } from "@/lib/catalogue.functions";
@@ -54,6 +54,7 @@ function Home() {
   const newProducts = data.newProducts ?? [];
   const tokunboProducts = data.tokunboProducts ?? [];
   const makes = data.makes ?? [];
+  const popularVehicles = data.popularVehicles ?? [];
   const navigate = useNavigate();
   const { saveVehicle } = useStore();
   const [mode, setMode] = useState<"car" | "size">("car");
@@ -117,6 +118,45 @@ function Home() {
           <div className="flex items-end justify-between gap-4"><div><h2 className="font-display text-2xl sm:text-3xl">Shop by your needs</h2><p className="mt-1 text-sm text-muted-foreground">Find the right tyres for your driving style and budget.</p></div><Link to="/tyres" className="hidden text-sm font-bold text-primary sm:flex">View all options <ArrowRight className="ml-1 h-4 w-4" /></Link></div>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {NEEDS.map(({ label, Icon, to }) => <Link key={label} to={to} className="flex min-h-28 flex-col items-center justify-center rounded-lg border border-border bg-card p-3 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"><Icon className="h-6 w-6 text-primary" /><span className="mt-3 text-xs font-bold leading-tight">{label}</span></Link>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-card py-12 sm:py-16">
+        <div className="container-page">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="eyebrow text-primary">Shop by car</div>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl">Popular cars, correctly matched tyres</h2>
+              <p className="mt-2 max-w-2xl text-sm text-muted-foreground">Choose your car to see only the tyre sizes recorded for that model.</p>
+            </div>
+            <Link to="/vehicles" className="inline-flex items-center text-sm font-bold text-primary">Browse all cars <ArrowRight className="ml-1 h-4 w-4" /></Link>
+          </div>
+
+          <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {popularVehicles.map((car) => {
+              const standard = car.sizes.find((item) => item.isStandard) ?? car.sizes[0];
+              return (
+                <Link
+                  key={car.key}
+                  to="/$vehicle"
+                  params={{ vehicle: `${car.makeSlug}-${car.modelSlug}-tyres` }}
+                  className="group relative min-h-40 overflow-hidden rounded-lg border border-border bg-background p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:p-5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent text-primary"><Car className="h-6 w-6" /></div>
+                    <ChevronRight className="h-5 w-5 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" />
+                  </div>
+                  <div className="mt-5 font-display text-base">{car.makeName} {car.modelName}</div>
+                  <div className="mt-1 text-xs text-muted-foreground">{standard ? `Popular size: ${standard.displayName}` : `${car.sizes.length} recorded sizes`}</div>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 flex flex-col gap-4 rounded-lg bg-ink p-5 text-ink-foreground sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div><div className="font-display text-lg">Can’t see your car?</div><p className="mt-1 text-sm text-ink-foreground/65">Select its make and model to check our recorded fitment data.</p></div>
+            <Button asChild className="shrink-0"><Link to="/find/vehicle">Find tyres for my car <ArrowRight /></Link></Button>
           </div>
         </div>
       </section>
