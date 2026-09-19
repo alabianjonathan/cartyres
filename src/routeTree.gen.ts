@@ -10,11 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BrandsIndexRouteImport } from './routes/brands/index'
+import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
+import { Route as SizesIndexRouteImport } from './routes/sizes/index'
+import { Route as TyresIndexRouteImport } from './routes/tyres/index'
+import { Route as TyresSizeRouteImport } from './routes/tyres/$size'
 import { Route as ApiPublicImportCatalogueRouteImport } from './routes/api/public/import-catalogue'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandsIndexRoute = BrandsIndexRouteImport.update({
+  id: '/brands/',
+  path: '/brands/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandsBrandRoute = BrandsBrandRouteImport.update({
+  id: '/brands/$brand',
+  path: '/brands/$brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SizesIndexRoute = SizesIndexRouteImport.update({
+  id: '/sizes/',
+  path: '/sizes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TyresIndexRoute = TyresIndexRouteImport.update({
+  id: '/tyres/',
+  path: '/tyres/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TyresSizeRoute = TyresSizeRouteImport.update({
+  id: '/tyres/$size',
+  path: '/tyres/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicImportCatalogueRoute =
@@ -26,27 +56,69 @@ const ApiPublicImportCatalogueRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/brands/$brand': typeof BrandsBrandRoute
+  '/tyres/$size': typeof TyresSizeRoute
+  '/brands/': typeof BrandsIndexRoute
+  '/sizes/': typeof SizesIndexRoute
+  '/tyres/': typeof TyresIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/brands/$brand': typeof BrandsBrandRoute
+  '/tyres/$size': typeof TyresSizeRoute
+  '/brands': typeof BrandsIndexRoute
+  '/sizes': typeof SizesIndexRoute
+  '/tyres': typeof TyresIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/brands/$brand': typeof BrandsBrandRoute
+  '/tyres/$size': typeof TyresSizeRoute
+  '/brands/': typeof BrandsIndexRoute
+  '/sizes/': typeof SizesIndexRoute
+  '/tyres/': typeof TyresIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/import-catalogue'
+  fullPaths:
+    | '/'
+    | '/brands/$brand'
+    | '/tyres/$size'
+    | '/brands/'
+    | '/sizes/'
+    | '/tyres/'
+    | '/api/public/import-catalogue'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/import-catalogue'
-  id: '__root__' | '/' | '/api/public/import-catalogue'
+  to:
+    | '/'
+    | '/brands/$brand'
+    | '/tyres/$size'
+    | '/brands'
+    | '/sizes'
+    | '/tyres'
+    | '/api/public/import-catalogue'
+  id:
+    | '__root__'
+    | '/'
+    | '/brands/$brand'
+    | '/tyres/$size'
+    | '/brands/'
+    | '/sizes/'
+    | '/tyres/'
+    | '/api/public/import-catalogue'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BrandsBrandRoute: typeof BrandsBrandRoute
+  TyresSizeRoute: typeof TyresSizeRoute
+  BrandsIndexRoute: typeof BrandsIndexRoute
+  SizesIndexRoute: typeof SizesIndexRoute
+  TyresIndexRoute: typeof TyresIndexRoute
   ApiPublicImportCatalogueRoute: typeof ApiPublicImportCatalogueRoute
 }
 
@@ -57,6 +129,41 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brands/': {
+      id: '/brands/'
+      path: '/brands'
+      fullPath: '/brands/'
+      preLoaderRoute: typeof BrandsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brands/$brand': {
+      id: '/brands/$brand'
+      path: '/brands/$brand'
+      fullPath: '/brands/$brand'
+      preLoaderRoute: typeof BrandsBrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sizes/': {
+      id: '/sizes/'
+      path: '/sizes'
+      fullPath: '/sizes/'
+      preLoaderRoute: typeof SizesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tyres/': {
+      id: '/tyres/'
+      path: '/tyres'
+      fullPath: '/tyres/'
+      preLoaderRoute: typeof TyresIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tyres/$size': {
+      id: '/tyres/$size'
+      path: '/tyres/$size'
+      fullPath: '/tyres/$size'
+      preLoaderRoute: typeof TyresSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/import-catalogue': {
@@ -71,6 +178,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BrandsBrandRoute: BrandsBrandRoute,
+  TyresSizeRoute: TyresSizeRoute,
+  BrandsIndexRoute: BrandsIndexRoute,
+  SizesIndexRoute: SizesIndexRoute,
+  TyresIndexRoute: TyresIndexRoute,
   ApiPublicImportCatalogueRoute: ApiPublicImportCatalogueRoute,
 }
 export const routeTree = rootRouteImport
