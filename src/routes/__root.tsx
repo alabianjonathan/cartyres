@@ -90,6 +90,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Buy car tyres in Nigeria with confidence. Search by vehicle or tyre size, compare real prices in naira, and get recommendations based on your budget and driving needs.",
       },
       { name: "author", content: "CarTyres.ng" },
+      {
+        name: "google-site-verification",
+        content: "WDs9Neq2Rh9nbnA2li8hBPpe4Sll_ttkvYJYiHFk8Qk",
+      },
       { property: "og:title", content: "CarTyres.ng | Find the right tyres for your car" },
       {
         property: "og:description",
