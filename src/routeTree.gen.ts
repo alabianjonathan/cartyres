@@ -10,17 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VehicleRouteImport } from './routes/$vehicle'
+import { Route as CartRouteImport } from './routes/cart'
 import { Route as BrandsIndexRouteImport } from './routes/brands/index'
 import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
 import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
 import { Route as SizesIndexRouteImport } from './routes/sizes/index'
 import { Route as TyresIndexRouteImport } from './routes/tyres/index'
 import { Route as TyresSizeRouteImport } from './routes/tyres/$size'
+import { Route as VehiclesIndexRouteImport } from './routes/vehicles/index'
 import { Route as ApiPublicImportCatalogueRouteImport } from './routes/api/public/import-catalogue'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VehicleRoute = VehicleRouteImport.update({
+  id: '/$vehicle',
+  path: '/$vehicle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
@@ -53,6 +66,11 @@ const TyresSizeRoute = TyresSizeRouteImport.update({
   path: '/tyres/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VehiclesIndexRoute = VehiclesIndexRouteImport.update({
+  id: '/vehicles/',
+  path: '/vehicles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicImportCatalogueRoute =
   ApiPublicImportCatalogueRouteImport.update({
     id: '/api/public/import-catalogue',
@@ -62,76 +80,97 @@ const ApiPublicImportCatalogueRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$vehicle': typeof VehicleRoute
+  '/cart': typeof CartRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands/': typeof BrandsIndexRoute
   '/sizes/': typeof SizesIndexRoute
   '/tyres/': typeof TyresIndexRoute
+  '/vehicles/': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$vehicle': typeof VehicleRoute
+  '/cart': typeof CartRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands': typeof BrandsIndexRoute
   '/sizes': typeof SizesIndexRoute
   '/tyres': typeof TyresIndexRoute
+  '/vehicles': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$vehicle': typeof VehicleRoute
+  '/cart': typeof CartRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
   '/brands/': typeof BrandsIndexRoute
   '/sizes/': typeof SizesIndexRoute
   '/tyres/': typeof TyresIndexRoute
+  '/vehicles/': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$vehicle'
+    | '/cart'
     | '/brands/$brand'
     | '/products/$slug'
     | '/tyres/$size'
     | '/brands/'
     | '/sizes/'
     | '/tyres/'
+    | '/vehicles/'
     | '/api/public/import-catalogue'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$vehicle'
+    | '/cart'
     | '/brands/$brand'
     | '/products/$slug'
     | '/tyres/$size'
     | '/brands'
     | '/sizes'
     | '/tyres'
+    | '/vehicles'
     | '/api/public/import-catalogue'
   id:
     | '__root__'
     | '/'
+    | '/$vehicle'
+    | '/cart'
     | '/brands/$brand'
     | '/products/$slug'
     | '/tyres/$size'
     | '/brands/'
     | '/sizes/'
     | '/tyres/'
+    | '/vehicles/'
     | '/api/public/import-catalogue'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  VehicleRoute: typeof VehicleRoute
+  CartRoute: typeof CartRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   TyresSizeRoute: typeof TyresSizeRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   SizesIndexRoute: typeof SizesIndexRoute
   TyresIndexRoute: typeof TyresIndexRoute
+  VehiclesIndexRoute: typeof VehiclesIndexRoute
   ApiPublicImportCatalogueRoute: typeof ApiPublicImportCatalogueRoute
 }
 
@@ -142,6 +181,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$vehicle': {
+      id: '/$vehicle'
+      path: '/$vehicle'
+      fullPath: '/$vehicle'
+      preLoaderRoute: typeof VehicleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/brands/': {
@@ -186,6 +239,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TyresSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vehicles/': {
+      id: '/vehicles/'
+      path: '/vehicles'
+      fullPath: '/vehicles/'
+      preLoaderRoute: typeof VehiclesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/import-catalogue': {
       id: '/api/public/import-catalogue'
       path: '/api/public/import-catalogue'
@@ -198,12 +258,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  VehicleRoute: VehicleRoute,
+  CartRoute: CartRoute,
   BrandsBrandRoute: BrandsBrandRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   TyresSizeRoute: TyresSizeRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   SizesIndexRoute: SizesIndexRoute,
   TyresIndexRoute: TyresIndexRoute,
+  VehiclesIndexRoute: VehiclesIndexRoute,
   ApiPublicImportCatalogueRoute: ApiPublicImportCatalogueRoute,
 }
 export const routeTree = rootRouteImport
