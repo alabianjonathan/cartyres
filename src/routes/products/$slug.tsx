@@ -84,10 +84,13 @@ function ProductPage() {
       <nav className="text-xs text-muted-foreground">
         <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
         <Link to="/tyres" className="hover:text-foreground">Tyres</Link> /{" "}
+        <Link to="/brands/$brand" params={{ brand: product.brand.slug }} className="hover:text-foreground">
+          {product.brand.name}
+        </Link>{" "}
+        /{" "}
         <Link to="/tyres/$size" params={{ size: product.size.slug }} className="hover:text-foreground">
           {product.size.display_name}
-        </Link>{" "}
-        / {product.brand.name}
+        </Link>
       </nav>
 
       <div className="mt-4 grid gap-10 lg:grid-cols-2">
