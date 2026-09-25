@@ -47,6 +47,56 @@ export type Database = {
         }
         Relationships: []
       }
+      external_tyre_offers: {
+        Row: {
+          availability: string
+          brand_name: string
+          checked_at: string
+          created_at: string
+          id: string
+          name: string
+          price_ngn: number | null
+          seller_name: string
+          size_id: string
+          source_url: string
+          updated_at: string
+        }
+        Insert: {
+          availability?: string
+          brand_name: string
+          checked_at?: string
+          created_at?: string
+          id?: string
+          name: string
+          price_ngn?: number | null
+          seller_name: string
+          size_id: string
+          source_url: string
+          updated_at?: string
+        }
+        Update: {
+          availability?: string
+          brand_name?: string
+          checked_at?: string
+          created_at?: string
+          id?: string
+          name?: string
+          price_ngn?: number | null
+          seller_name?: string
+          size_id?: string
+          source_url?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "external_tyre_offers_size_id_fkey"
+            columns: ["size_id"]
+            isOneToOne: false
+            referencedRelation: "tyre_sizes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           brand_id: string
