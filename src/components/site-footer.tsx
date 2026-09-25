@@ -16,8 +16,7 @@ export function SiteFooter() {
             />
           </Link>
           <p className="mt-3 max-w-xs text-sm text-ink-foreground/70">
-            Tyre shopping for Nigerian drivers. Real prices, real sizes, honest
-            recommendations from our own stock list.
+            CarTyres.ng helps drivers in Nigeria find and compare the right replacement tyres for their vehicles.
           </p>
         </div>
 
