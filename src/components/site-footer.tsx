@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/branding/cartyres-logo-dark.png.asset.json";
+import { companyLinks } from "@/components/company-page";
 
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-border bg-ink text-ink-foreground">
-      <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-5">
         <div>
           <Link to="/" aria-label="CarTyres.ng home" className="inline-block">
             <img
@@ -41,10 +42,17 @@ export function SiteFooter() {
         </div>
 
         <div>
+          <div className="eyebrow">Company</div>
+          <ul className="mt-3 space-y-2 text-sm text-ink-foreground/70">
+            {companyLinks.map((item) => <li key={item.to}><Link to={item.to} className="hover:text-ink-foreground">{item.label}</Link></li>)}
+          </ul>
+        </div>
+
+        <div>
           <div className="eyebrow">Good to know</div>
           <ul className="mt-3 space-y-2 text-sm text-ink-foreground/70">
             <li>Prices are in naira and shown as a range where fitting and size options vary.</li>
-            <li>We only list tyres we actually stock.</li>
+            <li>Independent retailer offers are shown separately from our catalogue.</li>
             <li>Always confirm your size on the tyre sidewall or door frame sticker.</li>
           </ul>
         </div>
