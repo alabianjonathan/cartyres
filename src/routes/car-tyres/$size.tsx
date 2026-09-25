@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ExternalLink } from "lucide-react";
 import { getSizePage } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/car-tyres/$size")({
 });
 
 function SizePage() {
-  const { size, products, vehicles } = Route.useLoaderData();
+  const { size, products, offers, vehicles } = Route.useLoaderData();
   const cheapest = products[0];
   const pagination = useListPagination(products, PAGE_SIZE);
 
@@ -62,10 +63,35 @@ function SizePage() {
         </div>
       ) : (
         <p className="mt-8 rounded-xl border border-border bg-muted/40 p-6 text-sm">
-          We don't currently stock this size.
+          We don't currently list this size for purchase on CarTyres.ng.
         </p>
       )}
       <ListPagination {...pagination} total={products.length} pageSize={PAGE_SIZE} label={`${size.display_name} tyres`} onPageChange={pagination.goToPage} />
+
+      {products.length === 0 && offers.length === 0 && (
+        <div className="mt-5 text-sm text-muted-foreground">
+          No exact-size retailer offer has been verified yet. <a href={`https://www.google.com/search?q=${encodeURIComponent(`${size.display_name} tyre buy Nigeria`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">Search the web for {size.display_name}<ExternalLink size={14} aria-hidden="true" /></a>
+        </div>
+      )}
+
+      {offers.length > 0 && (
+        <section className="mt-12 border-t border-border pt-9" aria-label="Other retailers">
+          <h2 className="font-display text-xl font-bold">Also found at other retailers</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">These are independent retailer listings, not CarTyres.ng stock. Check the seller’s page for the latest price and availability before buying.</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {offers.map((offer) => (
+              <article key={offer.id} className="flex min-w-0 flex-col rounded-md border border-border bg-card p-4">
+                <span className="text-xs font-semibold text-muted-foreground">{offer.seller_name} · External listing</span>
+                <h3 className="mt-2 font-display text-base font-bold">{offer.name}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{offer.brand_name} · {size.display_name}</p>
+                {offer.price_ngn != null && <p className="mt-3 text-lg font-bold">{naira(offer.price_ngn)} <span className="text-xs font-normal text-muted-foreground">shown when checked</span></p>}
+                <p className="mt-1 text-xs text-muted-foreground">{offer.availability === "available" ? "Seller listed as available" : offer.availability === "out_of_stock" ? "Seller listed as out of stock" : "Availability unconfirmed"} · Checked {new Date(offer.checked_at).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}</p>
+                <a href={offer.source_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">View at {offer.seller_name}<ExternalLink size={15} aria-hidden="true" /></a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {vehicles.length ? (
         <section className="mt-12">

@@ -230,14 +230,20 @@ export const getSizePage = createServerFn({ method: "GET" })
       .maybeSingle();
     if (!size) return null;
 
-    const [products, { data: fitment }] = await Promise.all([
+    const [products, { data: fitment }, { data: offers, error: offerError }] = await Promise.all([
       queryProducts({ sizeSlug: data.slug }),
       db
         .from("vehicle_fitment")
         .select("is_standard,vehicle_models(slug,name,vehicle_makes(slug,name))")
         .eq("size_id", size.id)
         .limit(40),
+      db.from("external_tyre_offers")
+        .select("id,name,brand_name,seller_name,source_url,price_ngn,availability,checked_at")
+        .eq("size_id", size.id)
+        .order("checked_at", { ascending: false })
+        .limit(12),
     ]);
+    if (offerError) throw offerError;
 
     const vehicles = (fitment ?? []).map((row) => {
       const model = (row as unknown as {
@@ -252,7 +258,7 @@ export const getSizePage = createServerFn({ method: "GET" })
       };
     });
 
-    return { size: size as SizeRow, products, vehicles };
+    return { size: size as SizeRow, products, offers: offers ?? [], vehicles };
   });
 
 export const listSizes = createServerFn({ method: "GET" }).handler(async () => {
@@ -288,9 +294,21 @@ export const getSizeDirectory = createServerFn({ method: "GET" }).handler(async 
     if (!data || data.length < pageSize) break;
   }
 
+  const externalCounts = new Map<string, number>();
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await db.from("external_tyre_offers")
+      .select("size_id")
+      .order("id")
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    for (const row of data ?? []) externalCounts.set(row.size_id, (externalCounts.get(row.size_id) ?? 0) + 1);
+    if (!data || data.length < pageSize) break;
+  }
+
   return ((sizes ?? []) as SizeRow[]).map((size) => ({
     ...size,
     inStockCount: counts.get(size.id) ?? 0,
+    externalOfferCount: externalCounts.get(size.id) ?? 0,
   }));
 });
 
