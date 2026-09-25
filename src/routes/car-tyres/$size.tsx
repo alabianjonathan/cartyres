@@ -2,6 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getSizePage } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
+import { ListPagination, useListPagination } from "@/components/list-pagination";
+
+const PAGE_SIZE = 24;
 
 export const Route = createFileRoute("/car-tyres/$size")({
   loader: async ({ params }) => {
@@ -33,6 +36,7 @@ export const Route = createFileRoute("/car-tyres/$size")({
 function SizePage() {
   const { size, products, vehicles } = Route.useLoaderData();
   const cheapest = products[0];
+  const pagination = useListPagination(products, PAGE_SIZE);
 
   return (
     <div className="container-page py-10">
@@ -52,7 +56,7 @@ function SizePage() {
 
       {products.length ? (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product) => (
+          {pagination.visible.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
@@ -61,6 +65,7 @@ function SizePage() {
           We don't currently stock this size.
         </p>
       )}
+      <ListPagination {...pagination} total={products.length} pageSize={PAGE_SIZE} label={`${size.display_name} tyres`} onPageChange={pagination.goToPage} />
 
       {vehicles.length ? (
         <section className="mt-12">
