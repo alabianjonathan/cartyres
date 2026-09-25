@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { publicDb } from "@/lib/supabase-public.server";
 import {
   fetchAllRows,
-  publicDb,
   sitemapErrorResponse,
   urlSetXml,
   xmlResponse,
