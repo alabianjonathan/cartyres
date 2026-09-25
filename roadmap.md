@@ -1,6 +1,7 @@
 # Roadmap
 
 - [x] Add seven substantive Company pages, link them in the footer, and include public pages in the sitemap without inventing contact or policy commitments
+- [x] Add page-specific structured data to the seven Company pages while retaining their unique titles, descriptions, and canonical URLs
 
 - [x] Paginate tyre listings, brand and size directories; preserve filter and sort results
 

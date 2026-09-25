@@ -15,6 +15,7 @@ export const companyLinks = [
 export function companyHead(title: string, description: string, path: string) {
   const fullTitle = `${title} | CarTyres.ng`;
   const url = `https://cartyres.ng${path}`;
+  const pageType = path === "/about" ? "AboutPage" : path === "/contact" ? "ContactPage" : "WebPage";
   return {
     meta: [
       { title: fullTitle },
@@ -26,6 +27,32 @@ export function companyHead(title: string, description: string, path: string) {
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: url }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": pageType,
+            "@id": `${url}#webpage`,
+            url,
+            name: fullTitle,
+            description,
+            inLanguage: "en-NG",
+            isPartOf: { "@type": "WebSite", "@id": "https://cartyres.ng/#website", name: "CarTyres.ng", url: "https://cartyres.ng/" },
+            breadcrumb: { "@id": `${url}#breadcrumb` },
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": `${url}#breadcrumb`,
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://cartyres.ng/" },
+              { "@type": "ListItem", position: 2, name: title, item: url },
+            ],
+          },
+        ],
+      }),
+    }],
   };
 }
 
