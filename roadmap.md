@@ -28,3 +28,4 @@
 - [x] Audit core SEO metadata, crawler access, and public search pages
 - [x] Expand the sitemap to cover all products, sizes, brands, car makes, and car models
 - [x] Add complete social-card metadata to every public content route
+- [x] Move tyre-size pages to /car-tyres/{size}, update links and sitemap, and redirect old size URLs

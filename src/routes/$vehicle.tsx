@@ -93,7 +93,7 @@ function VehiclePage() {
         <div className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">
           <h2 className="font-display text-lg">Recorded tyre sizes</h2>
            {hasVerifiedFitment ? <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-             {sizes.map((size) => <Link key={size.slug} to="/tyres/$size" params={{ size: size.slug }} className={`flex min-h-12 items-center justify-center rounded-md border px-3 text-center text-sm font-bold transition hover:border-primary ${size.isStandard ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}>{size.display_name}</Link>)}
+              {sizes.map((size) => <Link key={size.slug} to="/car-tyres/$size" params={{ size: size.slug }} className={`flex min-h-12 items-center justify-center rounded-md border px-3 text-center text-sm font-bold transition hover:border-primary ${size.isStandard ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}>{size.display_name}</Link>)}
            </div> : <div className="mt-4 rounded-md bg-muted p-4 text-sm leading-6 text-muted-foreground">Find the code on your tyre sidewall, such as 205/55 R16, then browse our catalogue by that exact size.</div>}
            <p className="mt-4 text-xs text-muted-foreground">{hasVerifiedFitment ? "Highlighted size is recorded as standard. Confirm your exact trim before ordering." : "Never order using the model name alone. Confirm the exact size on the vehicle."}</p>
         </div>

@@ -72,7 +72,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             "/find/budget",
             "/fitment",
             "/assistant",
-            ...sizes.map((row) => `/tyres/${row.slug}`),
+            ...sizes.map((row) => `/car-tyres/${row.slug}`),
             ...brands.map((row) => `/brands/${row.slug}`),
             ...products.map((row) => `/products/${row.slug}`),
             ...makes.map((row) => `/vehicles/${row.slug}`),

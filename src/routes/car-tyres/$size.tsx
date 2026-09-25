@@ -9,13 +9,14 @@ export const Route = createFileRoute("/car-tyres/$size")({
     if (!data) throw notFound();
     return data;
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     const size = loaderData?.size.display_name ?? "Tyre size";
     const from = loaderData?.products?.[0]?.price_min;
     const description = `Buy ${size} tyres in Nigeria${
       from ? ` from ${naira(from)} per tyre` : ""
     }. Compare brands, prices and fitting vehicles.`;
     return {
+      links: [{ rel: "canonical", href: `https://cartyres.ng/car-tyres/${encodeURIComponent(params.size)}` }],
       meta: [
         { title: `${size} Tyres in Nigeria | Prices & Brands | CarTyres.ng` },
         { name: "description", content: description },

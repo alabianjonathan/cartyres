@@ -94,7 +94,7 @@ function ProductPage() {
           {product.brand.name}
         </Link>{" "}
         /{" "}
-        <Link to="/tyres/$size" params={{ size: product.size.slug }} className="hover:text-foreground">
+        <Link to="/car-tyres/$size" params={{ size: product.size.slug }} className="hover:text-foreground">
           {product.size.display_name}
         </Link>
       </nav>
