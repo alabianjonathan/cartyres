@@ -153,8 +153,15 @@ async function queryProducts(filters: ProductFilters) {
   if (filters.sort === "price-desc") query = query.order("price_max", { ascending: false });
   else query = query.order("price_min", { ascending: true });
 
-  const { data } = await query.limit(200);
-  return rankProducts((data ?? []) as unknown as ProductRow[], filters.sort);
+  const rows: ProductRow[] = [];
+  const pageSize = 500;
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await query.range(from, from + pageSize - 1);
+    if (error) throw error;
+    rows.push(...((data ?? []) as unknown as ProductRow[]));
+    if (!data || data.length < pageSize) break;
+  }
+  return rankProducts(rows, filters.sort);
 }
 
 export const listProducts = createServerFn({ method: "GET" })
