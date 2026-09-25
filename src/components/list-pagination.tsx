@@ -38,7 +38,7 @@ export function ListPagination({ page, pageCount, total, pageSize, label, onPage
       <Button type="button" variant="outline" size="icon" onClick={() => onPageChange(page - 1)} disabled={page === 1} aria-label="Previous page"><ChevronLeft /></Button>
       {shown.map((number, index) => (
         <span key={number} className="flex items-center gap-2">
-          {index > 0 && number - shown[index - 1] > 1 ? <span aria-hidden="true" className="px-1 text-muted-foreground">…</span> : null}
+          {index > 0 && number - (shown[index - 1] ?? number) > 1 ? <span aria-hidden="true" className="px-1 text-muted-foreground">…</span> : null}
           <Button type="button" size="icon" variant={page === number ? "default" : "outline"} onClick={() => onPageChange(number)} aria-label={`Page ${number}`} aria-current={page === number ? "page" : undefined}>{number}</Button>
         </span>
       ))}
