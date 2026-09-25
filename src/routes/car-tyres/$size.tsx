@@ -34,7 +34,7 @@ export const Route = createFileRoute("/car-tyres/$size")({
 });
 
 function SizePage() {
-  const { size, products, offers, vehicles } = Route.useLoaderData();
+  const { size, products, offers, vehicles, relatedSizes, relatedProducts } = Route.useLoaderData();
   const cheapest = products[0];
   const pagination = useListPagination(products, PAGE_SIZE);
 
@@ -66,6 +66,26 @@ function SizePage() {
         </p>
       )}
       <ListPagination {...pagination} total={products.length} pageSize={PAGE_SIZE} label={`${size.display_name} tyres`} onPageChange={pagination.goToPage} />
+
+      {relatedSizes.length > 0 && (
+        <section className="mt-10" aria-label="Related sizes">
+          <h2 className="font-display text-xl font-bold">Related sizes with tyres listed</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">Only fit a different size if your vehicle manual, door-jamb placard or a tyre technician confirms it is approved for your car.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {relatedSizes.map((s) => (
+              <Link key={s.slug} to="/car-tyres/$size" params={{ size: s.slug }} className="rounded-md border border-border bg-card px-3 py-2 text-sm font-semibold hover:border-primary">
+                {s.display_name} <span className="text-xs font-normal text-muted-foreground">· {s.listings} {s.listings === 1 ? "listing" : "listings"}</span>
+              </Link>
+            ))}
+          </div>
+          {relatedProducts.length > 0 && (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {relatedProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+            </div>
+          )}
+        </section>
+      )}
+
 
       {offers.length > 0 && (
         <section className="mt-12 border-t border-border pt-9" aria-label="Other retailers">

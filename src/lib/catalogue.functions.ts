@@ -258,7 +258,37 @@ export const getSizePage = createServerFn({ method: "GET" })
       };
     });
 
-    return { size: size as SizeRow, products, offers: offers ?? [], vehicles };
+    let relatedSizes: { slug: string; display_name: string; listings: number }[] = [];
+    let relatedProducts: Awaited<ReturnType<typeof queryProducts>> = [];
+    if (products.length === 0 && (offers ?? []).length === 0) {
+      const { data: near } = await db
+        .from("tyre_sizes")
+        .select("id,slug,display_name,width,aspect_ratio,rim_diameter")
+        .gte("rim_diameter", size.rim_diameter - 1)
+        .lte("rim_diameter", size.rim_diameter + 1)
+        .neq("id", size.id);
+      const ids = (near ?? []).map((s) => s.id);
+      if (ids.length) {
+        const [{ data: p }, { data: o }] = await Promise.all([
+          db.from("products").select("size_id").in("size_id", ids),
+          db.from("external_tyre_offers").select("size_id").in("size_id", ids),
+        ]);
+        const counts = new Map<string, number>();
+        for (const r of [...(p ?? []), ...(o ?? [])]) counts.set(r.size_id, (counts.get(r.size_id) ?? 0) + 1);
+        const score = (s: { width: number; aspect_ratio: number; rim_diameter: number }) =>
+          Math.abs(s.rim_diameter - size.rim_diameter) * 100 + Math.abs(s.width - size.width) + Math.abs(s.aspect_ratio - size.aspect_ratio) * 2;
+        relatedSizes = (near ?? [])
+          .filter((s) => counts.has(s.id))
+          .sort((a, b) => score(a) - score(b))
+          .slice(0, 8)
+          .map((s) => ({ slug: s.slug, display_name: s.display_name, listings: counts.get(s.id) ?? 0 }));
+        const withStock = (near ?? []).filter((s) => (p ?? []).some((r) => r.size_id === s.id)).sort((a, b) => score(a) - score(b))[0];
+        if (withStock) relatedProducts = (await queryProducts({ sizeSlug: withStock.slug })).slice(0, 4);
+      }
+    }
+
+    return { size: size as SizeRow, products, offers: offers ?? [], vehicles, relatedSizes, relatedProducts };
+
   });
 
 export const listSizes = createServerFn({ method: "GET" }).handler(async () => {
