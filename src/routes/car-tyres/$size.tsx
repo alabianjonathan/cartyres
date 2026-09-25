@@ -3,7 +3,7 @@ import { getSizePage } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
 
-export const Route = createFileRoute("/tyres/$size")({
+export const Route = createFileRoute("/car-tyres/$size")({
   loader: async ({ params }) => {
     const data = await getSizePage({ data: { slug: params.size } });
     if (!data) throw notFound();
