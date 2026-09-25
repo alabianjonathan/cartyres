@@ -265,6 +265,35 @@ export const listSizes = createServerFn({ method: "GET" }).handler(async () => {
   return (data ?? []) as SizeRow[];
 });
 
+export const getSizeDirectory = createServerFn({ method: "GET" }).handler(async () => {
+  const db = publicDb();
+  const { data: sizes, error: sizeError } = await db
+    .from("tyre_sizes")
+    .select("id,display_name,slug,width,aspect_ratio,rim_diameter")
+    .order("rim_diameter")
+    .order("width")
+    .order("aspect_ratio");
+  if (sizeError) throw sizeError;
+
+  const counts = new Map<string, number>();
+  const pageSize = 500;
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await db.from("products")
+      .select("size_id")
+      .eq("stock_status", "in_stock")
+      .order("id")
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    for (const row of data ?? []) counts.set(row.size_id, (counts.get(row.size_id) ?? 0) + 1);
+    if (!data || data.length < pageSize) break;
+  }
+
+  return ((sizes ?? []) as SizeRow[]).map((size) => ({
+    ...size,
+    inStockCount: counts.get(size.id) ?? 0,
+  }));
+});
+
 export const listBrands = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
   const [{ data: brands }, { data: products }] = await Promise.all([

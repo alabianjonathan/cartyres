@@ -15,13 +15,14 @@ import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as FitmentRouteImport } from './routes/fitment'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SizesRouteImport } from './routes/sizes'
 import { Route as BrandsIndexRouteImport } from './routes/brands/index'
 import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
 import { Route as CarTyresSizeRouteImport } from './routes/car-tyres/$size'
 import { Route as FindBudgetRouteImport } from './routes/find/budget'
 import { Route as FindVehicleRouteImport } from './routes/find/vehicle'
 import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
-import { Route as SizesIndexRouteImport } from './routes/sizes/index'
+import { Route as TyreSizesIndexRouteImport } from './routes/tyre-sizes.index'
 import { Route as TyresIndexRouteImport } from './routes/tyres/index'
 import { Route as TyresSizeRouteImport } from './routes/tyres/$size'
 import { Route as VehiclesIndexRouteImport } from './routes/vehicles/index'
@@ -58,6 +59,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SizesRoute = SizesRouteImport.update({
+  id: '/sizes',
+  path: '/sizes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
   id: '/brands/',
   path: '/brands/',
@@ -88,9 +94,9 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
   path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SizesIndexRoute = SizesIndexRouteImport.update({
-  id: '/sizes/',
-  path: '/sizes/',
+const TyreSizesIndexRoute = TyreSizesIndexRouteImport.update({
+  id: '/tyre-sizes/',
+  path: '/tyre-sizes/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TyresIndexRoute = TyresIndexRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/fitment': typeof FitmentRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sizes': typeof SizesRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -135,7 +142,7 @@ export interface FileRoutesByFullPath {
   '/tyres/$size': typeof TyresSizeRoute
   '/vehicles/$make': typeof VehiclesMakeRoute
   '/brands/': typeof BrandsIndexRoute
-  '/sizes/': typeof SizesIndexRoute
+  '/tyre-sizes/': typeof TyreSizesIndexRoute
   '/tyres/': typeof TyresIndexRoute
   '/vehicles/': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/fitment': typeof FitmentRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sizes': typeof SizesRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -155,7 +163,7 @@ export interface FileRoutesByTo {
   '/tyres/$size': typeof TyresSizeRoute
   '/vehicles/$make': typeof VehiclesMakeRoute
   '/brands': typeof BrandsIndexRoute
-  '/sizes': typeof SizesIndexRoute
+  '/tyre-sizes': typeof TyreSizesIndexRoute
   '/tyres': typeof TyresIndexRoute
   '/vehicles': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/fitment': typeof FitmentRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sizes': typeof SizesRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -176,7 +185,7 @@ export interface FileRoutesById {
   '/tyres/$size': typeof TyresSizeRoute
   '/vehicles/$make': typeof VehiclesMakeRoute
   '/brands/': typeof BrandsIndexRoute
-  '/sizes/': typeof SizesIndexRoute
+  '/tyre-sizes/': typeof TyreSizesIndexRoute
   '/tyres/': typeof TyresIndexRoute
   '/vehicles/': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/fitment'
     | '/sitemap.xml'
+    | '/sizes'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -198,7 +208,7 @@ export interface FileRouteTypes {
     | '/tyres/$size'
     | '/vehicles/$make'
     | '/brands/'
-    | '/sizes/'
+    | '/tyre-sizes/'
     | '/tyres/'
     | '/vehicles/'
     | '/api/public/import-catalogue'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/fitment'
     | '/sitemap.xml'
+    | '/sizes'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -218,7 +229,7 @@ export interface FileRouteTypes {
     | '/tyres/$size'
     | '/vehicles/$make'
     | '/brands'
-    | '/sizes'
+    | '/tyre-sizes'
     | '/tyres'
     | '/vehicles'
     | '/api/public/import-catalogue'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/fitment'
     | '/sitemap.xml'
+    | '/sizes'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -238,7 +250,7 @@ export interface FileRouteTypes {
     | '/tyres/$size'
     | '/vehicles/$make'
     | '/brands/'
-    | '/sizes/'
+    | '/tyre-sizes/'
     | '/tyres/'
     | '/vehicles/'
     | '/api/public/import-catalogue'
@@ -251,6 +263,7 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   FitmentRoute: typeof FitmentRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SizesRoute: typeof SizesRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
   CarTyresSizeRoute: typeof CarTyresSizeRoute
   FindBudgetRoute: typeof FindBudgetRoute
@@ -259,7 +272,7 @@ export interface RootRouteChildren {
   TyresSizeRoute: typeof TyresSizeRoute
   VehiclesMakeRoute: typeof VehiclesMakeRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
-  SizesIndexRoute: typeof SizesIndexRoute
+  TyreSizesIndexRoute: typeof TyreSizesIndexRoute
   TyresIndexRoute: typeof TyresIndexRoute
   VehiclesIndexRoute: typeof VehiclesIndexRoute
   ApiPublicImportCatalogueRoute: typeof ApiPublicImportCatalogueRoute
@@ -309,6 +322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sizes': {
+      id: '/sizes'
+      path: '/sizes'
+      fullPath: '/sizes'
+      preLoaderRoute: typeof SizesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/': {
       id: '/brands/'
       path: '/brands'
@@ -351,11 +371,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sizes/': {
-      id: '/sizes/'
-      path: '/sizes'
-      fullPath: '/sizes/'
-      preLoaderRoute: typeof SizesIndexRouteImport
+    '/tyre-sizes/': {
+      id: '/tyre-sizes/'
+      path: '/tyre-sizes'
+      fullPath: '/tyre-sizes/'
+      preLoaderRoute: typeof TyreSizesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tyres/': {
@@ -403,6 +423,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   FitmentRoute: FitmentRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SizesRoute: SizesRoute,
   BrandsBrandRoute: BrandsBrandRoute,
   CarTyresSizeRoute: CarTyresSizeRoute,
   FindBudgetRoute: FindBudgetRoute,
@@ -411,7 +432,7 @@ const rootRouteChildren: RootRouteChildren = {
   TyresSizeRoute: TyresSizeRoute,
   VehiclesMakeRoute: VehiclesMakeRoute,
   BrandsIndexRoute: BrandsIndexRoute,
-  SizesIndexRoute: SizesIndexRoute,
+  TyreSizesIndexRoute: TyreSizesIndexRoute,
   TyresIndexRoute: TyresIndexRoute,
   VehiclesIndexRoute: VehiclesIndexRoute,
   ApiPublicImportCatalogueRoute: ApiPublicImportCatalogueRoute,

@@ -42,7 +42,7 @@ function SizePage() {
     <div className="container-page py-10">
       <nav className="text-xs text-muted-foreground">
         <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
-        <Link to="/sizes" className="hover:text-foreground">Sizes</Link> / {size.display_name}
+        <Link to="/tyre-sizes" className="hover:text-foreground">Sizes</Link> / {size.display_name}
       </nav>
 
       <h1 className="mt-2 font-display text-3xl font-extrabold">

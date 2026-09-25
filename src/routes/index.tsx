@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
 
 const NEEDS = [
   { label: "Find tyres for my car", Icon: Car, to: "/find/vehicle" as const },
-  { label: "Shop by tyre size", Icon: Waypoints, to: "/sizes" as const },
+  { label: "Shop by tyre size", Icon: Waypoints, to: "/tyre-sizes" as const },
   { label: "Shop by budget", Icon: CircleDollarSign, to: "/find/budget" as const },
   { label: "Highway driving", Icon: Mountain, to: "/assistant" as const },
   { label: "Wet-road driving", Icon: Sparkles, to: "/assistant" as const },

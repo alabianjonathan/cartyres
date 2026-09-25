@@ -74,7 +74,7 @@ function FindByVehicle() {
         </button>
         <p className="mt-3 text-xs text-muted-foreground">
           Can't find your model? Use your tyre size instead —{" "}
-          <Link to="/sizes" className="font-semibold text-primary">browse sizes</Link>.
+          <Link to="/tyre-sizes" className="font-semibold text-primary">browse sizes</Link>.
         </p>
       </div>
     </div>

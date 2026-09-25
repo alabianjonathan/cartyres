@@ -65,7 +65,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           const urls = new Set([
             "/",
             "/tyres",
-            "/sizes",
+            "/tyre-sizes",
             "/brands",
             "/vehicles",
             "/find/vehicle",

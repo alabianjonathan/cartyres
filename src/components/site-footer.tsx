@@ -25,7 +25,7 @@ export function SiteFooter() {
           <div className="eyebrow">Shop</div>
           <ul className="mt-3 space-y-2 text-sm text-ink-foreground/70">
             <li><Link to="/tyres" className="hover:text-foreground">All tyres</Link></li>
-            <li><Link to="/sizes" className="hover:text-foreground">Shop by size</Link></li>
+            <li><Link to="/tyre-sizes" className="hover:text-foreground">Shop by size</Link></li>
             <li><Link to="/brands" className="hover:text-foreground">Brands</Link></li>
             <li><Link to="/vehicles" className="hover:text-foreground">Tyres by car</Link></li>
           </ul>
