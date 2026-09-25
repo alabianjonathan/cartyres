@@ -34,3 +34,4 @@
 - [x] Compare Tyreman's publicly visible size listings, add missing size entries, and make the size directory searchable without claiming unlisted stock
 
 - [x] Redesign the tyre-size directory, move it to /tyre-sizes with a permanent redirect and update its search metadata
+- [ ] Import verified tyre inventory for sizes without products — blocked until the product inventory file or list is supplied
