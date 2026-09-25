@@ -12,9 +12,9 @@ export const Route = createFileRoute("/car-tyres/$size")({
   head: ({ loaderData, params }) => {
     const size = loaderData?.size.display_name ?? "Tyre size";
     const from = loaderData?.products?.[0]?.price_min;
-    const description = `Buy ${size} tyres in Nigeria${
-      from ? ` from ${naira(from)} per tyre` : ""
-    }. Compare brands, prices and fitting vehicles.`;
+    const description = from
+      ? `Shop ${size} tyres in Nigeria from ${naira(from)} per tyre. Compare available brands, prices and recorded fitting vehicles.`
+      : `Explore ${size} tyres in Nigeria, check current stock and see recorded fitting vehicles. Confirm your tyre size before ordering.`;
     return {
       links: [{ rel: "canonical", href: `https://cartyres.ng/car-tyres/${encodeURIComponent(params.size)}` }],
       meta: [
@@ -45,8 +45,8 @@ function SizePage() {
         {size.display_name} tyres
       </h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        {products.length} tyres in stock in this size
-        {cheapest ? `, from ${naira(cheapest.price_min)} per tyre` : ""}. Width {size.width}mm,
+         {products.length ? `${products.length} tyre listings in this size` : "No tyres currently listed in this size"}
+         {cheapest ? `, from ${naira(cheapest.price_min)} per tyre` : ""}. Width {size.width}mm,
         profile {size.aspect_ratio}, rim {size.rim_diameter} inches.
       </p>
 

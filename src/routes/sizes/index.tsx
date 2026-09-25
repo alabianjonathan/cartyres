@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { listSizes } from "@/lib/catalogue.functions";
+import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/sizes/")({
   loader: () => listSizes(),
@@ -9,7 +11,7 @@ export const Route = createFileRoute("/sizes/")({
       {
         name: "description",
         content:
-          "Every tyre size we stock in Nigeria, from 13-inch to 20-inch rims. Pick your size and compare prices.",
+          "Browse tyre sizes by rim diameter, from 13-inch to 24-inch rims. Check each size for current catalogue availability.",
       },
       { property: "og:title", content: "Shop tyres by size | CarTyres.ng" },
       { property: "og:description", content: "Pick your tyre size and compare real naira prices." },
@@ -22,7 +24,12 @@ export const Route = createFileRoute("/sizes/")({
 
 function SizesIndex() {
   const sizes = Route.useLoaderData();
-  const byRim = sizes.reduce<Record<number, typeof sizes>>((acc, size) => {
+  const [search, setSearch] = useState("");
+  const normalized = search.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const matching = sizes.filter((size) =>
+    size.display_name.toLowerCase().replace(/[^a-z0-9]/g, "").includes(normalized),
+  );
+  const byRim = matching.reduce<Record<number, typeof sizes>>((acc, size) => {
     (acc[size.rim_diameter] ??= []).push(size);
     return acc;
   }, {});
@@ -34,7 +41,21 @@ function SizesIndex() {
       </nav>
       <h1 className="mt-2 font-display text-3xl font-extrabold">Shop by tyre size</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        Your size is printed on the tyre sidewall, for example 205/55 R16.
+        Your size is printed on the tyre sidewall, for example 205/55 R16. Sizes listed here do not necessarily have tyres in stock.
+      </p>
+      <div className="mt-6 max-w-sm">
+        <label htmlFor="size-search" className="mb-2 block text-sm font-semibold">Find a tyre size</label>
+        <Input
+          id="size-search"
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="e.g. 225/70 R17"
+          autoComplete="off"
+        />
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground" aria-live="polite">
+        {matching.length} {matching.length === 1 ? "size" : "sizes"}{search ? " matching your search" : " listed"}
       </p>
 
       <div className="mt-8 space-y-8">
@@ -55,6 +76,9 @@ function SizesIndex() {
             </div>
           </div>
         ))}
+        {matching.length === 0 && (
+          <p className="text-sm text-muted-foreground">No matching size found. Check the numbers on your tyre sidewall.</p>
+        )}
       </div>
     </div>
   );
