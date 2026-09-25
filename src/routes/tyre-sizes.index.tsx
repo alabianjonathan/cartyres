@@ -125,8 +125,9 @@ function SizesIndex() {
                     <span className="min-w-0">
                       <span className="block font-display text-base font-bold text-foreground">{size.display_name}</span>
                       <span className={`mt-1 block text-xs ${size.inStockCount ? "text-success" : "text-muted-foreground"}`}>
-                        {size.inStockCount ? `${size.inStockCount} tyre ${size.inStockCount === 1 ? "listing" : "listings"}` : "No tyres currently listed"}
+                        {size.inStockCount ? `${size.inStockCount} tyre ${size.inStockCount === 1 ? "listing" : "listings"}` : "No CarTyres stock"}
                       </span>
+                      {size.externalOfferCount > 0 && <span className="mt-0.5 block text-xs text-muted-foreground">{size.externalOfferCount} external retailer {size.externalOfferCount === 1 ? "offer" : "offers"}</span>}
                     </span>
                     <ChevronRight size={18} className="shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                   </Link>

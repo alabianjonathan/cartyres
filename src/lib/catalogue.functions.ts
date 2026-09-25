@@ -294,9 +294,21 @@ export const getSizeDirectory = createServerFn({ method: "GET" }).handler(async 
     if (!data || data.length < pageSize) break;
   }
 
+  const externalCounts = new Map<string, number>();
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await db.from("external_tyre_offers")
+      .select("size_id")
+      .order("id")
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    for (const row of data ?? []) externalCounts.set(row.size_id, (externalCounts.get(row.size_id) ?? 0) + 1);
+    if (!data || data.length < pageSize) break;
+  }
+
   return ((sizes ?? []) as SizeRow[]).map((size) => ({
     ...size,
     inStockCount: counts.get(size.id) ?? 0,
+    externalOfferCount: externalCounts.get(size.id) ?? 0,
   }));
 });
 
