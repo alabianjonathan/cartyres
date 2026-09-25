@@ -19,6 +19,9 @@ import { BrandLogo } from "@/components/brand-logo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { naira } from "@/lib/format";
 import { productImage } from "@/lib/product-image";
+import { ListPagination, useListPagination } from "@/components/list-pagination";
+
+const PAGE_SIZE = 24;
 
 export const Route = createFileRoute("/brands/$brand")({
   loader: async ({ params }) => {
@@ -45,6 +48,7 @@ export const Route = createFileRoute("/brands/$brand")({
 
 function BrandPage() {
   const { brand, products } = Route.useLoaderData();
+  const pagination = useListPagination(products, PAGE_SIZE);
   const profile = getBrandProfile(brand.slug, brand.name);
   const sizes = [...new Set(products.map((product) => product.size.display_name))];
   const lowestPrice = products.length ? Math.min(...products.map((product) => product.price_min)) : null;
@@ -135,10 +139,11 @@ function BrandPage() {
           </div>
           {sizes.length ? <div className="mt-5 flex flex-wrap gap-2">{sizes.map((size) => <span key={size} className="rounded-md bg-secondary px-3 py-2 text-xs font-bold">{size}</span>)}</div> : null}
           {products.length ? (
-            <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div>
+            <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">{pagination.visible.map((product) => <ProductCard key={product.id} product={product} />)}</div>
           ) : (
             <div className="mt-7 rounded-xl border border-border bg-muted/40 p-8 text-center"><div className="font-display text-lg">No verified {brand.name} tyres yet</div><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-muted-foreground">We only publish products, sizes and prices confirmed in our catalogue. No model family above is being presented as available stock.</p><Link to="/tyres" className="mt-4 inline-flex text-sm font-bold text-primary">Shop available tyres →</Link></div>
           )}
+          <ListPagination {...pagination} total={products.length} pageSize={PAGE_SIZE} label={`${brand.name} tyres`} onPageChange={pagination.goToPage} />
           {products.length && lowestPrice !== null && highestPrice !== null ? <div className="mt-7 grid gap-3 sm:grid-cols-3"><BrandStat Icon={CircleDollarSign} label="Verified price range" value={`${naira(lowestPrice)} – ${naira(highestPrice)}`} /><BrandStat Icon={Ruler} label="Listed size range" value={`${sizes.length} ${sizes.length === 1 ? "size" : "sizes"}`} /><BrandStat Icon={BadgeCheck} label="Catalogue categories" value={categories.join(", ")} /></div> : null}
         </section>
 

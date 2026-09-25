@@ -6,6 +6,9 @@ import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
+import { ListPagination, useListPagination } from "@/components/list-pagination";
+
+const PAGE_SIZE = 20;
 
 export const Route = createFileRoute("/brands/")({
   loader: () => listBrands(),
@@ -38,6 +41,7 @@ function BrandsIndex() {
     });
   }, [brands, query, view]);
   const stockedCount = brands.filter((brand) => brand.product_count > 0).length;
+  const pagination = useListPagination(filteredBrands, PAGE_SIZE);
 
   return (
     <div className="container-page py-10 sm:py-14">
@@ -64,7 +68,7 @@ function BrandsIndex() {
       </div>
 
       <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {filteredBrands.map((brand) => (
+        {pagination.visible.map((brand) => (
           <Link
             key={brand.slug}
             to="/brands/$brand"
@@ -89,6 +93,7 @@ function BrandsIndex() {
         ))}
       </div>
       {filteredBrands.length === 0 ? <div className="mt-7 rounded-lg border border-border bg-muted/40 p-10 text-center text-sm text-muted-foreground">No tyre brands match your search.</div> : null}
+      <ListPagination {...pagination} total={filteredBrands.length} pageSize={PAGE_SIZE} label="Tyre brands" onPageChange={pagination.goToPage} />
     </div>
   );
 }

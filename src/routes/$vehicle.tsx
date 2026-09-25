@@ -5,6 +5,9 @@ import { naira } from "@/lib/format";
 import { ArrowRight, BadgeCheck, Car, Headphones, ShieldCheck, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/car-tyres-hero.jpg";
+import { ListPagination, useListPagination } from "@/components/list-pagination";
+
+const PAGE_SIZE = 24;
 
 /**
  * SEO landing page for /{make}-{model}-tyres. The slug is resolved against
@@ -50,6 +53,7 @@ function VehiclePage() {
   const { make, model, sizes, products } = Route.useLoaderData();
   const standard = sizes.find((size) => size.isStandard);
   const hasVerifiedFitment = sizes.length > 0;
+  const pagination = useListPagination(products, PAGE_SIZE);
 
   return (
     <div>
@@ -105,7 +109,7 @@ function VehiclePage() {
 
           {products.length ? (
             <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-              {products.map((product) => (
+              {pagination.visible.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
@@ -114,6 +118,7 @@ function VehiclePage() {
                {hasVerifiedFitment ? "We don't have tyres in stock for the recorded sizes right now." : "Verified fitment for this model is still being added. Use the exact size on your vehicle to shop without guessing."}
             </p>
           )}
+          <ListPagination {...pagination} total={products.length} pageSize={PAGE_SIZE} label={`${make.name} ${model.name} tyres`} onPageChange={pagination.goToPage} />
         </div>
       </section>
 

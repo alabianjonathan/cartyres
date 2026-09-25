@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 Tyre-size landing pages use `/car-tyres/$size` as canonical URLs; retain permanent redirects from `/tyres/$size` so indexed and shared links continue working.
+Use the shared list-pagination control for tyre, brand, and size lists; it keeps page counts and filter resets consistent across directories.

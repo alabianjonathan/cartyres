@@ -4,8 +4,10 @@ import { listProducts, listBrands, listSizes } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
 import { rankProducts } from "@/lib/product-ranking";
+import { ListPagination, useListPagination } from "@/components/list-pagination";
 
 const TIERS = ["Premium", "Mid-range", "Budget", "Tokunbo"];
+const PAGE_SIZE = 24;
 
 export const Route = createFileRoute("/tyres/")({
   loader: async () => {
@@ -55,6 +57,7 @@ function TyresIndex() {
     });
     return rankProducts(rows, sort as "price-asc" | "price-desc" | "brand");
   }, [products, brandFilter, tierFilter, sizeFilter, maxPrice, sort]);
+  const pagination = useListPagination(filtered, PAGE_SIZE);
 
   const toggle = (list: string[], value: string, setter: (next: string[]) => void) =>
     setter(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
@@ -154,7 +157,7 @@ function TyresIndex() {
 
           {filtered.length ? (
             <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((product) => (
+              {pagination.visible.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
@@ -163,6 +166,7 @@ function TyresIndex() {
               No tyres in stock match those filters. Try widening your price or removing a brand.
             </p>
           )}
+          <ListPagination {...pagination} total={filtered.length} pageSize={PAGE_SIZE} label="Tyre catalogue" onPageChange={pagination.goToPage} />
         </div>
       </div>
     </div>

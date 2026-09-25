@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { listSizes } from "@/lib/catalogue.functions";
 import { Input } from "@/components/ui/input";
+import { ListPagination, useListPagination } from "@/components/list-pagination";
+
+const PAGE_SIZE = 60;
 
 export const Route = createFileRoute("/sizes/")({
   loader: () => listSizes(),
@@ -26,10 +29,11 @@ function SizesIndex() {
   const sizes = Route.useLoaderData();
   const [search, setSearch] = useState("");
   const normalized = search.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const matching = sizes.filter((size) =>
+  const matching = useMemo(() => sizes.filter((size) =>
     size.display_name.toLowerCase().replace(/[^a-z0-9]/g, "").includes(normalized),
-  );
-  const byRim = matching.reduce<Record<number, typeof sizes>>((acc, size) => {
+  ), [sizes, normalized]);
+  const pagination = useListPagination(matching, PAGE_SIZE);
+  const byRim = pagination.visible.reduce<Record<number, typeof sizes>>((acc, size) => {
     (acc[size.rim_diameter] ??= []).push(size);
     return acc;
   }, {});
@@ -80,6 +84,7 @@ function SizesIndex() {
           <p className="text-sm text-muted-foreground">No matching size found. Check the numbers on your tyre sidewall.</p>
         )}
       </div>
+      <ListPagination {...pagination} total={matching.length} pageSize={PAGE_SIZE} label="Tyre sizes" onPageChange={pagination.goToPage} />
     </div>
   );
 }
