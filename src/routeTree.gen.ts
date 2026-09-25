@@ -11,11 +11,18 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VehicleRouteImport } from './routes/$vehicle'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FitmentRouteImport } from './routes/fitment'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReturnsRouteImport } from './routes/returns'
+import { Route as ShippingDeliveryRouteImport } from './routes/shipping-delivery'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SizesRouteImport } from './routes/sizes'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as BrandsIndexRouteImport } from './routes/brands/index'
 import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
 import { Route as CarTyresSizeRouteImport } from './routes/car-tyres/$size'
@@ -39,6 +46,11 @@ const VehicleRoute = VehicleRouteImport.update({
   path: '/$vehicle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
@@ -49,9 +61,34 @@ const CartRoute = CartRouteImport.update({
   path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FitmentRoute = FitmentRouteImport.update({
   id: '/fitment',
   path: '/fitment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShippingDeliveryRoute = ShippingDeliveryRouteImport.update({
+  id: '/shipping-delivery',
+  path: '/shipping-delivery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -62,6 +99,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SizesRoute = SizesRouteImport.update({
   id: '/sizes',
   path: '/sizes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
@@ -129,11 +171,18 @@ const ApiPublicImportCatalogueRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$vehicle': typeof VehicleRoute
+  '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
   '/cart': typeof CartRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/fitment': typeof FitmentRoute
+  '/privacy': typeof PrivacyRoute
+  '/returns': typeof ReturnsRoute
+  '/shipping-delivery': typeof ShippingDeliveryRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
+  '/terms': typeof TermsRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -150,11 +199,18 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$vehicle': typeof VehicleRoute
+  '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
   '/cart': typeof CartRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/fitment': typeof FitmentRoute
+  '/privacy': typeof PrivacyRoute
+  '/returns': typeof ReturnsRoute
+  '/shipping-delivery': typeof ShippingDeliveryRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
+  '/terms': typeof TermsRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -172,11 +228,18 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$vehicle': typeof VehicleRoute
+  '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
   '/cart': typeof CartRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/fitment': typeof FitmentRoute
+  '/privacy': typeof PrivacyRoute
+  '/returns': typeof ReturnsRoute
+  '/shipping-delivery': typeof ShippingDeliveryRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
+  '/terms': typeof TermsRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -195,11 +258,18 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$vehicle'
+    | '/about'
     | '/assistant'
     | '/cart'
+    | '/contact'
+    | '/faq'
     | '/fitment'
+    | '/privacy'
+    | '/returns'
+    | '/shipping-delivery'
     | '/sitemap.xml'
     | '/sizes'
+    | '/terms'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -216,11 +286,18 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$vehicle'
+    | '/about'
     | '/assistant'
     | '/cart'
+    | '/contact'
+    | '/faq'
     | '/fitment'
+    | '/privacy'
+    | '/returns'
+    | '/shipping-delivery'
     | '/sitemap.xml'
     | '/sizes'
+    | '/terms'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -237,11 +314,18 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$vehicle'
+    | '/about'
     | '/assistant'
     | '/cart'
+    | '/contact'
+    | '/faq'
     | '/fitment'
+    | '/privacy'
+    | '/returns'
+    | '/shipping-delivery'
     | '/sitemap.xml'
     | '/sizes'
+    | '/terms'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -259,11 +343,18 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   VehicleRoute: typeof VehicleRoute
+  AboutRoute: typeof AboutRoute
   AssistantRoute: typeof AssistantRoute
   CartRoute: typeof CartRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
   FitmentRoute: typeof FitmentRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ReturnsRoute: typeof ReturnsRoute
+  ShippingDeliveryRoute: typeof ShippingDeliveryRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SizesRoute: typeof SizesRoute
+  TermsRoute: typeof TermsRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
   CarTyresSizeRoute: typeof CarTyresSizeRoute
   FindBudgetRoute: typeof FindBudgetRoute
@@ -294,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehicleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/assistant': {
       id: '/assistant'
       path: '/assistant'
@@ -308,11 +406,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fitment': {
       id: '/fitment'
       path: '/fitment'
       fullPath: '/fitment'
       preLoaderRoute: typeof FitmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shipping-delivery': {
+      id: '/shipping-delivery'
+      path: '/shipping-delivery'
+      fullPath: '/shipping-delivery'
+      preLoaderRoute: typeof ShippingDeliveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -327,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/sizes'
       fullPath: '/sizes'
       preLoaderRoute: typeof SizesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/brands/': {
@@ -419,11 +559,18 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   VehicleRoute: VehicleRoute,
+  AboutRoute: AboutRoute,
   AssistantRoute: AssistantRoute,
   CartRoute: CartRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
   FitmentRoute: FitmentRoute,
+  PrivacyRoute: PrivacyRoute,
+  ReturnsRoute: ReturnsRoute,
+  ShippingDeliveryRoute: ShippingDeliveryRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SizesRoute: SizesRoute,
+  TermsRoute: TermsRoute,
   BrandsBrandRoute: BrandsBrandRoute,
   CarTyresSizeRoute: CarTyresSizeRoute,
   FindBudgetRoute: FindBudgetRoute,
