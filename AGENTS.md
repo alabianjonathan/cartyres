@@ -13,3 +13,4 @@ Tyre-size landing pages use `/car-tyres/$size` as canonical URLs; retain permane
 Use the shared list-pagination control for tyre, brand, and size lists; it keeps page counts and filter resets consistent across directories.
 
 The tyre-size directory uses `/tyre-sizes` as its canonical URL and `/sizes` permanently redirects there, so existing bookmarks and indexed links still work.
+Keep independently sourced tyre offers in `external_tyre_offers`, separate from `products`, because retailer stock and pricing must not be presented as CarTyres inventory or become cart/AI recommendations.

@@ -230,14 +230,20 @@ export const getSizePage = createServerFn({ method: "GET" })
       .maybeSingle();
     if (!size) return null;
 
-    const [products, { data: fitment }] = await Promise.all([
+    const [products, { data: fitment }, { data: offers, error: offerError }] = await Promise.all([
       queryProducts({ sizeSlug: data.slug }),
       db
         .from("vehicle_fitment")
         .select("is_standard,vehicle_models(slug,name,vehicle_makes(slug,name))")
         .eq("size_id", size.id)
         .limit(40),
+      db.from("external_tyre_offers")
+        .select("id,name,brand_name,seller_name,source_url,price_ngn,availability,checked_at")
+        .eq("size_id", size.id)
+        .order("checked_at", { ascending: false })
+        .limit(12),
     ]);
+    if (offerError) throw offerError;
 
     const vehicles = (fitment ?? []).map((row) => {
       const model = (row as unknown as {
@@ -252,7 +258,7 @@ export const getSizePage = createServerFn({ method: "GET" })
       };
     });
 
-    return { size: size as SizeRow, products, vehicles };
+    return { size: size as SizeRow, products, offers: offers ?? [], vehicles };
   });
 
 export const listSizes = createServerFn({ method: "GET" }).handler(async () => {
