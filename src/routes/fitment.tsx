@@ -121,7 +121,7 @@ function FitmentPage() {
                 {result.recordedSizes.map((size) => (
                   <Link
                     key={size.slug}
-                    to="/tyres/$size"
+                     to="/car-tyres/$size"
                     params={{ size: size.slug }}
                     className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold"
                   >

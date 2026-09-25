@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+Tyre-size landing pages use `/car-tyres/$size` as canonical URLs; retain permanent redirects from `/tyres/$size` so indexed and shared links continue working.

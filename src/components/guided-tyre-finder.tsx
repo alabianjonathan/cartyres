@@ -77,7 +77,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
       ...(selection.year ? { year: selection.year } : {}),
     });
     setOpen(false);
-    navigate({ to: "/tyres/$size", params: { size: selectedSize.slug } });
+    navigate({ to: "/car-tyres/$size", params: { size: selectedSize.slug } });
   };
 
   return (

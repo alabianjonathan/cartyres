@@ -45,7 +45,7 @@ function SizesIndex() {
               {group.map((size) => (
                 <Link
                   key={size.slug}
-                  to="/tyres/$size"
+                  to="/car-tyres/$size"
                   params={{ size: size.slug }}
                   className="rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary"
                 >

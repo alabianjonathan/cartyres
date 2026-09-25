@@ -72,7 +72,7 @@ function Home() {
       return;
     }
     const match = sizes.find((row) => String(row.width) === size.width && String(row.aspect_ratio) === size.aspect && String(row.rim_diameter) === size.rim);
-    if (match) navigate({ to: "/tyres/$size", params: { size: match.slug } });
+    if (match) navigate({ to: "/car-tyres/$size", params: { size: match.slug } });
   };
 
   return (
