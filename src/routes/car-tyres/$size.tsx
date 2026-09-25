@@ -68,6 +68,12 @@ function SizePage() {
       )}
       <ListPagination {...pagination} total={products.length} pageSize={PAGE_SIZE} label={`${size.display_name} tyres`} onPageChange={pagination.goToPage} />
 
+      {products.length === 0 && offers.length === 0 && (
+        <div className="mt-5 text-sm text-muted-foreground">
+          No exact-size retailer offer has been verified yet. <a href={`https://www.google.com/search?q=${encodeURIComponent(`${size.display_name} tyre buy Nigeria`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">Search the web for {size.display_name}<ExternalLink size={14} aria-hidden="true" /></a>
+        </div>
+      )}
+
       {offers.length > 0 && (
         <section className="mt-12 border-t border-border pt-9" aria-label="Other retailers">
           <h2 className="font-display text-xl font-bold">Also found at other retailers</h2>
