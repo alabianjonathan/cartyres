@@ -6,7 +6,7 @@ import { ListPagination, useListPagination } from "@/components/list-pagination"
 
 const PAGE_SIZE = 60;
 
-export const Route = createFileRoute("/sizes/")({
+export const Route = createFileRoute("/tyre-sizes/")({
   loader: () => listSizes(),
   head: () => ({
     meta: [
