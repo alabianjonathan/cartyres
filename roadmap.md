@@ -35,4 +35,4 @@
 
 - [x] Redesign the tyre-size directory, move it to /tyre-sizes with a permanent redirect and update its search metadata
 - [ ] Import verified CarTyres inventory for sizes without products — blocked until the product inventory file or list is supplied
-- [ ] Research remaining tyre sizes with no exact retailer offers; never present external offers as CarTyres stock
+- [ ] Research 151 remaining sizes with no exact Nigerian retailer offers; current public retailer index has no verified exact matches. Never present external offers as CarTyres stock.
