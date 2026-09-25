@@ -20,6 +20,11 @@ import { Route as FitmentRouteImport } from './routes/fitment'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingDeliveryRouteImport } from './routes/shipping-delivery'
+import { Route as SitemapBrandsDotxmlRouteImport } from './routes/sitemap-brands[.]xml'
+import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
+import { Route as SitemapProductsDotxmlRouteImport } from './routes/sitemap-products[.]xml'
+import { Route as SitemapTyreSizesDotxmlRouteImport } from './routes/sitemap-tyre-sizes[.]xml'
+import { Route as SitemapVehiclesDotxmlRouteImport } from './routes/sitemap-vehicles[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SizesRouteImport } from './routes/sizes'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -89,6 +94,31 @@ const ReturnsRoute = ReturnsRouteImport.update({
 const ShippingDeliveryRoute = ShippingDeliveryRouteImport.update({
   id: '/shipping-delivery',
   path: '/shipping-delivery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapBrandsDotxmlRoute = SitemapBrandsDotxmlRouteImport.update({
+  id: '/sitemap-brands.xml',
+  path: '/sitemap-brands.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
+  id: '/sitemap-pages.xml',
+  path: '/sitemap-pages.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapProductsDotxmlRoute = SitemapProductsDotxmlRouteImport.update({
+  id: '/sitemap-products.xml',
+  path: '/sitemap-products.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapTyreSizesDotxmlRoute = SitemapTyreSizesDotxmlRouteImport.update({
+  id: '/sitemap-tyre-sizes.xml',
+  path: '/sitemap-tyre-sizes.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapVehiclesDotxmlRoute = SitemapVehiclesDotxmlRouteImport.update({
+  id: '/sitemap-vehicles.xml',
+  path: '/sitemap-vehicles.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -180,6 +210,11 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping-delivery': typeof ShippingDeliveryRoute
+  '/sitemap-brands.xml': typeof SitemapBrandsDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-products.xml': typeof SitemapProductsDotxmlRoute
+  '/sitemap-tyre-sizes.xml': typeof SitemapTyreSizesDotxmlRoute
+  '/sitemap-vehicles.xml': typeof SitemapVehiclesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
   '/terms': typeof TermsRoute
@@ -208,6 +243,11 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping-delivery': typeof ShippingDeliveryRoute
+  '/sitemap-brands.xml': typeof SitemapBrandsDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-products.xml': typeof SitemapProductsDotxmlRoute
+  '/sitemap-tyre-sizes.xml': typeof SitemapTyreSizesDotxmlRoute
+  '/sitemap-vehicles.xml': typeof SitemapVehiclesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
   '/terms': typeof TermsRoute
@@ -237,6 +277,11 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping-delivery': typeof ShippingDeliveryRoute
+  '/sitemap-brands.xml': typeof SitemapBrandsDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-products.xml': typeof SitemapProductsDotxmlRoute
+  '/sitemap-tyre-sizes.xml': typeof SitemapTyreSizesDotxmlRoute
+  '/sitemap-vehicles.xml': typeof SitemapVehiclesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
   '/terms': typeof TermsRoute
@@ -267,6 +312,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/returns'
     | '/shipping-delivery'
+    | '/sitemap-brands.xml'
+    | '/sitemap-pages.xml'
+    | '/sitemap-products.xml'
+    | '/sitemap-tyre-sizes.xml'
+    | '/sitemap-vehicles.xml'
     | '/sitemap.xml'
     | '/sizes'
     | '/terms'
@@ -295,6 +345,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/returns'
     | '/shipping-delivery'
+    | '/sitemap-brands.xml'
+    | '/sitemap-pages.xml'
+    | '/sitemap-products.xml'
+    | '/sitemap-tyre-sizes.xml'
+    | '/sitemap-vehicles.xml'
     | '/sitemap.xml'
     | '/sizes'
     | '/terms'
@@ -323,6 +378,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/returns'
     | '/shipping-delivery'
+    | '/sitemap-brands.xml'
+    | '/sitemap-pages.xml'
+    | '/sitemap-products.xml'
+    | '/sitemap-tyre-sizes.xml'
+    | '/sitemap-vehicles.xml'
     | '/sitemap.xml'
     | '/sizes'
     | '/terms'
@@ -352,6 +412,11 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingDeliveryRoute: typeof ShippingDeliveryRoute
+  SitemapBrandsDotxmlRoute: typeof SitemapBrandsDotxmlRoute
+  SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
+  SitemapProductsDotxmlRoute: typeof SitemapProductsDotxmlRoute
+  SitemapTyreSizesDotxmlRoute: typeof SitemapTyreSizesDotxmlRoute
+  SitemapVehiclesDotxmlRoute: typeof SitemapVehiclesDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SizesRoute: typeof SizesRoute
   TermsRoute: typeof TermsRoute
@@ -446,6 +511,41 @@ declare module '@tanstack/react-router' {
       path: '/shipping-delivery'
       fullPath: '/shipping-delivery'
       preLoaderRoute: typeof ShippingDeliveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-brands.xml': {
+      id: '/sitemap-brands.xml'
+      path: '/sitemap-brands.xml'
+      fullPath: '/sitemap-brands.xml'
+      preLoaderRoute: typeof SitemapBrandsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-pages.xml': {
+      id: '/sitemap-pages.xml'
+      path: '/sitemap-pages.xml'
+      fullPath: '/sitemap-pages.xml'
+      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-products.xml': {
+      id: '/sitemap-products.xml'
+      path: '/sitemap-products.xml'
+      fullPath: '/sitemap-products.xml'
+      preLoaderRoute: typeof SitemapProductsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-tyre-sizes.xml': {
+      id: '/sitemap-tyre-sizes.xml'
+      path: '/sitemap-tyre-sizes.xml'
+      fullPath: '/sitemap-tyre-sizes.xml'
+      preLoaderRoute: typeof SitemapTyreSizesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-vehicles.xml': {
+      id: '/sitemap-vehicles.xml'
+      path: '/sitemap-vehicles.xml'
+      fullPath: '/sitemap-vehicles.xml'
+      preLoaderRoute: typeof SitemapVehiclesDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -568,6 +668,11 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingDeliveryRoute: ShippingDeliveryRoute,
+  SitemapBrandsDotxmlRoute: SitemapBrandsDotxmlRoute,
+  SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
+  SitemapProductsDotxmlRoute: SitemapProductsDotxmlRoute,
+  SitemapTyreSizesDotxmlRoute: SitemapTyreSizesDotxmlRoute,
+  SitemapVehiclesDotxmlRoute: SitemapVehiclesDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SizesRoute: SizesRoute,
   TermsRoute: TermsRoute,
