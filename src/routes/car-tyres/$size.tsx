@@ -1,5 +1,4 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ExternalLink } from "lucide-react";
 import { getSizePage } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
