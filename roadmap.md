@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Paginate all tyre listings and the brand and size directories, preserving filter and sort results
+- [x] Paginate tyre listings, brand and size directories; preserve filter and sort results
 
 - [x] Add typed editorial profiles for every tyre brand
 - [x] Redesign brand detail pages with story, origin, specialties, and popular model families
