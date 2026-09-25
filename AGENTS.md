@@ -15,3 +15,5 @@ Use the shared list-pagination control for tyre, brand, and size lists; it keeps
 The tyre-size directory uses `/tyre-sizes` as its canonical URL and `/sizes` permanently redirects there, so existing bookmarks and indexed links still work.
 Keep independently sourced tyre offers in `external_tyre_offers`, separate from `products`, because retailer stock and pricing must not be presented as CarTyres inventory or become cart/AI recommendations.
 Company information pages use the shared `CompanyPage` layout and individual route heads through `companyHead`, which emits page-specific metadata and WebPage/BreadcrumbList JSON-LD; this keeps footer navigation and search data consistent without inventing policy details.
+
+- Sitemap is a categorized index: /sitemap.xml lists /sitemap-{pages,tyre-sizes,brands,products,vehicles}.xml, each built from src/lib/sitemap.server.ts helpers; add new page categories as new sitemap-*.xml routes and register them in the index.
