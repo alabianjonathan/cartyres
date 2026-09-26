@@ -4,7 +4,7 @@ import { ArrowRight, BadgeCheck, Car, ChevronLeft, ChevronRight, Search } from "
 import { getVehicleMakePage } from "@/lib/catalogue.functions";
 import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute("/vehicles/$make")({
+export const Route = createFileRoute("/car-tyres/$make")({
   loader: async ({ params }) => {
     const data = await getVehicleMakePage({ data: { makeSlug: params.make } });
     if (!data) throw notFound();
