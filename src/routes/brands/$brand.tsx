@@ -165,7 +165,7 @@ function BrandPage() {
 }
 
 function QuickFact({ Icon, label, value }: { Icon: typeof Globe2; label: string; value: string }) {
-  return <div className="flex min-h-28 gap-3 bg-card p-4 sm:p-6"><Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><div><div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{label}</div><div className="mt-1 text-sm font-bold leading-5">{value}</div></div></div>;
+  return <div className="flex min-h-28 gap-3 bg-card p-4 sm:p-6"><Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><div><div className="text-xs font-bold uppercase text-muted-foreground">{label}</div><div className="mt-1 text-sm font-bold leading-6">{value}</div></div></div>;
 }
 
 function BrandStrength({ index, text }: { index: number; text: string }) {

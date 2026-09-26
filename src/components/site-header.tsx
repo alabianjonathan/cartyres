@@ -65,7 +65,7 @@ export function SiteHeader({ finderData }: { finderData: { makes: MakeRow[]; siz
           <Button asChild variant="ghost" size="icon" className="relative">
             <Link to="/cart" aria-label="Cart"><ShoppingCart />
             {hydrated && cartCount > 0 ? (
-              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold text-primary-foreground">
+              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
                 {cartCount}
               </span>
             ) : null}
