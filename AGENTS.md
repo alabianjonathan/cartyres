@@ -17,3 +17,4 @@ Keep independently sourced tyre offers in `external_tyre_offers`, separate from 
 Company information pages use the shared `CompanyPage` layout and individual route heads through `companyHead`, which emits page-specific metadata and WebPage/BreadcrumbList JSON-LD; this keeps footer navigation and search data consistent without inventing policy details.
 
 - Sitemap is a categorized index: /sitemap.xml lists /sitemap-{pages,tyre-sizes,brands,products,vehicles}.xml, each built from src/lib/sitemap.server.ts helpers; add new page categories as new sitemap-*.xml routes and register them in the index.
+- Vehicle tyre pages are canonical at /car-tyres/{make}/{model} with optional /{year}; legacy /{make}-{model}-tyres URLs 301 there.
