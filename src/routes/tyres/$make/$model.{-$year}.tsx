@@ -146,7 +146,7 @@ function CarTyreVehiclePage() {
           <div className="mt-6 flex items-center gap-3 text-sm font-semibold"><BadgeCheck className="h-5 w-5 text-primary" />{hasVerifiedFitment ? "Matched only from recorded catalogue fitment" : "No size has been guessed or inferred"}</div>
         </div>
         <div className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">
-          <h2 className="font-display text-lg">Recorded tyre sizes{year ? ` — ${year}` : ""}</h2>
+          <h3 className="font-display text-lg">Recorded tyre sizes{year ? ` — ${year}` : ""}</h3>
           {hasVerifiedFitment ? <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {sizes.map((size) => <Link key={size.slug} to="/car-tyres/$size" params={{ size: size.slug }} className={`flex min-h-12 items-center justify-center rounded-md border px-3 text-center text-sm font-bold transition hover:border-primary ${size.isStandard ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}>{size.display_name}</Link>)}
           </div> : <div className="mt-4 rounded-md bg-muted p-4 text-sm leading-6 text-muted-foreground">Find the code on your tyre sidewall, such as 205/55 R16, then browse our catalogue by that exact size.</div>}
@@ -177,7 +177,7 @@ function CarTyreVehiclePage() {
         <div className="rounded-lg bg-ink p-6 text-ink-foreground sm:flex sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="font-display text-lg font-bold">Not sure which tyre is right for your {model.name}?</h2>
-            <p className="mt-2 max-w-2xl text-sm text-ink-foreground/65">Tell our tyre assistant your budget and driving needs. Recommendations stay within our listed catalogue.</p>
+             <p className="mt-2 max-w-2xl text-sm text-ink-foreground/85">Tell our tyre assistant your budget and driving needs. Recommendations stay within our listed catalogue.</p>
           </div>
           <Button asChild className="mt-5 shrink-0 sm:mt-0"><Link to="/assistant">Find my tyres <ArrowRight /></Link></Button>
         </div>
