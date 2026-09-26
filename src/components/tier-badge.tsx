@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 const STYLES: Record<string, string> = {
   Premium: "bg-ink text-ink-foreground",
   "Mid-range": "bg-accent text-accent-foreground",
-  Budget: "bg-muted text-muted-foreground",
+  Budget: "bg-muted text-foreground",
   Tokunbo: "bg-warning/25 text-warning-foreground",
 };
 
