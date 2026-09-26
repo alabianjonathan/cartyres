@@ -96,7 +96,7 @@ function CartPage() {
             confirm the final price with you before any payment.
           </p>
           <a
-            href={`https://wa.me/2348000000000?text=${encodeURIComponent(
+            href={`https://wa.me/2348167386753?text=${encodeURIComponent(
               `Hello CarTyres.ng, I'd like to order: ${cart
                 .map((item) => `${item.quantity} x ${item.brand} ${item.size}`)
                 .join(", ")}`,

@@ -1,15 +1,31 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import type { ProductRow } from "@/lib/catalogue.types";
 import { priceRange } from "@/lib/format";
 import { productImage } from "@/lib/product-image";
 import { TierBadge } from "@/components/tier-badge";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
-import { Car } from "lucide-react";
+import { Car, Check } from "lucide-react";
 import { conditionLabel, isTokunbo } from "@/lib/product-ranking";
 
 export function ProductCard({ product, note }: { product: ProductRow; note?: string }) {
   const { addToCart } = useStore();
+  const [added, setAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  const add = () => {
+    addToCart({ slug: product.slug, name: product.name, brand: product.brand.name, size: product.size.display_name, priceMin: product.price_min, priceMax: product.price_max, imageUrl: product.image_url }, 1);
+    toast.success(`${product.brand.name} ${product.size.display_name} added to cart`);
+    setAdded(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), 2000);
+  };
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="relative flex aspect-[4/3] items-center justify-center bg-muted/40 p-3">
