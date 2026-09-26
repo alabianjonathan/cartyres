@@ -15,7 +15,7 @@ const ORIGIN = "https://cartyres.ng";
  * /car-tyres/{make}/{model}/{year}. Sizes come only from recorded fitment —
  * unknown vehicles 404 rather than render a guess.
  */
-export const Route = createFileRoute("/car-tyres/$make/$model/{-$year}")({
+export const Route = createFileRoute("/tyres/$make/$model/{-$year}")({
   loader: async ({ params }) => {
     const year = params.year ? Number.parseInt(params.year, 10) : undefined;
     if (params.year && (!/^\d{4}$/.test(params.year) || Number.isNaN(year))) throw notFound();
