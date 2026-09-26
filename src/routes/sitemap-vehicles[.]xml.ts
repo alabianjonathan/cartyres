@@ -31,10 +31,10 @@ export const Route = createFileRoute("/sitemap-vehicles.xml")({
 
           const makeSlugs = new Map(makes.map((make) => [make.id, make.slug]));
           const paths = [
-            ...makes.map((row) => `/vehicles/${row.slug}`),
+            ...makes.map((row) => `/car-tyres/${row.slug}`),
             ...models.flatMap((row) => {
               const makeSlug = makeSlugs.get(row.make_id);
-              return makeSlug ? [`/car-tyres/${makeSlug}/${row.slug}`] : [];
+              return makeSlug ? [`/tyres/${makeSlug}/${row.slug}`] : [];
             }),
           ];
 

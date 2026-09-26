@@ -460,7 +460,7 @@ export const listVehiclePages = createServerFn({ method: "GET" }).handler(async 
 const CURRENT_YEAR = 2026;
 
 /**
- * Year-aware vehicle tyre page for /car-tyres/$make/$model/{-$year}.
+ * Year-aware vehicle tyre page for /tyres/$make/$model/{-$year}.
  * Sizes come only from recorded fitment; when a year is given and the model
  * has year-ranged variant records, sizes are filtered to that year. Models
  * without year records return all recorded sizes with hasYearData=false.

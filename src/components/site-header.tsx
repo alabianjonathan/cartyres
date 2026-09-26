@@ -48,7 +48,7 @@ export function SiteHeader({ finderData }: { finderData: { makes: MakeRow[]; siz
         <div className="ml-auto flex items-center gap-2">
           {hydrated && vehicle ? (
             <Link
-              to="/car-tyres/$make/$model/{-$year}"
+              to="/tyres/$make/$model/{-$year}"
               params={{ make: vehicle.makeSlug, model: vehicle.modelSlug, year: undefined }}
               className="hidden rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-primary sm:block"
             >

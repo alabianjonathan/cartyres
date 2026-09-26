@@ -36,8 +36,9 @@ export const Route = createFileRoute("/tyres/$make/$model/{-$year}")({
     const canonical = `${ORIGIN}/car-tyres/${params.make}/${params.model}${params.year ? `/${params.year}` : ""}`;
     return {
       meta: [
-        { title: `${name} Tyres Price in Nigeria | CarTyres.ng` },
+        { title: `${name} Tyres in Nigeria | Sizes, Prices & Brands` },
         { name: "description", content: description },
+        { property: "og:url", content: canonical },
         { property: "og:title", content: `${name} tyres in Nigeria` },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
@@ -52,8 +53,8 @@ export const Route = createFileRoute("/tyres/$make/$model/{-$year}")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/` },
-              { "@type": "ListItem", position: 2, name: "Tyres by car", item: `${ORIGIN}/vehicles` },
-              { "@type": "ListItem", position: 3, name: make.name, item: `${ORIGIN}/vehicles/${make.slug}` },
+              { "@type": "ListItem", position: 2, name: "Tyres", item: `${ORIGIN}/tyres` },
+              { "@type": "ListItem", position: 3, name: make.name, item: `${ORIGIN}/car-tyres/${make.slug}` },
               { "@type": "ListItem", position: 4, name: year ? `${model.name} ${year}` : model.name, item: canonical },
             ],
           }),
@@ -77,10 +78,10 @@ function CarTyreVehiclePage() {
         <div className="container-page pt-6">
           <nav className="text-xs text-muted-foreground">
             <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
-            <Link to="/vehicles" className="hover:text-foreground">Tyres by car</Link> /{" "}
-            <Link to="/vehicles/$make" params={{ make: make.slug }} className="hover:text-foreground">{make.name}</Link> /{" "}
+            <Link to="/tyres" className="hover:text-foreground">Tyres</Link> /{" "}
+            <Link to="/car-tyres/$size" params={{ size: make.slug }} className="hover:text-foreground">{make.name}</Link> /{" "}
             {year ? (
-              <Link to="/car-tyres/$make/$model/{-$year}" params={{ make: make.slug, model: model.slug, year: undefined }} className="hover:text-foreground">{model.name}</Link>
+              <Link to="/tyres/$make/$model/{-$year}" params={{ make: make.slug, model: model.slug, year: undefined }} className="hover:text-foreground">{model.name}</Link>
             ) : null}
             {year ? ` / ${year}` : model.name}
           </nav>
@@ -88,7 +89,7 @@ function CarTyreVehiclePage() {
         <div className="container-page grid min-h-[390px] items-center gap-6 py-8 lg:grid-cols-[0.9fr_1.1fr] lg:py-10">
           <div className="relative z-10">
             <div className="eyebrow text-primary">Tyres by car</div>
-            <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-5xl">{name} tyres</h1>
+            <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-5xl">{name} Tyres in Nigeria</h1>
             <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
               {year && hasYearData && yearMatched
                 ? `For the ${year} ${make.name} ${model.name}, we have ${sizes.length} tyre size${sizes.length === 1 ? "" : "s"} recorded for that production year.`
@@ -115,7 +116,7 @@ function CarTyreVehiclePage() {
             <div className="flex items-center gap-2 text-sm font-bold"><Calendar className="h-4 w-4 text-primary" /> Select your {model.name} year</div>
             <div className="mt-3 flex flex-wrap gap-2">
               <Link
-                to="/car-tyres/$make/$model/{-$year}"
+                to="/tyres/$make/$model/{-$year}"
                 params={{ make: make.slug, model: model.slug, year: undefined }}
                 className={`rounded-md border px-3 py-1.5 text-xs font-bold transition hover:border-primary ${!year ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
               >
@@ -124,7 +125,7 @@ function CarTyreVehiclePage() {
               {years.map((y) => (
                 <Link
                   key={y}
-                  to="/car-tyres/$make/$model/{-$year}"
+                  to="/tyres/$make/$model/{-$year}"
                   params={{ make: make.slug, model: model.slug, year: String(y) }}
                   className={`rounded-md border px-3 py-1.5 text-xs font-bold transition hover:border-primary ${year === y ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
                 >
