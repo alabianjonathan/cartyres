@@ -33,7 +33,7 @@ export const Route = createFileRoute("/tyres/$make/$model/{-$year}")({
     const name = year ? `${year} ${make.name} ${model.name}` : `${make.name} ${model.name}`;
     const from = products?.[0]?.price_min;
     const description = `Tyres for the ${name} in Nigeria${from ? ` from ${naira(from)} per tyre` : ""}. See the sizes recorded for this model and compare brands.`;
-    const canonical = `${ORIGIN}/car-tyres/${params.make}/${params.model}${params.year ? `/${params.year}` : ""}`;
+    const canonical = `${ORIGIN}/tyres/${params.make}/${params.model}${params.year ? `/${params.year}` : ""}`;
     return {
       meta: [
         { title: `${name} Tyres in Nigeria | Sizes, Prices & Brands` },

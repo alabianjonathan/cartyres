@@ -29,6 +29,7 @@ export const Route = createFileRoute("/car-tyres/$size")({
           { name: "description", content: description },
           { property: "og:title", content: `${name} Tyres in Nigeria | CarTyres.ng` },
           { property: "og:description", content: description },
+          { property: "og:url", content: `https://cartyres.ng/car-tyres/${encodeURIComponent(params.size)}` },
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
         ],
