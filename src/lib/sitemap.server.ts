@@ -63,10 +63,10 @@ export function sitemapErrorResponse(label: string, error: unknown) {
   });
 }
 
-export async function fetchSlugs(table: string, label: string) {
+export async function fetchSlugs(table: "brands" | "tyre_sizes" | "products", label: string) {
   const db = publicDb();
   return fetchAllRows<{ slug: string }>(label, async (from, to) => {
     const result = await db.from(table).select("slug").order("slug").range(from, to);
-    return { data: result.data, error: result.error };
+    return { data: result.data as { slug: string }[] | null, error: result.error };
   });
 }
