@@ -4,7 +4,7 @@ import {
   ArrowRight, BadgeCheck, Car, ChevronRight, CircleDollarSign, Gauge, Headphones,
   MapPin, Mountain, ShieldCheck, Sparkles, Truck, Volume2, Waypoints,
 } from "lucide-react";
-import { getHomeData, getFinderData } from "@/lib/catalogue.functions";
+import { getHomeData, getFinderData, getMakeModels } from "@/lib/catalogue.functions";
 import { VehiclePicker } from "@/components/vehicle-picker";
 import { SizePicker } from "@/components/size-picker";
 import { ProductCard } from "@/components/product-card";
@@ -61,13 +61,23 @@ function Home() {
   const [vehicle, setVehicle] = useState({ makeSlug: "", modelSlug: "", year: "" as string | undefined });
   const [size, setSize] = useState({ width: "", aspect: "", rim: "" });
   const [assistantPrompt, setAssistantPrompt] = useState("");
+  const [findingCar, setFindingCar] = useState(false);
 
-  const findTyres = () => {
+  const findTyres = async () => {
     if (mode === "car") {
-      if (!vehicle.makeSlug || !vehicle.modelSlug) return;
+      if (!vehicle.makeSlug || !vehicle.modelSlug || findingCar) return;
       const make = makes.find((item) => item.slug === vehicle.makeSlug);
       if (!make) return;
-      navigate({ to: "/tyres/$make/$model/{-$year}", params: { make: vehicle.makeSlug, model: vehicle.modelSlug, year: vehicle.year || undefined } });
+      setFindingCar(true);
+      try {
+        const { models } = await getMakeModels({ data: { makeSlug: make.slug } });
+        const model = models.find((item) => item.slug === vehicle.modelSlug);
+        if (!model) return;
+        saveVehicle({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, ...(vehicle.year ? { year: vehicle.year } : {}) });
+        await navigate({ to: "/tyres/$make/$model/{-$year}", params: { make: make.slug, model: model.slug, year: vehicle.year || undefined } });
+      } finally {
+        setFindingCar(false);
+      }
       return;
     }
     const match = sizes.find((row) => String(row.width) === size.width && String(row.aspect_ratio) === size.aspect && String(row.rim_diameter) === size.rim);
@@ -95,7 +105,7 @@ function Home() {
               {mode === "car" ? (
                 <VehiclePicker makes={makes} makeSlug={vehicle.makeSlug} modelSlug={vehicle.modelSlug} year={vehicle.year} onChange={(next) => setVehicle({ ...next, year: next.year ?? "" })} />
               ) : <SizePicker sizes={sizes} {...size} onChange={setSize} />}
-              <Button type="button" onClick={findTyres} className="mt-3 h-12 w-full sm:w-auto">Find my tyres <ArrowRight /></Button>
+              <Button type="button" onClick={findTyres} disabled={findingCar} className="mt-3 h-12 w-full sm:w-auto">{findingCar ? "Finding tyres…" : "Find my tyres"} <ArrowRight /></Button>
             </div>
 
             <form className="mt-4 flex gap-2 rounded-xl border border-border bg-card p-2 shadow-sm" onSubmit={(event) => { event.preventDefault(); if (assistantPrompt.trim()) navigate({ to: "/assistant", search: { q: assistantPrompt.trim() } }); }}>
