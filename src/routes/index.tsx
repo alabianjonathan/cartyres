@@ -66,8 +66,7 @@ function Home() {
     if (mode === "car") {
       if (!vehicle.makeSlug || !vehicle.modelSlug) return;
       const make = makes.find((item) => item.slug === vehicle.makeSlug);
-      const model = make?.models.find((item) => item.slug === vehicle.modelSlug);
-      if (make && model) saveVehicle({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, ...(vehicle.year ? { year: vehicle.year } : {}) });
+      if (!make) return;
       navigate({ to: "/tyres/$make/$model/{-$year}", params: { make: vehicle.makeSlug, model: vehicle.modelSlug, year: vehicle.year || undefined } });
       return;
     }

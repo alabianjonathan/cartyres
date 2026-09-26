@@ -11,20 +11,27 @@ type ModelRow = MakeRow["models"][number];
 export function useMakeModels(makeSlug: string) {
   const [models, setModels] = useState<ModelRow[]>([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
   const cache = useRef(new Map<string, ModelRow[]>());
 
   useEffect(() => {
     if (!makeSlug) {
       setModels([]);
+      setLoading(false);
+      setError(false);
       return;
     }
     const cached = cache.current.get(makeSlug);
     if (cached) {
       setModels(cached);
+      setLoading(false);
+      setError(false);
       return;
     }
     let active = true;
+    setModels([]);
     setLoading(true);
+    setError(false);
     getMakeModels({ data: { makeSlug } })
       .then((result) => {
         if (!active) return;
@@ -32,7 +39,7 @@ export function useMakeModels(makeSlug: string) {
         setModels(result.models);
       })
       .catch(() => {
-        if (active) setModels([]);
+        if (active) { setModels([]); setError(true); }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -42,5 +49,5 @@ export function useMakeModels(makeSlug: string) {
     };
   }, [makeSlug]);
 
-  return { models, loading };
+  return { models: cache.current.has(makeSlug) || !loading ? models : [], loading, error };
 }

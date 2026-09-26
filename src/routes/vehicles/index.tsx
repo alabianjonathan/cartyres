@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, BadgeCheck, Car, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { listVehiclePages } from "@/lib/catalogue.functions";
 import { Button } from "@/components/ui/button";
+import { compareVehicleMakes } from "@/lib/vehicle-order";
 
 export const Route = createFileRoute("/vehicles/")({
   loader: () => listVehiclePages(),
@@ -19,7 +20,6 @@ export const Route = createFileRoute("/vehicles/")({
   component: VehiclesIndex,
 });
 
-const priorityMakes = ["toyota", "lexus", "mercedes-benz", "honda", "hyundai"];
 const directoryFilters: Array<{ value: "all" | "verified" | "chinese"; label: string }> = [
   { value: "all", label: "All makes" },
   { value: "verified", label: "With verified sizes" },
@@ -53,13 +53,7 @@ function VehiclesIndex() {
       current.sizeCount += vehicle.sizes.length;
       grouped.set(vehicle.makeSlug, current);
     }
-    return Array.from(grouped.values()).sort((a, b) => {
-      const aPriority = priorityMakes.indexOf(a.slug);
-      const bPriority = priorityMakes.indexOf(b.slug);
-      const aRank = aPriority === -1 ? priorityMakes.length : aPriority;
-      const bRank = bPriority === -1 ? priorityMakes.length : bPriority;
-      return aRank !== bRank ? aRank - bRank : a.name.localeCompare(b.name);
-    });
+    return Array.from(grouped.values()).sort(compareVehicleMakes);
   }, [vehicles]);
 
   const filtered = useMemo(() => {

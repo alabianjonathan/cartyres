@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { getFinderData } from "@/lib/catalogue.functions";
+import { getFinderData, getMakeModels } from "@/lib/catalogue.functions";
 import { VehiclePicker } from "@/components/vehicle-picker";
 import { useStore } from "@/lib/store";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/find/vehicle")({
   loader: () => getFinderData(),
@@ -32,19 +33,25 @@ function FindByVehicle() {
     modelSlug: saved?.modelSlug ?? "",
     year: saved?.year ?? "",
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const submit = () => {
+  const submit = async () => {
     const make = makes.find((row) => row.slug === vehicle.makeSlug);
-    const model = make?.models.find((row) => row.slug === vehicle.modelSlug);
-    if (!make || !model) return;
-    saveVehicle({
-      makeSlug: make.slug,
-      makeName: make.name,
-      modelSlug: model.slug,
-      modelName: model.name,
-      ...(vehicle.year ? { year: vehicle.year } : {}),
-    });
-    navigate({ to: "/tyres/$make/$model/{-$year}", params: { make: make.slug, model: model.slug, year: vehicle.year || undefined } });
+    if (!make || !vehicle.modelSlug) { setError("Select your car make and model first."); return; }
+    setError("");
+    setSubmitting(true);
+    try {
+      const { models } = await getMakeModels({ data: { makeSlug: make.slug } });
+      const model = models.find((row) => row.slug === vehicle.modelSlug);
+      if (!model) { setError("Select a model from this make first."); return; }
+      saveVehicle({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, ...(vehicle.year ? { year: vehicle.year } : {}) });
+      await navigate({ to: "/tyres/$make/$model/{-$year}", params: { make: make.slug, model: model.slug, year: vehicle.year || undefined } });
+    } catch {
+      setError("We couldn’t load this car right now. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -65,13 +72,15 @@ function FindByVehicle() {
           year={vehicle.year}
           onChange={(next) => setVehicle({ ...next, year: next.year ?? "" })}
         />
-        <button
+        <Button
           type="button"
           onClick={submit}
-          className="mt-4 h-12 w-full rounded-lg bg-primary text-sm font-bold text-primary-foreground"
+          disabled={submitting}
+          className="mt-4 h-12 w-full text-sm font-bold"
         >
-          Show my tyres
-        </button>
+          {submitting ? "Finding tyres…" : "Show my tyres"}
+        </Button>
+        {error ? <p role="alert" className="mt-3 text-sm text-destructive">{error}</p> : null}
         <p className="mt-3 text-xs text-muted-foreground">
           Can't find your model? Use your tyre size instead —{" "}
           <Link to="/tyre-sizes" className="font-semibold text-primary">browse sizes</Link>.
