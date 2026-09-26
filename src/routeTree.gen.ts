@@ -38,7 +38,9 @@ import { Route as TyreSizesIndexRouteImport } from './routes/tyre-sizes.index'
 import { Route as TyresIndexRouteImport } from './routes/tyres/index'
 import { Route as TyresSizeRouteImport } from './routes/tyres/$size'
 import { Route as VehiclesIndexRouteImport } from './routes/vehicles/index'
+import { Route as VehiclesMakeRouteImport } from './routes/vehicles/$make'
 import { Route as ApiPublicImportCatalogueRouteImport } from './routes/api/public/import-catalogue'
+import { Route as CarTyresMakeModelChar123YearChar125RouteImport } from './routes/car-tyres/$make/$model.{-$year}'
 import { Route as TyresMakeModelChar123YearChar125RouteImport } from './routes/tyres/$make/$model.{-$year}'
 
 const IndexRoute = IndexRouteImport.update({
@@ -186,10 +188,21 @@ const VehiclesIndexRoute = VehiclesIndexRouteImport.update({
   path: '/vehicles/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VehiclesMakeRoute = VehiclesMakeRouteImport.update({
+  id: '/vehicles/$make',
+  path: '/vehicles/$make',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicImportCatalogueRoute =
   ApiPublicImportCatalogueRouteImport.update({
     id: '/api/public/import-catalogue',
     path: '/api/public/import-catalogue',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CarTyresMakeModelChar123YearChar125Route =
+  CarTyresMakeModelChar123YearChar125RouteImport.update({
+    id: '/car-tyres/$make/$model/{-$year}',
+    path: '/car-tyres/$make/$model/{-$year}',
     getParentRoute: () => rootRouteImport,
   } as any)
 const TyresMakeModelChar123YearChar125Route =
@@ -225,11 +238,13 @@ export interface FileRoutesByFullPath {
   '/find/vehicle': typeof FindVehicleRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
+  '/vehicles/$make': typeof VehiclesMakeRoute
   '/brands/': typeof BrandsIndexRoute
   '/tyre-sizes/': typeof TyreSizesIndexRoute
   '/tyres/': typeof TyresIndexRoute
   '/vehicles/': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
+  '/car-tyres/$make/$model/{-$year}': typeof CarTyresMakeModelChar123YearChar125Route
   '/tyres/$make/$model/{-$year}': typeof TyresMakeModelChar123YearChar125Route
 }
 export interface FileRoutesByTo {
@@ -258,11 +273,13 @@ export interface FileRoutesByTo {
   '/find/vehicle': typeof FindVehicleRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
+  '/vehicles/$make': typeof VehiclesMakeRoute
   '/brands': typeof BrandsIndexRoute
   '/tyre-sizes': typeof TyreSizesIndexRoute
   '/tyres': typeof TyresIndexRoute
   '/vehicles': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
+  '/car-tyres/$make/$model/{-$year}': typeof CarTyresMakeModelChar123YearChar125Route
   '/tyres/$make/$model/{-$year}': typeof TyresMakeModelChar123YearChar125Route
 }
 export interface FileRoutesById {
@@ -292,11 +309,13 @@ export interface FileRoutesById {
   '/find/vehicle': typeof FindVehicleRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/tyres/$size': typeof TyresSizeRoute
+  '/vehicles/$make': typeof VehiclesMakeRoute
   '/brands/': typeof BrandsIndexRoute
   '/tyre-sizes/': typeof TyreSizesIndexRoute
   '/tyres/': typeof TyresIndexRoute
   '/vehicles/': typeof VehiclesIndexRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
+  '/car-tyres/$make/$model/{-$year}': typeof CarTyresMakeModelChar123YearChar125Route
   '/tyres/$make/$model/{-$year}': typeof TyresMakeModelChar123YearChar125Route
 }
 export interface FileRouteTypes {
@@ -327,11 +346,13 @@ export interface FileRouteTypes {
     | '/find/vehicle'
     | '/products/$slug'
     | '/tyres/$size'
+    | '/vehicles/$make'
     | '/brands/'
     | '/tyre-sizes/'
     | '/tyres/'
     | '/vehicles/'
     | '/api/public/import-catalogue'
+    | '/car-tyres/$make/$model/{-$year}'
     | '/tyres/$make/$model/{-$year}'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -360,11 +381,13 @@ export interface FileRouteTypes {
     | '/find/vehicle'
     | '/products/$slug'
     | '/tyres/$size'
+    | '/vehicles/$make'
     | '/brands'
     | '/tyre-sizes'
     | '/tyres'
     | '/vehicles'
     | '/api/public/import-catalogue'
+    | '/car-tyres/$make/$model/{-$year}'
     | '/tyres/$make/$model/{-$year}'
   id:
     | '__root__'
@@ -393,11 +416,13 @@ export interface FileRouteTypes {
     | '/find/vehicle'
     | '/products/$slug'
     | '/tyres/$size'
+    | '/vehicles/$make'
     | '/brands/'
     | '/tyre-sizes/'
     | '/tyres/'
     | '/vehicles/'
     | '/api/public/import-catalogue'
+    | '/car-tyres/$make/$model/{-$year}'
     | '/tyres/$make/$model/{-$year}'
   fileRoutesById: FileRoutesById
 }
@@ -427,11 +452,13 @@ export interface RootRouteChildren {
   FindVehicleRoute: typeof FindVehicleRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   TyresSizeRoute: typeof TyresSizeRoute
+  VehiclesMakeRoute: typeof VehiclesMakeRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   TyreSizesIndexRoute: typeof TyreSizesIndexRoute
   TyresIndexRoute: typeof TyresIndexRoute
   VehiclesIndexRoute: typeof VehiclesIndexRoute
   ApiPublicImportCatalogueRoute: typeof ApiPublicImportCatalogueRoute
+  CarTyresMakeModelChar123YearChar125Route: typeof CarTyresMakeModelChar123YearChar125Route
   TyresMakeModelChar123YearChar125Route: typeof TyresMakeModelChar123YearChar125Route
 }
 
@@ -640,11 +667,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehiclesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vehicles/$make': {
+      id: '/vehicles/$make'
+      path: '/vehicles/$make'
+      fullPath: '/vehicles/$make'
+      preLoaderRoute: typeof VehiclesMakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/import-catalogue': {
       id: '/api/public/import-catalogue'
       path: '/api/public/import-catalogue'
       fullPath: '/api/public/import-catalogue'
       preLoaderRoute: typeof ApiPublicImportCatalogueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/car-tyres/$make/$model/{-$year}': {
+      id: '/car-tyres/$make/$model/{-$year}'
+      path: '/car-tyres/$make/$model/{-$year}'
+      fullPath: '/car-tyres/$make/$model/{-$year}'
+      preLoaderRoute: typeof CarTyresMakeModelChar123YearChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tyres/$make/$model/{-$year}': {
@@ -683,11 +724,14 @@ const rootRouteChildren: RootRouteChildren = {
   FindVehicleRoute: FindVehicleRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   TyresSizeRoute: TyresSizeRoute,
+  VehiclesMakeRoute: VehiclesMakeRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   TyreSizesIndexRoute: TyreSizesIndexRoute,
   TyresIndexRoute: TyresIndexRoute,
   VehiclesIndexRoute: VehiclesIndexRoute,
   ApiPublicImportCatalogueRoute: ApiPublicImportCatalogueRoute,
+  CarTyresMakeModelChar123YearChar125Route:
+    CarTyresMakeModelChar123YearChar125Route,
   TyresMakeModelChar123YearChar125Route: TyresMakeModelChar123YearChar125Route,
 }
 export const routeTree = rootRouteImport
