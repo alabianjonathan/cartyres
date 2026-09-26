@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Repair the car finder after on-demand model loading and prioritize Toyota, Lexus, Mercedes-Benz, Honda, Hyundai, and Kia across car selection and directories
+
 - [x] Improve the footer layout and include the core shopping, fitment, company, and policy links
 
 - [x] Make /tyres/{make}/{model}[/{year}] the canonical car-model URL with requested title, H1 and breadcrumbs; make /car-tyres/{make} a real make page and redirect older vehicle URLs.

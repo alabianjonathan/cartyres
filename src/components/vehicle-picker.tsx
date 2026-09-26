@@ -16,7 +16,7 @@ const selectClass =
   "h-12 w-full rounded-lg border border-border bg-background px-3 text-sm font-medium outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 export function VehiclePicker({ makes, makeSlug, modelSlug, year, onChange, withYear = true }: Props) {
-  const { models, loading } = useMakeModels(makeSlug);
+  const { models, loading, error } = useMakeModels(makeSlug);
 
   return (
     <div className={`grid gap-3 ${withYear ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
@@ -25,7 +25,7 @@ export function VehiclePicker({ makes, makeSlug, modelSlug, year, onChange, with
         <select
           className={selectClass}
           value={makeSlug}
-          onChange={(event) => onChange({ makeSlug: event.target.value, modelSlug: "", year })}
+          onChange={(event) => onChange({ makeSlug: event.target.value, modelSlug: "", year: "" })}
         >
           <option value="">Select make</option>
           {makes.map((make) => (
@@ -40,11 +40,11 @@ export function VehiclePicker({ makes, makeSlug, modelSlug, year, onChange, with
         <span className="sr-only">Model</span>
         <select
           className={selectClass}
-          value={modelSlug}
+          value={models.some((model) => model.slug === modelSlug) ? modelSlug : ""}
           disabled={!makeSlug || loading}
           onChange={(event) => onChange({ makeSlug, modelSlug: event.target.value, year })}
         >
-          <option value="">{!makeSlug ? "Select make first" : loading ? "Loading models…" : "Select model"}</option>
+          <option value="">{!makeSlug ? "Select make first" : loading ? "Loading models…" : error ? "Could not load models — choose make again" : "Select model"}</option>
           {models.map((model) => (
             <option key={model.slug} value={model.slug}>
               {model.name}

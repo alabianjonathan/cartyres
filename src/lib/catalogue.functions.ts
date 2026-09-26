@@ -3,6 +3,7 @@ import { z } from "zod";
 import { publicDb } from "./supabase-public.server";
 import { PRODUCT_SELECT, type BrandDirectoryRow, type BrandRow, type MakeRow, type ProductRow, type SizeRow } from "./catalogue.types";
 import { rankProducts } from "./product-ranking";
+import { compareVehicleMakes } from "./vehicle-order";
 
 const str = (value: unknown, fallback = "") =>
   typeof value === "string" ? value : fallback;
@@ -11,12 +12,14 @@ const str = (value: unknown, fallback = "") =>
 // make on demand through getMakeModels.
 export const getFinderData = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
-  const [{ data: makes }, { data: sizes }] = await Promise.all([
+  const [{ data: makes, error: makesError }, { data: sizes, error: sizesError }] = await Promise.all([
     db.from("vehicle_makes").select("slug,name").order("name"),
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
   ]);
+  if (makesError) throw makesError;
+  if (sizesError) throw sizesError;
 
-  const makeList: MakeRow[] = (makes ?? []).map((m) => ({ slug: m.slug, name: m.name, models: [] }));
+  const makeList: MakeRow[] = (makes ?? []).map((m) => ({ slug: m.slug, name: m.name, models: [] })).sort(compareVehicleMakes);
 
   return { makes: makeList, sizes: (sizes ?? []) as SizeRow[] };
 });
@@ -27,15 +30,17 @@ export const getMakeModels = createServerFn({ method: "GET" })
   }))
   .handler(async ({ data }) => {
     const db = publicDb();
-    const { data: make } = await db.from("vehicle_makes").select("id").eq("slug", data.makeSlug).maybeSingle();
+    const { data: make, error: makeError } = await db.from("vehicle_makes").select("id").eq("slug", data.makeSlug).maybeSingle();
+    if (makeError) throw makeError;
     if (!make) return { models: [] };
 
-    const { data: rows } = await db
+    const { data: rows, error: modelsError } = await db
       .from("vehicle_models")
       .select("slug,name,year_from,year_to,vehicle_fitment(is_standard,tyre_sizes(id,display_name,slug,width,aspect_ratio,rim_diameter))")
       .eq("make_id", make.id)
       .order("name")
       .limit(1000);
+    if (modelsError) throw modelsError;
 
     const models = (rows ?? []).map((row) => {
       const typed = row as unknown as {

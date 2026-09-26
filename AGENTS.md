@@ -19,3 +19,4 @@ Company information pages use the shared `CompanyPage` layout and individual rou
 - Sitemap is a categorized index: /sitemap.xml lists /sitemap-{pages,tyre-sizes,brands,products,vehicles}.xml, each built from src/lib/sitemap.server.ts helpers; add new page categories as new sitemap-*.xml routes and register them in the index.
 - Vehicle model tyre pages are canonical at /tyres/{make}/{model} with optional /{year}; /car-tyres/{make}/{model}[/{year}] and /{make}-{model}-tyres permanently redirect there to preserve indexed links.
 - Vehicle make pages are canonical at /car-tyres/{make}; /vehicles/{make} redirects there. The /car-tyres/{slug} route distinguishes car makes from numeric tyre-size slugs so existing /car-tyres/{size} pages remain available.
+- Order car makes through the shared vehicle-order comparator so finders and the directory consistently prioritize Toyota, Lexus, Mercedes-Benz, Honda, Hyundai, and Kia before alphabetical makes.
