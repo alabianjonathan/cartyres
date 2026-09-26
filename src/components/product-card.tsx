@@ -60,9 +60,14 @@ export function ProductCard({ product, note }: { product: ProductRow; note?: str
         <Button
           type="button"
           className="mt-1 w-full"
-          onClick={() => addToCart({ slug: product.slug, name: product.name, brand: product.brand.name, size: product.size.display_name, priceMin: product.price_min, priceMax: product.price_max, imageUrl: product.image_url }, 1)}
+          variant={added ? "secondary" : "default"}
+          onClick={add}
         >
-          Add to cart
+          {added ? (
+            <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4" /> Added to cart</span>
+          ) : (
+            "Add to cart"
+          )}
         </Button>
       </div>
     </article>
