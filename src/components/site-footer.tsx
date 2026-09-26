@@ -53,7 +53,7 @@ export function SiteFooter() {
 
         {footerGroups.map((group) => (
           <nav key={group.title} aria-label={group.title}>
-            <h2 className="font-display text-sm font-bold text-ink-foreground">{group.title}</h2>
+             <p className="font-display text-sm font-bold text-ink-foreground">{group.title}</p>
              <ul className="mt-5 space-y-3 text-sm text-ink-foreground/85">
               {group.links.map((item) => <li key={item.to}><Link to={item.to} className="transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{item.label}</Link></li>)}
             </ul>
@@ -61,7 +61,7 @@ export function SiteFooter() {
         ))}
 
         <nav aria-label="Company and support">
-          <h2 className="font-display text-sm font-bold text-ink-foreground">Company &amp; support</h2>
+           <p className="font-display text-sm font-bold text-ink-foreground">Company &amp; support</p>
            <ul className="mt-5 space-y-3 text-sm text-ink-foreground/85">
             {companyLinks.map((item) => <li key={item.to}><Link to={item.to} className="transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{item.label}</Link></li>)}
           </ul>
