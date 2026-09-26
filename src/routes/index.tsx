@@ -165,7 +165,7 @@ function Home() {
                   <div className="mt-5 font-display text-base">{car.makeName} {car.modelName}</div>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {topSizes.map((size) => (
-                      <span key={size.slug} className="rounded border border-border bg-accent px-1.5 py-0.5 text-[11px] font-bold text-foreground">{size.displayName}</span>
+                      <span key={size.slug} className="rounded border border-border bg-accent px-1.5 py-0.5 text-xs font-bold text-foreground">{size.displayName}</span>
                     ))}
                   </div>
                   <div className="mt-2 text-xs text-muted-foreground">{car.sizes.length} recorded {car.sizes.length === 1 ? "size" : "sizes"}</div>

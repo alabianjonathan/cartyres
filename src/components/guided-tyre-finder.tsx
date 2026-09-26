@@ -98,7 +98,7 @@ export function GuidedTyreFinder({ data }: { data: FinderData }) {
           {["Make", "Model", "Year", "Size"].map((label, index) => (
             <div key={label}>
               <div className={`h-1 rounded-full ${index < completed ? "bg-primary" : "bg-muted"}`} />
-              <div className="mt-2 text-[11px] font-semibold text-muted-foreground">{index + 1}. {label}</div>
+              <div className="mt-2 text-xs font-semibold text-muted-foreground">{index + 1}. {label}</div>
             </div>
           ))}
         </div>

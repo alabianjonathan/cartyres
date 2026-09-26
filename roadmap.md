@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Set a consistent, readable site-wide typography scale with 16px body text and legible supporting labels
+
 - [x] Repair the car finder after on-demand model loading and prioritize Toyota, Lexus, Mercedes-Benz, Honda, Hyundai, and Kia across car selection and directories
 
 - [x] Improve the footer layout and include the core shopping, fitment, company, and policy links

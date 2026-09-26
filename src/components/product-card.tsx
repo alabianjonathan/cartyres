@@ -13,7 +13,7 @@ export function ProductCard({ product, note }: { product: ProductRow; note?: str
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="relative flex aspect-[4/3] items-center justify-center bg-muted/40 p-3">
-        <span className={`absolute left-3 top-3 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold ${isTokunbo(product) ? "bg-warning/25 text-warning-foreground" : "bg-background text-foreground shadow-sm"}`}>
+        <span className={`absolute left-3 top-3 z-10 rounded-full px-2.5 py-1 text-xs font-bold ${isTokunbo(product) ? "bg-warning/25 text-warning-foreground" : "bg-background text-foreground shadow-sm"}`}>
           {conditionLabel(product)}
         </span>
         <img

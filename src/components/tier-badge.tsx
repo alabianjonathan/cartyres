@@ -11,7 +11,7 @@ export function TierBadge({ tier, className }: { tier: string; className?: strin
   return (
     <span
       className={cn(
-        "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide",
+        "shrink-0 rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide",
         STYLES[tier] ?? "bg-muted text-muted-foreground",
         className,
       )}
