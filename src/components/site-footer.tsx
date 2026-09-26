@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
-import logoAsset from "@/assets/branding/cartyres-logo-dark.png.asset.json";
+import logoAsset from "@/assets/branding/cartyres-logo-primary.png.asset.json";
 import { companyLinks } from "@/components/company-page";
 
 const footerGroups = [
@@ -42,8 +42,8 @@ export function SiteFooter() {
 
       <div className="container-page grid gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-x-10 lg:py-16">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Link to="/" aria-label="CarTyres.ng home" className="inline-block">
-            <img src={logoAsset.url} alt="CarTyres.ng — Right Tyres. Safer Journeys." width={515} height={165} className="h-16 w-auto max-w-full object-contain object-left" />
+          <Link to="/" aria-label="CarTyres.ng home" className="inline-flex bg-card px-3 py-2">
+            <img src={logoAsset.url} alt="CarTyres.ng — Right Tyres. Safer Journeys." width={1390} height={310} className="h-10 w-auto max-w-full object-contain object-left" />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-7 text-ink-foreground/70">
             CarTyres.ng helps drivers in Nigeria find and compare the right replacement tyres for their vehicles.
