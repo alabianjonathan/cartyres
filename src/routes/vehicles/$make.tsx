@@ -41,7 +41,7 @@ function VehicleMakePage() {
 
   const openModel = () => {
     if (!selectedModel) return;
-    navigate({ to: "/$vehicle", params: { vehicle: `${make.slug}-${selectedModel}-tyres` } });
+    navigate({ to: "/car-tyres/$make/$model/{-$year}", params: { make: make.slug, model: selectedModel, year: undefined } });
   };
 
   const goToPage = (nextPage: number) => {
@@ -89,7 +89,7 @@ function VehicleMakePage() {
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {paginated.map((model) => (
-            <Link key={model.slug} to="/$vehicle" params={{ vehicle: `${make.slug}-${model.slug}-tyres` }} className="group flex min-h-28 items-center justify-between rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-primary/50 hover:shadow-md">
+            <Link key={model.slug} to="/car-tyres/$make/$model/{-$year}" params={{ make: make.slug, model: model.slug, year: undefined }} className="group flex min-h-28 items-center justify-between rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-primary/50 hover:shadow-md">
               <span><span className="block font-display text-sm">{make.name} {model.name}</span>{model.sizes.length ? <><span className="mt-2 flex items-center gap-1 text-xs font-semibold text-success"><BadgeCheck className="h-3.5 w-3.5" />{model.sizes.length} verified size{model.sizes.length === 1 ? "" : "s"}</span><span className="mt-1 block text-xs text-muted-foreground">{model.sizes.slice(0, 2).map((size) => size.displayName).join(" · ")}</span></> : <span className="mt-2 block text-xs text-muted-foreground">Check size on your vehicle</span>}</span>
               <Car className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:text-primary" />
             </Link>

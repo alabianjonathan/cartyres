@@ -34,7 +34,7 @@ export const Route = createFileRoute("/sitemap-vehicles.xml")({
             ...makes.map((row) => `/vehicles/${row.slug}`),
             ...models.flatMap((row) => {
               const makeSlug = makeSlugs.get(row.make_id);
-              return makeSlug ? [`/${makeSlug}-${row.slug}-tyres`] : [];
+              return makeSlug ? [`/car-tyres/${makeSlug}/${row.slug}`] : [];
             }),
           ];
 
