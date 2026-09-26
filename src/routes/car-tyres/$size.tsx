@@ -66,10 +66,6 @@ export const Route = createFileRoute("/car-tyres/$size")({
 function SizePage() {
   const data = Route.useLoaderData();
   if (data.kind === "make") return <VehicleMakePage make={data.make} models={data.models} />;
-  return <SizeContent data={data} />;
-}
-
-function SizeContent({ data }: { data: Extract<ReturnType<typeof Route.useLoaderData>, { kind: "size" }> }) {
   const { size, products, offers, vehicles, relatedSizes, relatedProducts } = data;
   const cheapest = products[0];
   const pagination = useListPagination(products, PAGE_SIZE);
