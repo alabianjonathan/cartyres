@@ -113,7 +113,7 @@ function BrandPage() {
             <aside className="rounded-xl bg-ink p-6 text-ink-foreground">
               <ShieldCheck className="h-7 w-7 text-primary" />
               <h2 className="mt-4 font-display text-lg">Choose the right fit</h2>
-              <p className="mt-2 text-sm leading-6 text-ink-foreground/65">A familiar brand name does not guarantee fitment. Match the full size on your sidewall or check our recorded vehicle data.</p>
+              <p className="mt-2 text-sm leading-7 text-ink-foreground/85">A familiar brand name does not guarantee fitment. Match the full size on your sidewall or check our recorded vehicle data.</p>
               <Link to="/fitment" className="mt-5 inline-flex text-sm font-bold text-primary">Check tyre fitment →</Link>
             </aside>
           </div>
@@ -175,7 +175,7 @@ function BrandStrength({ index, text }: { index: number; text: string }) {
 }
 
 function BrandStat({ Icon, label, value }: { Icon: typeof Ruler; label: string; value: string }) {
-  return <div className="rounded-lg border border-border bg-card p-4"><Icon className="h-5 w-5 text-primary" /><div className="mt-3 text-xs text-muted-foreground">{label}</div><div className="mt-1 text-sm font-bold leading-5">{value}</div></div>;
+  return <div className="rounded-lg border border-border bg-card p-4"><Icon className="h-5 w-5 text-primary" /><div className="mt-3 text-xs text-muted-foreground">{label}</div><div className="mt-1 text-sm font-bold leading-6">{value}</div></div>;
 }
 
 function brandName(slug: string) {

@@ -64,13 +64,13 @@ function SizesIndex() {
     <div>
       <section className="bg-ink text-ink-foreground">
         <div className="container-page relative min-h-[290px] overflow-hidden py-8 sm:py-11">
-          <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-ink-foreground/65">
+          <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-ink-foreground/85">
             <Link to="/" className="hover:text-ink-foreground">Home</Link><ChevronRight size={13} /> <span className="text-ink-foreground">Tyre sizes</span>
           </nav>
           <div className="relative z-10 mt-9 max-w-2xl pb-7 sm:mt-11">
             <div className="mb-3 text-xs font-bold uppercase text-primary">Shop by size</div>
             <h1 className="font-display text-3xl font-bold leading-tight sm:text-5xl">Find tyres by size</h1>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-ink-foreground/75 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-7 text-ink-foreground/90 sm:text-base">
               Know the numbers on your sidewall? Find the exact size here and see the tyres currently listed for it.
             </p>
           </div>

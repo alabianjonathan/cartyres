@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Ensure one descriptive H1 per content page and a clear H2/H3 hierarchy
+- [x] Improve text contrast and line spacing site-wide without changing the 16px body type scale
+
 - [x] Set a consistent, readable site-wide typography scale with 16px body text and legible supporting labels
 
 - [x] Repair the car finder after on-demand model loading and prioritize Toyota, Lexus, Mercedes-Benz, Honda, Hyundai, and Kia across car selection and directories

@@ -78,9 +78,9 @@ function BrandsIndex() {
             <div className="flex h-16 items-center justify-center border-b border-border pb-4">
               <BrandLogo name={brand.name} slug={brand.slug} className="h-9 w-full max-w-40" />
             </div>
-            <div className="mt-4 flex items-start justify-between gap-2">
-              <span className="font-display text-sm font-bold group-hover:text-primary">{brand.name} tyres</span>
-              {brand.tier ? <TierBadge tier={brand.tier} /> : null}
+             <div className="mt-4 flex min-w-0 flex-wrap items-start justify-between gap-2">
+               <span className="min-w-0 font-display text-sm font-bold group-hover:text-primary">{brand.name} tyres</span>
+               {brand.tier ? <TierBadge tier={brand.tier} className="max-w-full whitespace-normal break-words" /> : null}
             </div>
             {brand.origin ? (
               <div className="mt-1 text-xs text-muted-foreground">Origin: {brand.origin}</div>
