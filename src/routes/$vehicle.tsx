@@ -16,7 +16,7 @@ export const Route = createFileRoute("/$vehicle")({
     if (!match) throw notFound();
 
     throw redirect({
-      to: "/car-tyres/$make/$model/{-$year}",
+      to: "/tyres/$make/$model/{-$year}",
       params: { make: match.makeSlug, model: match.modelSlug, year: undefined },
       statusCode: 301,
     });

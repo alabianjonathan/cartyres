@@ -209,7 +209,7 @@ function ProductPage() {
             {vehicles.slice(0, 20).map((vehicle) => (
               <Link
                 key={`${vehicle.makeSlug}-${vehicle.modelSlug}`}
-                to="/car-tyres/$make/$model/{-$year}"
+                to="/tyres/$make/$model/{-$year}"
                 params={{ make: vehicle.makeSlug, model: vehicle.modelSlug, year: undefined }}
                 className="rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary"
               >

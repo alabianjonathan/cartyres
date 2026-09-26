@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getSizePage } from "@/lib/catalogue.functions";
+import { getSizePage, getVehicleMakePage } from "@/lib/catalogue.functions";
+import { VehicleMakePage } from "@/components/vehicle-make-page";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
 import { ListPagination, useListPagination } from "@/components/list-pagination";
@@ -8,11 +9,40 @@ const PAGE_SIZE = 24;
 
 export const Route = createFileRoute("/car-tyres/$size")({
   loader: async ({ params }) => {
+    if (!/^\d/.test(params.size)) {
+      const makePage = await getVehicleMakePage({ data: { makeSlug: params.size } });
+      if (!makePage) throw notFound();
+      return { kind: "make" as const, ...makePage };
+    }
     const data = await getSizePage({ data: { slug: params.size } });
     if (!data) throw notFound();
-    return data;
+    return { kind: "size" as const, ...data };
   },
   head: ({ loaderData, params }) => {
+    if (loaderData?.kind === "make") {
+      const name = loaderData.make.name;
+      const description = `Browse ${name} models in Nigeria, check recorded tyre sizes and compare tyres listed for your car.`;
+      return {
+        links: [{ rel: "canonical", href: `https://cartyres.ng/car-tyres/${encodeURIComponent(params.size)}` }],
+        meta: [
+          { title: `${name} Tyres in Nigeria | Models, Sizes & Prices | CarTyres.ng` },
+          { name: "description", content: description },
+          { property: "og:title", content: `${name} Tyres in Nigeria | CarTyres.ng` },
+          { property: "og:description", content: description },
+          { property: "og:url", content: `https://cartyres.ng/car-tyres/${encodeURIComponent(params.size)}` },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+        ],
+        scripts: [{ type: "application/ld+json", children: JSON.stringify({
+          "@context": "https://schema.org", "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://cartyres.ng/" },
+            { "@type": "ListItem", position: 2, name: "Tyres", item: "https://cartyres.ng/tyres" },
+            { "@type": "ListItem", position: 3, name, item: `https://cartyres.ng/car-tyres/${encodeURIComponent(params.size)}` },
+          ],
+        }) }],
+      };
+    }
     const size = loaderData?.size.display_name ?? "Tyre size";
     const from = loaderData?.products?.[0]?.price_min;
     const description = from
@@ -34,7 +64,9 @@ export const Route = createFileRoute("/car-tyres/$size")({
 });
 
 function SizePage() {
-  const { size, products, offers, vehicles, relatedSizes, relatedProducts } = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  if (data.kind === "make") return <VehicleMakePage make={data.make} models={data.models} />;
+  const { size, products, offers, vehicles, relatedSizes, relatedProducts } = data;
   const cheapest = products[0];
   const pagination = useListPagination(products, PAGE_SIZE);
 
@@ -113,7 +145,7 @@ function SizePage() {
             {vehicles.map((vehicle) => (
               <Link
                 key={`${vehicle.makeSlug}-${vehicle.modelSlug}`}
-                to="/car-tyres/$make/$model/{-$year}"
+                to="/tyres/$make/$model/{-$year}"
                 params={{ make: vehicle.makeSlug, model: vehicle.modelSlug, year: undefined }}
                 className="rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary"
               >

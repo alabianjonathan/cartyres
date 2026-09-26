@@ -111,7 +111,7 @@ function VehiclesIndex() {
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {paginated.map((make) => (
-            <Link key={make.slug} to="/vehicles/$make" params={{ make: make.slug }} className="group flex min-h-28 items-center gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-primary/50 hover:shadow-md">
+            <Link key={make.slug} to="/car-tyres/$size" params={{ size: make.slug }} className="group flex min-h-28 items-center gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-primary/50 hover:shadow-md">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-muted font-display text-xl text-foreground">{make.name.charAt(0)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-base">{make.name} Tyres</span>

@@ -44,7 +44,7 @@ function FindByVehicle() {
       modelName: model.name,
       ...(vehicle.year ? { year: vehicle.year } : {}),
     });
-    navigate({ to: "/car-tyres/$make/$model/{-$year}", params: { make: make.slug, model: model.slug, year: vehicle.year || undefined } });
+    navigate({ to: "/tyres/$make/$model/{-$year}", params: { make: make.slug, model: model.slug, year: vehicle.year || undefined } });
   };
 
   return (
