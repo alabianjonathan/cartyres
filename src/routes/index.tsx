@@ -68,7 +68,7 @@ function Home() {
       const make = makes.find((item) => item.slug === vehicle.makeSlug);
       const model = make?.models.find((item) => item.slug === vehicle.modelSlug);
       if (make && model) saveVehicle({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, ...(vehicle.year ? { year: vehicle.year } : {}) });
-      navigate({ to: "/$vehicle", params: { vehicle: `${vehicle.makeSlug}-${vehicle.modelSlug}-tyres` } });
+      navigate({ to: "/car-tyres/$make/$model/{-$year}", params: { make: vehicle.makeSlug, model: vehicle.modelSlug, year: vehicle.year || undefined } });
       return;
     }
     const match = sizes.find((row) => String(row.width) === size.width && String(row.aspect_ratio) === size.aspect && String(row.rim_diameter) === size.rim);
@@ -139,8 +139,8 @@ function Home() {
               return (
                 <Link
                   key={car.key}
-                  to="/$vehicle"
-                  params={{ vehicle: `${car.makeSlug}-${car.modelSlug}-tyres` }}
+                  to="/car-tyres/$make/$model/{-$year}"
+                  params={{ make: car.makeSlug, model: car.modelSlug, year: undefined }}
                   className="group relative min-h-40 overflow-hidden rounded-lg border border-border bg-background p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
