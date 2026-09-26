@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Improve the footer layout and include the core shopping, fitment, company, and policy links
+
 - [x] Make /tyres/{make}/{model}[/{year}] the canonical car-model URL with requested title, H1 and breadcrumbs; make /car-tyres/{make} a real make page and redirect older vehicle URLs.
 
 - [x] Add seven substantive Company pages, link them in the footer, and include public pages in the sitemap without inventing contact or policy commitments
