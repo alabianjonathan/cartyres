@@ -41,10 +41,19 @@ const NEEDS = [
   { label: "Premium tyres", Icon: BadgeCheck, to: "/tyres" as const },
   { label: "City driving", Icon: Car, to: "/assistant" as const },
   { label: "Long-distance driving", Icon: MapPin, to: "/assistant" as const },
-  { label: "4x4 & SUV tyres", Icon: Truck, to: "/assistant" as const },
+  { label: "4x4 & SUV tyres", Icon: Truck, to: "/vehicle-types/suv" as const },
   { label: "Performance tyres", Icon: Gauge, to: "/assistant" as const },
   { label: "Comfort & quiet ride", Icon: Volume2, to: "/assistant" as const },
   { label: "Replace all four tyres", Icon: Waypoints, to: "/find/budget" as const },
+];
+
+const VEHICLE_TYPE_LINKS = [
+  { label: "SUV tyres", to: "/vehicle-types/suv" as const },
+  { label: "Sedan tyres", to: "/vehicle-types/sedan" as const },
+  { label: "Pickup & truck tyres", to: "/vehicle-types/truck" as const },
+  { label: "Hatchback tyres", to: "/vehicle-types/hatchback" as const },
+  { label: "Van & minivan tyres", to: "/vehicle-types/van" as const },
+  { label: "Coupe & sports tyres", to: "/vehicle-types/coupe" as const },
 ];
 
 function Home() {
@@ -172,6 +181,21 @@ function Home() {
                 </Link>
               );
             })}
+          </div>
+
+          <div className="mt-6">
+            <div className="text-sm font-bold">Or shop by vehicle type</div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {VEHICLE_TYPE_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold transition hover:border-primary/50 hover:text-primary"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
 
           <div className="mt-6 flex flex-col gap-4 rounded-lg bg-ink p-5 text-ink-foreground sm:flex-row sm:items-center sm:justify-between sm:p-6">
