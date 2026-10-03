@@ -464,6 +464,97 @@ export const listVehiclePages = createServerFn({ method: "GET" }).handler(async 
 
 const CURRENT_YEAR = 2026;
 
+type VehicleTypeModel = {
+  makeSlug: string;
+  makeName: string;
+  modelSlug: string;
+  modelName: string;
+  sizes: { displayName: string; slug: string; isStandard: boolean }[];
+};
+
+/** Loads the full make/model directory with recorded sizes (shared helper). */
+async function loadVehicleDirectory(): Promise<VehicleTypeModel[]> {
+  const db = publicDb();
+  const rows: unknown[] = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await db
+      .from("vehicle_models")
+      .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug))")
+      .order("slug")
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    rows.push(...(data ?? []));
+    if (!data || data.length < pageSize) break;
+  }
+  return rows.map((row) => {
+    const typed = row as unknown as {
+      slug: string;
+      name: string;
+      vehicle_makes: { slug: string; name: string };
+      vehicle_fitment: { is_standard: boolean; tyre_sizes: { display_name: string; slug: string } }[];
+    };
+    return {
+      makeSlug: typed.vehicle_makes.slug,
+      makeName: typed.vehicle_makes.name,
+      modelSlug: typed.slug,
+      modelName: typed.name,
+      sizes: (typed.vehicle_fitment ?? []).map((item) => ({
+        displayName: item.tyre_sizes.display_name,
+        slug: item.tyre_sizes.slug,
+        isStandard: item.is_standard,
+      })),
+    };
+  });
+}
+
+/** Vehicle body-type directory: type metadata plus live model counts. */
+export const getVehicleTypeDirectory = createServerFn({ method: "GET" }).handler(async () => {
+  const { VEHICLE_TYPES, matchVehicleTypes } = await import("./vehicle-types");
+  const directory = await loadVehicleDirectory();
+  const counts = new Map<string, { models: number; verified: number }>();
+  for (const model of directory) {
+    for (const type of matchVehicleTypes(model.makeSlug, model.modelName)) {
+      const current = counts.get(type.slug) ?? { models: 0, verified: 0 };
+      current.models += 1;
+      if (model.sizes.length) current.verified += 1;
+      counts.set(type.slug, current);
+    }
+  }
+  return VEHICLE_TYPES.map((type) => ({
+    slug: type.slug,
+    name: type.name,
+    plural: type.plural,
+    description: type.description,
+    modelCount: counts.get(type.slug)?.models ?? 0,
+    verifiedCount: counts.get(type.slug)?.verified ?? 0,
+  }));
+});
+
+/** Single body-type page: all matching models with their recorded sizes. */
+export const getVehicleTypePage = createServerFn({ method: "GET" })
+  .inputValidator((data: { typeSlug: string }) => ({
+    typeSlug: z.string().trim().regex(/^[a-z0-9-]+$/).max(40).parse(data?.typeSlug),
+  }))
+  .handler(async ({ data }) => {
+    const { getVehicleType, matchVehicleTypes } = await import("./vehicle-types");
+    const type = getVehicleType(data.typeSlug);
+    if (!type) return null;
+    const directory = await loadVehicleDirectory();
+    const models = directory
+      .filter((model) => matchVehicleTypes(model.makeSlug, model.modelName).some((match) => match.slug === type.slug))
+      .sort((a, b) => {
+        const verifiedDelta = Number(b.sizes.length > 0) - Number(a.sizes.length > 0);
+        if (verifiedDelta) return verifiedDelta;
+        const makeOrder = compareVehicleMakes({ slug: a.makeSlug, name: a.makeName }, { slug: b.makeSlug, name: b.makeName });
+        return makeOrder || a.modelName.localeCompare(b.modelName);
+      });
+    return {
+      type: { slug: type.slug, name: type.name, plural: type.plural, description: type.description },
+      models,
+    };
+  });
+
 /**
  * Year-aware vehicle tyre page for /tyres/$make/$model/{-$year}.
  * Sizes come only from recorded fitment; when a year is given and the model
