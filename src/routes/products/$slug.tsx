@@ -76,6 +76,9 @@ function ProductPage() {
       priceCurrency: "NGN",
       lowPrice: product.price_min,
       highPrice: product.price_max,
+      offerCount: 1,
+      url: `https://cartyres.ng/products/${product.slug}`,
+      seller: { "@type": "Organization", name: "CarTyres.ng" },
       availability:
         product.stock_status === "in_stock"
           ? "https://schema.org/InStock"
