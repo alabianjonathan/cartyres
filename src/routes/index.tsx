@@ -141,7 +141,7 @@ function Home() {
         <div className="container-page">
           <div className="flex items-end justify-between gap-4"><div><h2 className="font-display text-2xl sm:text-3xl">Shop by your needs</h2><p className="mt-1 text-sm text-muted-foreground">Find the right tyres for your driving style and budget.</p></div><Link to="/tyres" className="hidden text-sm font-bold text-primary sm:flex">View all options <ArrowRight className="ml-1 h-4 w-4" /></Link></div>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {NEEDS.map(({ label, Icon, to }) => <Link key={label} to={to} className="flex min-h-28 flex-col items-center justify-center rounded-lg border border-border bg-card p-3 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"><Icon className="h-6 w-6 text-primary" /><span className="mt-3 text-xs font-bold leading-normal">{label}</span></Link>)}
+            {NEEDS.map(({ label, Icon, to, ...rest }) => <Link key={label} to={to} {...("params" in rest ? { params: rest.params } : {})} className="flex min-h-28 flex-col items-center justify-center rounded-lg border border-border bg-card p-3 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"><Icon className="h-6 w-6 text-primary" /><span className="mt-3 text-xs font-bold leading-normal">{label}</span></Link>)}
           </div>
         </div>
       </section>
@@ -188,8 +188,9 @@ function Home() {
             <div className="mt-3 flex flex-wrap gap-2">
               {VEHICLE_TYPE_LINKS.map((item) => (
                 <Link
-                  key={item.to}
-                  to={item.to}
+                  key={item.type}
+                  to="/vehicle-types/$type"
+                  params={{ type: item.type }}
                   className="rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold transition hover:border-primary/50 hover:text-primary"
                 >
                   {item.label}
