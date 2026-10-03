@@ -130,8 +130,8 @@ function VehicleTypePage() {
             {pagination.visible.map((model) => (
               <Link
                 key={`${model.makeSlug}-${model.modelSlug}`}
-                to="/tyres/$make/$model"
-                params={{ make: model.makeSlug, model: model.modelSlug }}
+                to="/tyres/$make/$model/{-$year}"
+                params={{ make: model.makeSlug, model: model.modelSlug, year: undefined }}
                 className="group flex min-h-24 items-center gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-primary/50 hover:shadow-md"
               >
                 <span className="min-w-0 flex-1">
