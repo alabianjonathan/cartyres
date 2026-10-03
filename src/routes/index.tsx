@@ -41,19 +41,19 @@ const NEEDS = [
   { label: "Premium tyres", Icon: BadgeCheck, to: "/tyres" as const },
   { label: "City driving", Icon: Car, to: "/assistant" as const },
   { label: "Long-distance driving", Icon: MapPin, to: "/assistant" as const },
-  { label: "4x4 & SUV tyres", Icon: Truck, to: "/vehicle-types/suv" as const },
+  { label: "4x4 & SUV tyres", Icon: Truck, to: "/vehicle-types/$type" as const, params: { type: "suv" } },
   { label: "Performance tyres", Icon: Gauge, to: "/assistant" as const },
   { label: "Comfort & quiet ride", Icon: Volume2, to: "/assistant" as const },
   { label: "Replace all four tyres", Icon: Waypoints, to: "/find/budget" as const },
 ];
 
 const VEHICLE_TYPE_LINKS = [
-  { label: "SUV tyres", to: "/vehicle-types/suv" as const },
-  { label: "Sedan tyres", to: "/vehicle-types/sedan" as const },
-  { label: "Pickup & truck tyres", to: "/vehicle-types/truck" as const },
-  { label: "Hatchback tyres", to: "/vehicle-types/hatchback" as const },
-  { label: "Van & minivan tyres", to: "/vehicle-types/van" as const },
-  { label: "Coupe & sports tyres", to: "/vehicle-types/coupe" as const },
+  { label: "SUV tyres", type: "suv" },
+  { label: "Sedan tyres", type: "sedan" },
+  { label: "Pickup & truck tyres", type: "truck" },
+  { label: "Hatchback tyres", type: "hatchback" },
+  { label: "Van & minivan tyres", type: "van" },
+  { label: "Coupe & sports tyres", type: "coupe" },
 ];
 
 function Home() {
