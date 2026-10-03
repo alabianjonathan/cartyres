@@ -21,3 +21,4 @@ Company information pages use the shared `CompanyPage` layout and individual rou
 - Vehicle make pages are canonical at /car-tyres/{make}; /vehicles/{make} redirects there. The /car-tyres/{slug} route distinguishes car makes from numeric tyre-size slugs so existing /car-tyres/{size} pages remain available.
 - Order car makes through the shared vehicle-order comparator so finders and the directory consistently prioritize Toyota, Lexus, Mercedes-Benz, Honda, Hyundai, and Kia before alphabetical makes.
 - Keep Manrope/Sora and 16px body in `src/styles.css`; use semantic contrast tokens and readable line heights. One H1 per content route, H2 sections, H3 subsections; footer labels and alerts are not headings.
+- Vehicle body-type pages live at /vehicle-types/{suv,sedan,truck,hatchback,van,coupe}; classification is the curated make+model token list in src/lib/vehicle-types.ts (editorial grouping only — tyre sizes still come solely from recorded fitment).
