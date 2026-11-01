@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Connect search tools and compare recent Google search performance
+- [ ] Update page keywords and metadata using observed search demand; verify the resulting pages
+
 - [x] Ensure one descriptive H1 per content page and a clear H2/H3 hierarchy
 - [x] Improve text contrast and line spacing site-wide without changing the 16px body type scale
 
