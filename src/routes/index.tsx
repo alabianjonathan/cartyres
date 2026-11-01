@@ -21,13 +21,14 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "CarTyres.ng | Tell us your car, we'll find the right tyres" },
+      { title: "Car Tyre Prices in Nigeria | New & Tokunbo | CarTyres.ng" },
       { name: "description", content: "Find brand-new and Tokunbo car tyres in Nigeria by vehicle, tyre size or budget. Compare real naira prices from tyres currently listed." },
-      { property: "og:title", content: "CarTyres.ng | Find the right tyres for your car" },
-      { property: "og:description", content: "Search by car or tyre size, compare real naira prices, and shop with confidence." },
+      { property: "og:title", content: "Car Tyre Prices in Nigeria | New & Tokunbo | CarTyres.ng" },
+      { property: "og:description", content: "Compare brand-new and Tokunbo car tyre prices in Nigeria. Find replacement tyres by vehicle, exact tyre size or budget." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://cartyres.ng/" }],
   }),
   component: Home,
 });
@@ -110,7 +111,7 @@ function Home() {
               Tell us your car.<br /><span className="text-primary">We'll find the right tyres.</span>
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-muted-foreground">
-              Get smart recommendations based on your vehicle, tyre size, budget and driving needs.
+              Compare brand-new and Tokunbo car tyre prices in Nigeria. Find replacement tyres by your vehicle, exact tyre size or budget.
             </p>
 
             <div className="mt-7 rounded-xl border border-border bg-card/95 p-3 shadow-lg sm:p-5">

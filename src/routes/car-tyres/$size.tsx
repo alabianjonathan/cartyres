@@ -78,13 +78,14 @@ function SizePage() {
       </nav>
 
       <h1 className="mt-2 font-display text-3xl font-extrabold">
-        {size.display_name} tyres
+        {size.display_name} tyres in Nigeria
       </h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
          {products.length ? `${products.length} tyre listings in this size` : "No tyres currently listed in this size"}
          {cheapest ? `, from ${naira(cheapest.price_min)} per tyre` : ""}. Width {size.width}mm,
         profile {size.aspect_ratio}, rim {size.rim_diameter} inches.
       </p>
+      <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">Compare {size.display_name} tyre prices by brand and condition where listings are available. Match the full sidewall size, load rating and speed rating to your vehicle before ordering.</p>
 
       {products.length ? (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

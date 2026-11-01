@@ -29,19 +29,19 @@ export const Route = createFileRoute("/brands/$brand")({
     if (!data) throw notFound();
     return data;
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     const name = loaderData?.brand.name ?? "Tyre brand";
-    const from = loaderData?.products?.[0]?.price_min;
-    const profile = loaderData ? getBrandProfile(loaderData.brand.slug, name) : null;
-    const description = `${profile?.story ?? `Learn about ${name} tyres.`}${from ? ` Verified listings start from ${naira(from)} per tyre.` : ""}`;
+    const description = `Compare ${name} tyre prices in Nigeria by size. Check listed naira prices and available tyres, learn about the brand, and confirm fitment before ordering.`;
+    const canonical = `https://cartyres.ng/brands/${encodeURIComponent(params.brand)}`;
     return { meta: [
-      { title: `${name} Tyres, Brand Story & Prices in Nigeria | CarTyres.ng` },
+      { title: `${name} Tyre Prices in Nigeria | Sizes & Listings | CarTyres.ng` },
       { name: "description", content: description },
-      { property: "og:title", content: `${name} tyres in Nigeria` },
+      { property: "og:title", content: `${name} Tyre Prices in Nigeria | CarTyres.ng` },
       { property: "og:description", content: description },
+      { property: "og:url", content: canonical },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-    ] };
+    ], links: [{ rel: "canonical", href: canonical }] };
   },
   component: BrandPage,
 });
@@ -72,7 +72,7 @@ function BrandPage() {
                 <BrandLogo name={brand.name} slug={brand.slug} className="h-11 w-full" />
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <h1 className="font-display text-3xl font-extrabold sm:text-5xl">{brand.name} tyres</h1>
+                <h1 className="font-display text-3xl font-extrabold sm:text-5xl">{brand.name} tyres in Nigeria</h1>
                 {brand.tier ? <TierBadge tier={brand.tier} /> : null}
               </div>
               <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">{profile.story}</p>
@@ -134,7 +134,7 @@ function BrandPage() {
 
         <section id="available-tyres" className="container-page scroll-mt-24 py-12 sm:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div><div className="eyebrow text-primary">Verified current catalogue</div><h2 className="mt-2 font-display text-2xl sm:text-3xl">Shop {brand.name} tyres</h2></div>
+            <div><div className="eyebrow text-primary">Verified current catalogue</div><h2 className="mt-2 font-display text-2xl sm:text-3xl">{brand.name} tyre prices by size</h2></div>
             <span className="text-sm text-muted-foreground">{products.length} options</span>
           </div>
           {sizes.length ? <div className="mt-5 flex flex-wrap gap-2">{sizes.map((size) => <span key={size} className="rounded-md bg-secondary px-3 py-2 text-xs font-bold">{size}</span>)}</div> : null}
