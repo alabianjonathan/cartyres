@@ -16,20 +16,21 @@ export const Route = createFileRoute("/tyres/")({
   },
   head: () => ({
     meta: [
-      { title: "Shop car tyres in Nigeria | CarTyres.ng" },
+      { title: "Car Tyre Prices in Nigeria | Compare Brands & Sizes | CarTyres.ng" },
       {
         name: "description",
         content:
-          "Browse every tyre we stock. Filter by brand, size, tier and price, and compare real naira prices per tyre.",
+          "Compare brand-new and Tokunbo car tyre prices in Nigeria. Browse listed tyres by exact size, brand and budget, with naira prices per tyre.",
       },
-      { property: "og:title", content: "Shop car tyres in Nigeria | CarTyres.ng" },
+      { property: "og:title", content: "Car Tyre Prices in Nigeria | Compare Brands & Sizes | CarTyres.ng" },
       {
         property: "og:description",
-        content: "Filter tyres by brand, size, tier and budget and see real naira prices.",
+        content: "Compare brand-new and Tokunbo car tyre prices in Nigeria by exact size, brand and budget. See listed naira prices per tyre.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://cartyres.ng/tyres" }],
   }),
   component: TyresIndex,
 });
@@ -67,10 +68,11 @@ function TyresIndex() {
       <nav className="text-xs text-muted-foreground">
         <Link to="/" className="hover:text-foreground">Home</Link> / Tyres
       </nav>
-      <h1 className="mt-2 font-display text-3xl font-extrabold">All tyres</h1>
+      <h1 className="mt-2 font-display text-3xl font-extrabold">Car tyre prices in Nigeria</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         {products.length} listings across {brands.length} brands and {sizes.length} sizes.
       </p>
+      <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">Compare brand-new and Tokunbo tyres by their full sidewall size. Prices are shown per tyre in naira; confirm your vehicle’s size before ordering.</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[260px_1fr]">
         <aside className="space-y-6">
