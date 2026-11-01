@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Connect search tools and compare recent Google search performance
-- [ ] Update page keywords and metadata using observed search demand; verify the resulting pages
+- [x] Read verified Google Search Console performance and compare consecutive four-week periods; use Semrush keyword research for Nigeria (account connection skipped by user)
+- [x] Update homepage, catalogue, brand, size and car-model keyword wording using observed search demand; verify titles, headings, canonical URLs and navigation
 
 - [x] Ensure one descriptive H1 per content page and a clear H2/H3 hierarchy
 - [x] Improve text contrast and line spacing site-wide without changing the 16px body type scale
