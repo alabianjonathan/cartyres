@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import logoAsset from "@/assets/branding/cartyres-logo-primary.png.asset.json";
 import { companyLinks } from "@/components/company-page";
 
@@ -69,12 +69,35 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div className="border-t border-ink-foreground/15">
-         <div className="container-page flex flex-col gap-4 py-6 text-xs leading-6 text-ink-foreground/80 sm:flex-row sm:items-center sm:justify-between">
-          <span>&copy; {new Date().getFullYear()} CarTyres.ng. All rights reserved.</span>
-          <span className="inline-flex max-w-xl items-start gap-2 sm:text-right"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />Always confirm your tyre size before ordering. Independent retailer offers are not CarTyres.ng stock.</span>
+      <div className="border-t-2 border-primary bg-card text-card-foreground">
+        <div className="container-page py-12 text-center sm:py-14">
+          <p className="text-xl font-semibold">&copy; {new Date().getFullYear()} CarTyres.ng</p>
+          <p className="mt-2 text-sm uppercase tracking-widest text-muted-foreground">All rights reserved</p>
+          <span className="mx-auto my-7 block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+          <p className="text-lg leading-8"><span className="font-semibold">CarTyres.ng</span><span className="text-muted-foreground"> is a brand of </span><span className="font-semibold">Carfanzy Accessories.</span></p>
+          <div className="mx-auto mt-5 max-w-lg">
+            <div className="flex items-center gap-3" aria-hidden="true">
+              <span className="h-px flex-1 bg-border" />
+              <span className="text-sm font-semibold uppercase text-primary">Location</span>
+              <span className="h-px flex-1 bg-border" />
+            </div>
+            <address className="mt-5 text-base not-italic leading-8 text-muted-foreground">
+              Visit us at 98 Awolowo Way, Ikeja<br />
+              (Opposite MAN House, Adjacent SLOT HQ), Lagos,<br />
+              Nigeria.
+            </address>
+            <p className="mt-5 leading-8 text-muted-foreground">Mon–Sat, 9am–6pm WAT · Sunday closed</p>
+            <p className="mt-5 text-lg font-medium leading-8 text-primary">
+              <a href="tel:+2348167386753" className="hover:underline">Call</a>{" or "}
+              <a href="https://wa.me/2348167386753" target="_blank" rel="noopener noreferrer" className="hover:underline">WhatsApp: 0816 738 6753</a>
+            </p>
+          </div>
+          <p className="mx-auto mt-9 flex max-w-2xl items-start justify-center gap-2 text-xs leading-6 text-muted-foreground"><ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />Always confirm your tyre size before ordering. Independent retailer offers are not CarTyres.ng stock.</p>
         </div>
       </div>
+      <a href="https://wa.me/2348167386753" target="_blank" rel="noopener noreferrer" className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-success px-5 py-3 text-sm font-bold text-success-foreground shadow-lg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:bottom-8 sm:right-8 sm:px-6 sm:py-4" aria-label="Chat on WhatsApp with CarTyres.ng">
+        <MessageCircle className="h-5 w-5" aria-hidden="true" />Chat on WhatsApp
+      </a>
     </footer>
   );
 }
