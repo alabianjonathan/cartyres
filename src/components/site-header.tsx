@@ -27,7 +27,7 @@ export function SiteHeader({ finderData }: { finderData: { makes: MakeRow[]; siz
             src={logoAsset.url}
             alt="CarTyres.ng — Right Tyres. Safer Journeys."
             width={1390}
-            height={310}
+            height={356}
             className="h-10 w-auto sm:h-11"
           />
         </Link>
