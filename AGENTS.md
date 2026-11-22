@@ -24,3 +24,4 @@ Company information pages use the shared `CompanyPage` layout and individual rou
 - Vehicle body-type pages live at /vehicle-types/{suv,sedan,truck,hatchback,van,coupe}; classification is the curated make+model token list in src/lib/vehicle-types.ts (editorial grouping only — tyre sizes still come solely from recorded fitment).
 
 - Blog tyre guides live in src/data/blog-posts.ts (editorial text + generation sizes) rendered by /blog/$slug; prices and buy links are read live from products so articles never hardcode prices.
+- Public prices come only from src/lib/pricing.ts (publicPrice): confirmed price/variants or quote mode; legacy price_min/max are never shown. Competitor audit data lives in admin-only tables and imports never write selling prices.
