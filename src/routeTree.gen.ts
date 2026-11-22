@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VehicleRouteImport } from './routes/$vehicle'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -43,6 +45,7 @@ import { Route as VehicleTypesIndexRouteImport } from './routes/vehicle-types/in
 import { Route as VehicleTypesTypeRouteImport } from './routes/vehicle-types/$type'
 import { Route as VehiclesIndexRouteImport } from './routes/vehicles/index'
 import { Route as VehiclesMakeRouteImport } from './routes/vehicles/$make'
+import { Route as AuthenticatedAdminPricingRouteImport } from './routes/_authenticated/admin.pricing'
 import { Route as ApiPublicImportCatalogueRouteImport } from './routes/api/public/import-catalogue'
 import { Route as CarTyresMakeModelChar123YearChar125RouteImport } from './routes/car-tyres/$make/$model.{-$year}'
 import { Route as TyresMakeModelChar123YearChar125RouteImport } from './routes/tyres/$make/$model.{-$year}'
@@ -57,6 +60,10 @@ const VehicleRoute = VehicleRouteImport.update({
   path: '/$vehicle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -65,6 +72,11 @@ const AboutRoute = AboutRouteImport.update({
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -217,6 +229,12 @@ const VehiclesMakeRoute = VehiclesMakeRouteImport.update({
   path: '/vehicles/$make',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminPricingRoute =
+  AuthenticatedAdminPricingRouteImport.update({
+    id: '/admin/pricing',
+    path: '/admin/pricing',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicImportCatalogueRoute =
   ApiPublicImportCatalogueRouteImport.update({
     id: '/api/public/import-catalogue',
@@ -241,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/$vehicle': typeof VehicleRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -271,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/tyres/': typeof TyresIndexRoute
   '/vehicle-types/': typeof VehicleTypesIndexRoute
   '/vehicles/': typeof VehiclesIndexRoute
+  '/admin/pricing': typeof AuthenticatedAdminPricingRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
   '/car-tyres/$make/$model/{-$year}': typeof CarTyresMakeModelChar123YearChar125Route
   '/tyres/$make/$model/{-$year}': typeof TyresMakeModelChar123YearChar125Route
@@ -280,6 +300,7 @@ export interface FileRoutesByTo {
   '/$vehicle': typeof VehicleRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -310,6 +331,7 @@ export interface FileRoutesByTo {
   '/tyres': typeof TyresIndexRoute
   '/vehicle-types': typeof VehicleTypesIndexRoute
   '/vehicles': typeof VehiclesIndexRoute
+  '/admin/pricing': typeof AuthenticatedAdminPricingRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
   '/car-tyres/$make/$model/{-$year}': typeof CarTyresMakeModelChar123YearChar125Route
   '/tyres/$make/$model/{-$year}': typeof TyresMakeModelChar123YearChar125Route
@@ -317,9 +339,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/$vehicle': typeof VehicleRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -350,6 +374,7 @@ export interface FileRoutesById {
   '/tyres/': typeof TyresIndexRoute
   '/vehicle-types/': typeof VehicleTypesIndexRoute
   '/vehicles/': typeof VehiclesIndexRoute
+  '/_authenticated/admin/pricing': typeof AuthenticatedAdminPricingRoute
   '/api/public/import-catalogue': typeof ApiPublicImportCatalogueRoute
   '/car-tyres/$make/$model/{-$year}': typeof CarTyresMakeModelChar123YearChar125Route
   '/tyres/$make/$model/{-$year}': typeof TyresMakeModelChar123YearChar125Route
@@ -361,6 +386,7 @@ export interface FileRouteTypes {
     | '/$vehicle'
     | '/about'
     | '/assistant'
+    | '/auth'
     | '/cart'
     | '/contact'
     | '/faq'
@@ -391,6 +417,7 @@ export interface FileRouteTypes {
     | '/tyres/'
     | '/vehicle-types/'
     | '/vehicles/'
+    | '/admin/pricing'
     | '/api/public/import-catalogue'
     | '/car-tyres/$make/$model/{-$year}'
     | '/tyres/$make/$model/{-$year}'
@@ -400,6 +427,7 @@ export interface FileRouteTypes {
     | '/$vehicle'
     | '/about'
     | '/assistant'
+    | '/auth'
     | '/cart'
     | '/contact'
     | '/faq'
@@ -430,15 +458,18 @@ export interface FileRouteTypes {
     | '/tyres'
     | '/vehicle-types'
     | '/vehicles'
+    | '/admin/pricing'
     | '/api/public/import-catalogue'
     | '/car-tyres/$make/$model/{-$year}'
     | '/tyres/$make/$model/{-$year}'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/$vehicle'
     | '/about'
     | '/assistant'
+    | '/auth'
     | '/cart'
     | '/contact'
     | '/faq'
@@ -469,6 +500,7 @@ export interface FileRouteTypes {
     | '/tyres/'
     | '/vehicle-types/'
     | '/vehicles/'
+    | '/_authenticated/admin/pricing'
     | '/api/public/import-catalogue'
     | '/car-tyres/$make/$model/{-$year}'
     | '/tyres/$make/$model/{-$year}'
@@ -476,9 +508,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   VehicleRoute: typeof VehicleRoute
   AboutRoute: typeof AboutRoute
   AssistantRoute: typeof AssistantRoute
+  AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
@@ -530,6 +564,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehicleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -542,6 +583,13 @@ declare module '@tanstack/react-router' {
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -754,6 +802,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehiclesMakeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/pricing': {
+      id: '/_authenticated/admin/pricing'
+      path: '/admin/pricing'
+      fullPath: '/admin/pricing'
+      preLoaderRoute: typeof AuthenticatedAdminPricingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/import-catalogue': {
       id: '/api/public/import-catalogue'
       path: '/api/public/import-catalogue'
@@ -778,11 +833,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminPricingRoute: typeof AuthenticatedAdminPricingRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminPricingRoute: AuthenticatedAdminPricingRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   VehicleRoute: VehicleRoute,
   AboutRoute: AboutRoute,
   AssistantRoute: AssistantRoute,
+  AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,

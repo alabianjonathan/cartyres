@@ -1,13 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { toast } from "sonner";
 import { Check, ShieldCheck, Truck } from "lucide-react";
 import { getProduct } from "@/lib/catalogue.functions";
 import { productImage } from "@/lib/product-image";
-import { naira, priceRange, tagLabel } from "@/lib/format";
+import { naira, tagLabel } from "@/lib/format";
 import { TierBadge } from "@/components/tier-badge";
 import { ProductCard } from "@/components/product-card";
-import { useStore } from "@/lib/store";
+import { BuyBox, PriceText } from "@/components/product-price";
+import { priceLabel, publicPrice } from "@/lib/pricing";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: async ({ params }) => {
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/products/$slug")({
       ? `${product.brand.name} ${product.size.display_name} Tyre Price in Nigeria | CarTyres.ng`
       : "Tyre | CarTyres.ng";
     const description = product
-      ? `${product.brand.name} ${product.size.display_name} tyre from ${naira(product.price_min)} per tyre. ${
+      ? `${product.brand.name} ${product.size.display_name} tyre: ${priceLabel(publicPrice(product))}. ${
           product.origin ? `Made in ${product.origin}. ` : ""
         }Check fitment for your car before you buy.`
       : "Tyre details";
@@ -41,24 +41,8 @@ export const Route = createFileRoute("/products/$slug")({
 
 function ProductPage() {
   const { product, alternatives, vehicles } = Route.useLoaderData();
-  const { addToCart } = useStore();
   const [quantity, setQuantity] = useState(4);
-
-  const add = () => {
-    addToCart(
-      {
-        slug: product.slug,
-        name: product.name,
-        brand: product.brand.name,
-        size: product.size.display_name,
-        priceMin: product.price_min,
-        priceMax: product.price_max,
-        imageUrl: product.image_url,
-      },
-      quantity,
-    );
-    toast.success(`${quantity} \u00d7 ${product.brand.name} ${product.size.display_name} added to cart`);
-  };
+  const price = publicPrice(product);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -71,23 +55,22 @@ function ProductPage() {
         : `https://cartyres.ng${productImage(product.image_url)}`,
     ],
     description: product.description,
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "NGN",
-      lowPrice: product.price_min,
-      highPrice: product.price_max,
-      offerCount: 1,
-      url: `https://cartyres.ng/products/${product.slug}`,
-      seller: { "@type": "Organization", name: "CarTyres.ng" },
-      availability:
-        product.stock_status === "in_stock"
-          ? "https://schema.org/InStock"
-          : "https://schema.org/OutOfStock",
-    },
+    ...(price.mode === "quote" ? {} : {
+      offers: {
+        "@type": price.mode === "variants" ? "AggregateOffer" : "Offer",
+        priceCurrency: "NGN",
+        ...(price.mode === "variants"
+          ? { lowPrice: price.from, highPrice: price.variants[price.variants.length - 1]!.price, offerCount: price.variants.length }
+          : { price: price.price }),
+        url: `https://cartyres.ng/products/${product.slug}`,
+        seller: { "@type": "Organization", name: "CarTyres.ng" },
+        availability: product.stock_status === "in_stock" ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      },
+    }),
   };
 
   return (
-    <div className="container-page py-10 pb-28 lg:pb-10">
+    <div className="container-page py-10 ">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
       <nav className="text-xs text-muted-foreground">
@@ -125,12 +108,11 @@ function ProductPage() {
             {product.brand.name} {product.size.display_name}
           </h1>
 
-          <div className="mt-4 font-display text-2xl font-bold">
-            {priceRange(product.price_min, product.price_max)}
-            <span className="ml-2 text-sm font-medium text-muted-foreground">per tyre</span>
-          </div>
+          <PriceText product={product} className="mt-4 text-2xl" />
           <p className="mt-1 text-xs text-muted-foreground">
-            Final price depends on the exact pattern available in your size on the day.
+            {price.mode === "quote"
+              ? "We confirm today's price and the exact pattern on WhatsApp before you pay."
+              : price.mode === "variants" ? "Choose the option you want; you're charged that option's price." : "Confirmed selling price."}
           </p>
 
           {product.tags.length ? (
@@ -153,17 +135,11 @@ function ProductPage() {
                 +
               </button>
             </div>
-            <button
-              type="button"
-              onClick={add}
-              className="hidden h-12 flex-1 rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground hover:opacity-90 sm:inline-flex sm:items-center sm:justify-center"
-            >
-              Add to cart
-            </button>
+            <div className="min-w-[220px] flex-1"><BuyBox product={product} quantity={quantity} /></div>
           </div>
 
           <div className="mt-4 text-sm text-muted-foreground">
-            {quantity} tyres: {priceRange(product.price_min * quantity, product.price_max * quantity)}
+            {price.mode === "fixed" ? `${quantity} tyres: ${naira(price.price * quantity)}` : price.mode === "variants" ? `${quantity} tyres from ${naira(price.from * quantity)}` : "Price confirmed on WhatsApp"}
           </div>
 
           <ul className="mt-6 space-y-2 text-sm">
@@ -234,16 +210,6 @@ function ProductPage() {
         </section>
       ) : null}
 
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-border bg-background/95 p-3 backdrop-blur sm:hidden">
-        <div className="text-sm font-bold">{naira(product.price_min)}</div>
-        <button
-          type="button"
-          onClick={add}
-          className="ml-auto h-11 flex-1 rounded-lg bg-primary text-sm font-bold text-primary-foreground"
-        >
-          Add {quantity} to cart
-        </button>
-      </div>
     </div>
   );
 }

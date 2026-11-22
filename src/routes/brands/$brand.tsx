@@ -1,3 +1,4 @@
+import { lowestPrice as lowestConfirmed, sortPrice } from "@/lib/product-ranking";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
   BadgeCheck,
@@ -51,8 +52,9 @@ function BrandPage() {
   const pagination = useListPagination(products, PAGE_SIZE);
   const profile = getBrandProfile(brand.slug, brand.name);
   const sizes = [...new Set(products.map((product) => product.size.display_name))];
-  const lowestPrice = products.length ? Math.min(...products.map((product) => product.price_min)) : null;
-  const highestPrice = products.length ? Math.max(...products.map((product) => product.price_max)) : null;
+  const lowestPrice = lowestConfirmed(products);
+  const confirmedPrices = products.map(sortPrice).filter(Number.isFinite);
+  const highestPrice = confirmedPrices.length ? Math.max(...confirmedPrices) : null;
   const categories = [...new Set(products.map((product) => product.tier))];
   const relatedBrands = Object.entries(brandProfiles)
     .filter(([slug, item]) => slug !== brand.slug && item.specialties.some((specialty) => profile.specialties.includes(specialty)))
@@ -144,7 +146,7 @@ function BrandPage() {
             <div className="mt-7 rounded-xl border border-border bg-muted/40 p-8 text-center"><div className="font-display text-lg">No verified {brand.name} tyres yet</div><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-muted-foreground">We only publish products, sizes and prices confirmed in our catalogue. No model family above is being presented as available stock.</p><Link to="/tyres" className="mt-4 inline-flex text-sm font-bold text-primary">Shop available tyres →</Link></div>
           )}
           <ListPagination {...pagination} total={products.length} pageSize={PAGE_SIZE} label={`${brand.name} tyres`} onPageChange={pagination.goToPage} />
-          {products.length && lowestPrice !== null && highestPrice !== null ? <div className="mt-7 grid gap-3 sm:grid-cols-3"><BrandStat Icon={CircleDollarSign} label="Verified price range" value={`${naira(lowestPrice)} – ${naira(highestPrice)}`} /><BrandStat Icon={Ruler} label="Listed size range" value={`${sizes.length} ${sizes.length === 1 ? "size" : "sizes"}`} /><BrandStat Icon={BadgeCheck} label="Catalogue categories" value={categories.join(", ")} /></div> : null}
+          {products.length && lowestPrice !== null && highestPrice !== null ? <div className="mt-7 grid gap-3 sm:grid-cols-3"><BrandStat Icon={CircleDollarSign} label="Confirmed price range" value={lowestPrice === highestPrice ? naira(lowestPrice) : `${naira(lowestPrice)} – ${naira(highestPrice)}`} /><BrandStat Icon={Ruler} label="Listed size range" value={`${sizes.length} ${sizes.length === 1 ? "size" : "sizes"}`} /><BrandStat Icon={BadgeCheck} label="Catalogue categories" value={categories.join(", ")} /></div> : null}
         </section>
 
         <section className="border-y border-border bg-card">

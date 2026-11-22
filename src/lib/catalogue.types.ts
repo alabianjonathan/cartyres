@@ -6,8 +6,10 @@ export type ProductRow = {
   tier: string;
   origin: string | null;
   warranty: string | null;
-  price_min: number;
-  price_max: number;
+  price_status: string;
+  confirmed_price: number | null;
+  stocked_variant: string | null;
+  variants: { id: string; label: string; price: number; available: boolean }[];
   stock_status: string;
   tags: string[];
   image_key: string | null;
@@ -54,4 +56,4 @@ export type MakeRow = {
 };
 
 export const PRODUCT_SELECT =
-  "id,name,slug,size_id,description,tier,origin,warranty,price_min,price_max,stock_status,tags,image_key,image_url,image_source_url,load_index,speed_rating,brand:brands(name,slug,tier,origin),size:tyre_sizes(display_name,slug,width,aspect_ratio,rim_diameter)";
+  "id,name,slug,size_id,description,tier,origin,warranty,price_status,confirmed_price,stocked_variant,variants:product_variants(id,label,price,available),stock_status,tags,image_key,image_url,image_source_url,load_index,speed_rating,brand:brands(name,slug,tier,origin),size:tyre_sizes(display_name,slug,width,aspect_ratio,rim_diameter)";

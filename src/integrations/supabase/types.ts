@@ -97,9 +97,166 @@ export type Database = {
           },
         ]
       }
+      price_audit_issues: {
+        Row: {
+          audit_date: string
+          created_at: string
+          id: string
+          listing: string
+          listing_url: string | null
+          reason: string
+          sheet: string
+        }
+        Insert: {
+          audit_date: string
+          created_at?: string
+          id?: string
+          listing: string
+          listing_url?: string | null
+          reason: string
+          sheet: string
+        }
+        Update: {
+          audit_date?: string
+          created_at?: string
+          id?: string
+          listing?: string
+          listing_url?: string | null
+          reason?: string
+          sheet?: string
+        }
+        Relationships: []
+      }
+      price_audit_offers: {
+        Row: {
+          evidence_url: string
+          id: string
+          imported_at: string
+          offer_price: number
+          product_id: string
+          seller: string | null
+          source: string
+        }
+        Insert: {
+          evidence_url: string
+          id?: string
+          imported_at?: string
+          offer_price: number
+          product_id: string
+          seller?: string | null
+          source: string
+        }
+        Update: {
+          evidence_url?: string
+          id?: string
+          imported_at?: string
+          offer_price?: number
+          product_id?: string
+          seller?: string | null
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_audit_offers_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      price_audits: {
+        Row: {
+          action_note: string | null
+          audit_date: string
+          id: string
+          imported_at: string
+          listing: string
+          market_signal: string
+          observed_high: number | null
+          observed_low: number | null
+          product_id: string
+          recommended_price: number | null
+          sources: number
+        }
+        Insert: {
+          action_note?: string | null
+          audit_date: string
+          id?: string
+          imported_at?: string
+          listing: string
+          market_signal: string
+          observed_high?: number | null
+          observed_low?: number | null
+          product_id: string
+          recommended_price?: number | null
+          sources?: number
+        }
+        Update: {
+          action_note?: string | null
+          audit_date?: string
+          id?: string
+          imported_at?: string
+          listing?: string
+          market_signal?: string
+          observed_high?: number | null
+          observed_low?: number | null
+          product_id?: string
+          recommended_price?: number | null
+          sources?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_audits_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          available: boolean
+          created_at: string
+          id: string
+          label: string
+          price: number
+          product_id: string
+          updated_at: string
+        }
+        Insert: {
+          available?: boolean
+          created_at?: string
+          id?: string
+          label: string
+          price: number
+          product_id: string
+          updated_at?: string
+        }
+        Update: {
+          available?: boolean
+          created_at?: string
+          id?: string
+          label?: string
+          price?: number
+          product_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           brand_id: string
+          confirmed_price: number | null
           created_at: string
           description: string | null
           id: string
@@ -110,8 +267,11 @@ export type Database = {
           load_index: string | null
           name: string
           origin: string | null
+          price_confirmed_at: string | null
+          price_confirmed_by: string | null
           price_max: number
           price_min: number
+          price_status: string
           run_flat: boolean | null
           sale_price: number | null
           size_id: string
@@ -119,6 +279,7 @@ export type Database = {
           source_url: string | null
           speed_rating: string | null
           stock_status: string
+          stocked_variant: string | null
           tags: string[]
           tier: string
           tubeless: boolean | null
@@ -128,6 +289,7 @@ export type Database = {
         }
         Insert: {
           brand_id: string
+          confirmed_price?: number | null
           created_at?: string
           description?: string | null
           id?: string
@@ -138,8 +300,11 @@ export type Database = {
           load_index?: string | null
           name: string
           origin?: string | null
+          price_confirmed_at?: string | null
+          price_confirmed_by?: string | null
           price_max: number
           price_min: number
+          price_status?: string
           run_flat?: boolean | null
           sale_price?: number | null
           size_id: string
@@ -147,6 +312,7 @@ export type Database = {
           source_url?: string | null
           speed_rating?: string | null
           stock_status?: string
+          stocked_variant?: string | null
           tags?: string[]
           tier: string
           tubeless?: boolean | null
@@ -156,6 +322,7 @@ export type Database = {
         }
         Update: {
           brand_id?: string
+          confirmed_price?: number | null
           created_at?: string
           description?: string | null
           id?: string
@@ -166,8 +333,11 @@ export type Database = {
           load_index?: string | null
           name?: string
           origin?: string | null
+          price_confirmed_at?: string | null
+          price_confirmed_by?: string | null
           price_max?: number
           price_min?: number
+          price_status?: string
           run_flat?: boolean | null
           sale_price?: number | null
           size_id?: string
@@ -175,6 +345,7 @@ export type Database = {
           source_url?: string | null
           speed_rating?: string | null
           stock_status?: string
+          stocked_variant?: string | null
           tags?: string[]
           tier?: string
           tubeless?: boolean | null
@@ -223,6 +394,24 @@ export type Database = {
           rim_diameter?: number
           slug?: string
           width?: number
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -392,10 +581,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -522,6 +717,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

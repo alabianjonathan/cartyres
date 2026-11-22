@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { publicDb } from "./supabase-public.server";
 import { PRODUCT_SELECT, type ProductRow } from "./catalogue.types";
-import { isTokunbo, rankProducts } from "./product-ranking";
+import { isTokunbo, rankProducts, sortPrice } from "./product-ranking";
+import { priceLabel, publicPrice } from "./pricing";
 
 export type RecommendInput = {
   prompt: string;
@@ -103,7 +104,7 @@ async function candidateProducts(input: RecommendInput) {
     }
   }
 
-  let query = db.from("products").select(PRODUCT_SELECT).order("price_min");
+  let query = db.from("products").select(PRODUCT_SELECT).order("name");
 
   if (sizeSlugs.length) {
     const { data: sizes } = await db.from("tyre_sizes").select("id").in("slug", sizeSlugs);
@@ -112,10 +113,10 @@ async function candidateProducts(input: RecommendInput) {
 
   const perTyreBudget =
     input.budgetTotal && input.quantity ? input.budgetTotal / input.quantity : undefined;
-  if (perTyreBudget) query = query.lte("price_min", Math.round(perTyreBudget));
-
-  const { data } = await query.limit(200);
-  return rankProducts((data ?? []) as unknown as ProductRow[]).slice(0, 40);
+  const { data } = await query.limit(300);
+  let rows = (data ?? []) as unknown as ProductRow[];
+  if (perTyreBudget) rows = rows.filter((p) => sortPrice(p) <= perTyreBudget);
+  return rankProducts(rows).slice(0, 40);
 }
 
 export const recommendTyres = createServerFn({ method: "POST" })
@@ -149,7 +150,7 @@ export const recommendTyres = createServerFn({ method: "POST" })
       condition: isTokunbo(product) ? "Tokunbo" : "Brand new",
       origin: product.origin,
       warranty: product.warranty,
-      price_per_tyre_ngn: [product.price_min, product.price_max],
+      price: priceLabel(publicPrice(product)),
       strengths: product.tags,
     }));
 

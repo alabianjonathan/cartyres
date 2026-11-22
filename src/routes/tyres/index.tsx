@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { listProducts, listBrands, listSizes } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
-import { rankProducts } from "@/lib/product-ranking";
+import { rankProducts, sortPrice } from "@/lib/product-ranking";
 import { ListPagination, useListPagination } from "@/components/list-pagination";
 
 const TIERS = ["Premium", "Mid-range", "Budget", "Tokunbo"];
@@ -44,7 +44,7 @@ function TyresIndex() {
   const [sort, setSort] = useState("price-asc");
 
   const ceiling = useMemo(
-    () => Math.max(...products.map((product) => product.price_min)),
+    () => Math.max(0, ...products.map(sortPrice).filter(Number.isFinite)),
     [products],
   );
 
@@ -53,7 +53,7 @@ function TyresIndex() {
       if (brandFilter.length && !brandFilter.includes(product.brand.slug)) return false;
       if (tierFilter.length && !tierFilter.includes(product.tier)) return false;
       if (sizeFilter && product.size.slug !== sizeFilter) return false;
-      if (maxPrice && product.price_min > maxPrice) return false;
+      if (maxPrice && sortPrice(product) > maxPrice) return false;
       return true;
     });
     return rankProducts(rows, sort as "price-asc" | "price-desc" | "brand");
@@ -104,7 +104,7 @@ function TyresIndex() {
               className="mt-3 w-full accent-primary"
             />
             <div className="text-sm font-semibold">
-              {maxPrice ? `Up to ${naira(maxPrice)}` : "Any price"}
+              {maxPrice ? `Up to ${naira(maxPrice)} (confirmed prices only)` : "Any price"}
             </div>
           </div>
 

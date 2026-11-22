@@ -2,7 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AlertTriangle, ExternalLink, ShoppingCart } from "lucide-react";
 import { BLOG_POSTS, brandsFor, getBlogPost, sizeSlug } from "@/data/blog-posts";
 import { getBlogPrices } from "@/lib/catalogue.functions";
-import { naira, priceRange } from "@/lib/format";
+import { naira } from "@/lib/format";
+import { priceLabel, publicPrice } from "@/lib/pricing";
+import { lowestPrice } from "@/lib/product-ranking";
 
 const ORIGIN = "https://cartyres.ng";
 const REVIEWED = "2026-11-22";
@@ -111,6 +113,7 @@ function BlogPostPage() {
         {brands.map((b, i) => {
           const items = byBrand(b.slug);
           const low = items[0];
+          const lowest = lowestPrice(items);
           return (
             <section key={b.slug} className="rounded-xl border border-border p-5">
               <h3 className="font-display text-xl font-bold">{i + 1}. {b.name}</h3>
@@ -120,13 +123,13 @@ function BlogPostPage() {
               <p className="mt-1"><strong>Watch out:</strong> {b.watch}</p>
               {low ? (
                 <div className="mt-4">
-                  <p className="font-semibold">{b.name} prices for {name} sizes — from {naira(low.price_min)}</p>
+                  <p className="font-semibold">{b.name} options for {name} sizes{lowest ? ` — confirmed prices from ${naira(lowest)}` : ""}</p>
                   <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
                     {items.slice(0, 4).map((p) => (
                       <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
                         <span>{p.name} <span className="text-muted-foreground">({p.size.display_name})</span></span>
                         <Link to="/products/$slug" params={{ slug: p.slug }} className="inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 font-semibold text-primary-foreground">
-                          <ShoppingCart className="h-4 w-4" />{priceRange(p.price_min, p.price_max)} · Buy
+                          <ShoppingCart className="h-4 w-4" />{publicPrice(p).mode === "quote" ? "Request price" : `${priceLabel(publicPrice(p))} · Buy`}
                         </Link>
                       </li>
                     ))}

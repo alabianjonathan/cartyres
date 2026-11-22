@@ -1,4 +1,11 @@
 import type { ProductRow } from "@/lib/catalogue.types";
+import { publicPrice } from "@/lib/pricing";
+
+/** Lowest public price, or Infinity when the tyre is quote-only. */
+export function sortPrice(product: ProductRow) {
+  const p = publicPrice(product);
+  return p.mode === "fixed" ? p.price : p.mode === "variants" ? p.from : Number.POSITIVE_INFINITY;
+}
 
 export function isTokunbo(product: Pick<ProductRow, "tier">) {
   return product.tier.toLowerCase() === "tokunbo";
@@ -16,8 +23,15 @@ export function rankProducts(
     const conditionOrder = Number(isTokunbo(a)) - Number(isTokunbo(b));
     if (conditionOrder !== 0) return conditionOrder;
 
-    if (sort === "price-desc") return b.price_max - a.price_max;
+    if (sort === "price-desc") return (Number.isFinite(sortPrice(b)) ? sortPrice(b) : -1) - (Number.isFinite(sortPrice(a)) ? sortPrice(a) : -1);
     if (sort === "brand") return a.brand.name.localeCompare(b.brand.name);
-    return a.price_min - b.price_min;
+    const pa = sortPrice(a), pb = sortPrice(b);
+    if (pa === pb) return a.brand.name.localeCompare(b.brand.name);
+    return pa - pb;
   });
+}
+/** Lowest confirmed public price across listings, or null when all are quote-only. */
+export function lowestPrice(products: ProductRow[]): number | null {
+  const prices = products.map(sortPrice).filter(Number.isFinite);
+  return prices.length ? Math.min(...prices) : null;
 }

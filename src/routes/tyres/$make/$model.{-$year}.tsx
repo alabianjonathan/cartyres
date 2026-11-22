@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { lowestPrice } from "@/lib/product-ranking";
 import { getCarTyreVehiclePage } from "@/lib/catalogue.functions";
 import { ProductCard } from "@/components/product-card";
 import { naira } from "@/lib/format";
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/tyres/$make/$model/{-$year}")({
     }
     const { make, model, year, products } = loaderData;
     const name = year ? `${year} ${make.name} ${model.name}` : `${make.name} ${model.name}`;
-    const from = products?.[0]?.price_min;
+    const from = lowestPrice(products ?? []);
     const description = `Tyres for the ${name} in Nigeria${from ? ` from ${naira(from)} per tyre` : ""}. See the sizes recorded for this model and compare brands.`;
     const canonical = `${ORIGIN}/tyres/${params.make}/${params.model}${params.year ? `/${params.year}` : ""}`;
     return {

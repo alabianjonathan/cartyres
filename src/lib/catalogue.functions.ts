@@ -2,8 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { publicDb } from "./supabase-public.server";
 import { PRODUCT_SELECT, type BrandDirectoryRow, type BrandRow, type MakeRow, type ProductRow, type SizeRow } from "./catalogue.types";
-import { rankProducts } from "./product-ranking";
+import { rankProducts, sortPrice } from "./product-ranking";
 import { compareVehicleMakes } from "./vehicle-order";
+import { chargePrice, publicPrice } from "./pricing";
 
 const str = (value: unknown, fallback = "") =>
   typeof value === "string" ? value : fallback;
@@ -67,8 +68,8 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const [{ data: brands }, { data: sizes }, { data: newProducts }, { data: tokunboProducts }, { data: vehicleModels }] = await Promise.all([
     db.from("brands").select("id,name,slug,tier,origin,description,products(id)").order("name"),
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
-    db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("price_min").limit(5),
-    db.from("products").select(PRODUCT_SELECT).eq("tier", "Tokunbo").order("price_min").limit(5),
+    db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("name").limit(5),
+    db.from("products").select(PRODUCT_SELECT).eq("tier", "Tokunbo").order("name").limit(5),
     db
       .from("vehicle_models")
       .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug,rim_diameter,width))")
@@ -151,12 +152,9 @@ async function queryProducts(filters: ProductFilters) {
     query = query.in("brand_id", (brandIds ?? []).map((b) => b.id));
   }
   if (filters.tiers?.length) query = query.in("tier", filters.tiers);
-  if (typeof filters.maxPrice === "number") query = query.lte("price_min", filters.maxPrice);
-  if (typeof filters.minPrice === "number") query = query.gte("price_max", filters.minPrice);
   if (filters.tags?.length) query = query.overlaps("tags", filters.tags);
 
-  if (filters.sort === "price-desc") query = query.order("price_max", { ascending: false });
-  else query = query.order("price_min", { ascending: true });
+  query = query.order("name");
 
   const rows: ProductRow[] = [];
   const pageSize = 500;
@@ -166,7 +164,15 @@ async function queryProducts(filters: ProductFilters) {
     rows.push(...((data ?? []) as unknown as ProductRow[]));
     if (!data || data.length < pageSize) break;
   }
-  return rankProducts(rows, filters.sort);
+  const priced = rows.filter((p) => {
+    if (typeof filters.maxPrice !== "number" && typeof filters.minPrice !== "number") return true;
+    const v = sortPrice(p);
+    if (!Number.isFinite(v)) return false;
+    if (typeof filters.maxPrice === "number" && v > filters.maxPrice) return false;
+    if (typeof filters.minPrice === "number" && v < filters.minPrice) return false;
+    return true;
+  });
+  return rankProducts(priced, filters.sort);
 }
 
 export const listProducts = createServerFn({ method: "GET" })
@@ -199,7 +205,7 @@ export const getProduct = createServerFn({ method: "GET" })
         .select(PRODUCT_SELECT)
         .eq("size_id", (product as unknown as { size_id: string }).size_id ?? "")
         .neq("slug", data.slug)
-        .order("price_min")
+        .order("name")
         .limit(40),
       db
         .from("vehicle_fitment")
@@ -415,7 +421,7 @@ export const getVehiclePage = createServerFn({ method: "GET" })
         .from("products")
         .select(PRODUCT_SELECT)
         .in("size_id", sizes.map((s) => s.id))
-        .order("price_min");
+        .order("name");
       products = data ?? [];
     }
 
@@ -637,7 +643,7 @@ export const getCarTyreVehiclePage = createServerFn({ method: "GET" })
         .from("products")
         .select(PRODUCT_SELECT)
         .in("size_id", sizes.map((s) => s.id))
-        .order("price_min");
+        .order("name");
       products = rows ?? [];
     }
 
@@ -809,8 +815,32 @@ export const getBlogPrices = createServerFn({ method: "GET" })
     if (e1) throw e1;
     const ids = (sizes ?? []).map((s) => s.id);
     if (!ids.length) return { sizes: [], products: [] };
-    const { data: products, error: e2 } = await db.from("products").select(PRODUCT_SELECT).in("size_id", ids).neq("stock_status", "out_of_stock").order("price_min").limit(300);
+    const { data: products, error: e2 } = await db.from("products").select(PRODUCT_SELECT).in("size_id", ids).neq("stock_status", "out_of_stock").order("name").limit(300);
     if (e2) throw e2;
     const rows = ((products ?? []) as unknown as ProductRow[]).filter((p) => p.brand && data.brands.includes(p.brand.slug));
     return { sizes: (sizes ?? []).map((s) => ({ slug: s.slug, display_name: s.display_name })), products: rows };
+  });
+
+/** Server-side price check for the basket: the only prices an order may use. */
+export const validateCart = createServerFn({ method: "POST" })
+  .inputValidator((data: { lines: { slug: string; variantId: string | null }[] }) => ({
+    lines: z.array(z.object({ slug: z.string().regex(/^[a-z0-9-]+$/).max(120), variantId: z.string().uuid().nullable() })).max(50).parse(data?.lines ?? []),
+  }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const slugs = [...new Set(data.lines.map((l) => l.slug))];
+    if (!slugs.length) return [];
+    const { data: rows, error } = await db.from("products").select(PRODUCT_SELECT).in("slug", slugs);
+    if (error) throw error;
+    const bySlug = new Map(((rows ?? []) as unknown as ProductRow[]).map((p) => [p.slug, p]));
+    return data.lines.map((line) => {
+      const product = bySlug.get(line.slug);
+      if (!product || product.stock_status === "out_of_stock") return { ...line, status: "missing" as const, price: null, variantLabel: null };
+      const price = publicPrice(product);
+      if (price.mode === "quote") return { ...line, status: "quote" as const, price: null, variantLabel: null };
+      const charge = chargePrice(price, line.variantId);
+      if (charge === null) return { ...line, status: "needs_variant" as const, price: null, variantLabel: null };
+      const variantLabel = price.mode === "variants" ? price.variants.find((v) => v.id === line.variantId)?.label ?? null : null;
+      return { ...line, status: "ok" as const, price: charge, variantLabel };
+    });
   });

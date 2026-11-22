@@ -9,15 +9,33 @@ import {
 } from "react";
 
 export type CartItem = {
+  key: string; // slug or slug:variantId
   slug: string;
   name: string;
   brand: string;
   size: string;
-  priceMin: number;
-  priceMax: number;
+  variantId: string | null;
+  variantLabel: string | null;
+  /** Price per tyre when it was added; the server re-checks before ordering. */
+  unitPrice: number | null;
   imageUrl: string | null;
   quantity: number;
 };
+
+export const cartKey = (slug: string, variantId: string | null) => (variantId ? `${slug}:${variantId}` : slug);
+
+// Baskets saved before confirmed pricing carried priceMin/priceMax; keep them,
+// but treat their price as unknown so the cart re-checks and warns.
+function migrate(rows: unknown[]): CartItem[] {
+  return rows.flatMap((raw) => {
+    const r = raw as Partial<CartItem> & { slug?: string };
+    if (!r.slug) return [];
+    const variantId = r.variantId ?? null;
+    return [{ key: r.key ?? cartKey(r.slug, variantId), slug: r.slug, name: r.name ?? r.slug, brand: r.brand ?? "", size: r.size ?? "",
+      variantId, variantLabel: r.variantLabel ?? null, unitPrice: typeof r.unitPrice === "number" ? r.unitPrice : null,
+      imageUrl: r.imageUrl ?? null, quantity: Math.max(1, Number(r.quantity) || 1) }];
+  });
+}
 
 export type SavedVehicle = {
   makeSlug: string;
@@ -30,11 +48,10 @@ export type SavedVehicle = {
 type StoreValue = {
   cart: CartItem[];
   cartCount: number;
-  cartTotalMin: number;
-  cartTotalMax: number;
-  addToCart: (item: Omit<CartItem, "quantity">, quantity?: number) => void;
-  setQuantity: (slug: string, quantity: number) => void;
-  removeFromCart: (slug: string) => void;
+  addToCart: (item: Omit<CartItem, "quantity" | "key">, quantity?: number) => void;
+  setQuantity: (key: string, quantity: number) => void;
+  removeFromCart: (key: string) => void;
+  updateUnitPrice: (key: string, unitPrice: number | null) => void;
   clearCart: () => void;
   vehicle: SavedVehicle | null;
   saveVehicle: (vehicle: SavedVehicle | null) => void;
@@ -61,7 +78,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    setCart(read<CartItem[]>(CART_KEY, []));
+    setCart(migrate(read<unknown[]>(CART_KEY, [])));
     setVehicle(read<SavedVehicle | null>(VEHICLE_KEY, null));
     setHydrated(true);
   }, []);
@@ -76,28 +93,35 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     else localStorage.removeItem(VEHICLE_KEY);
   }, [vehicle, hydrated]);
 
-  const addToCart = useCallback((item: Omit<CartItem, "quantity">, quantity = 1) => {
+  const addToCart = useCallback((item: Omit<CartItem, "quantity" | "key">, quantity = 1) => {
+    const key = cartKey(item.slug, item.variantId);
     setCart((current) => {
-      const existing = current.find((row) => row.slug === item.slug);
+      const existing = current.find((row) => row.key === key);
       if (existing) {
         return current.map((row) =>
-          row.slug === item.slug ? { ...row, quantity: row.quantity + quantity } : row,
+          row.key === key ? { ...row, unitPrice: item.unitPrice, quantity: row.quantity + quantity } : row,
         );
       }
-      return [...current, { ...item, quantity }];
+      return [...current, { ...item, key, quantity }];
     });
   }, []);
 
-  const setQuantity = useCallback((slug: string, quantity: number) => {
+  const setQuantity = useCallback((key: string, quantity: number) => {
     setCart((current) =>
       quantity <= 0
-        ? current.filter((row) => row.slug !== slug)
-        : current.map((row) => (row.slug === slug ? { ...row, quantity } : row)),
+        ? current.filter((row) => row.key !== key)
+        : current.map((row) => (row.key === key ? { ...row, quantity } : row)),
     );
   }, []);
 
   const removeFromCart = useCallback(
-    (slug: string) => setCart((current) => current.filter((row) => row.slug !== slug)),
+    (key: string) => setCart((current) => current.filter((row) => row.key !== key)),
+    [],
+  );
+
+  const updateUnitPrice = useCallback(
+    (key: string, unitPrice: number | null) =>
+      setCart((current) => current.map((row) => (row.key === key ? { ...row, unitPrice } : row))),
     [],
   );
 
@@ -105,17 +129,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => ({
       cart,
       cartCount: cart.reduce((sum, row) => sum + row.quantity, 0),
-      cartTotalMin: cart.reduce((sum, row) => sum + row.priceMin * row.quantity, 0),
-      cartTotalMax: cart.reduce((sum, row) => sum + row.priceMax * row.quantity, 0),
       addToCart,
       setQuantity,
       removeFromCart,
+      updateUnitPrice,
       clearCart: () => setCart([]),
       vehicle,
       saveVehicle: setVehicle,
       hydrated,
     }),
-    [cart, vehicle, hydrated, addToCart, setQuantity, removeFromCart],
+    [cart, vehicle, hydrated, addToCart, setQuantity, removeFromCart, updateUnitPrice],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

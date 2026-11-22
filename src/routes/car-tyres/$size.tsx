@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { lowestPrice } from "@/lib/product-ranking";
 import { getSizePage, getVehicleMakePage } from "@/lib/catalogue.functions";
 import { VehicleMakePage } from "@/components/vehicle-make-page";
 import { ProductCard } from "@/components/product-card";
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/car-tyres/$size")({
       };
     }
     const size = loaderData?.size.display_name ?? "Tyre size";
-    const from = loaderData?.products?.[0]?.price_min;
+    const from = lowestPrice(loaderData?.products ?? []);
     const description = from
       ? `Shop ${size} tyres in Nigeria from ${naira(from)} per tyre. Compare available brands, prices and recorded fitting vehicles.`
       : `Explore ${size} tyres in Nigeria, check current stock and see recorded fitting vehicles. Confirm your tyre size before ordering.`;
@@ -67,7 +68,6 @@ function SizePage() {
   const data = Route.useLoaderData();
   if (data.kind === "make") return <VehicleMakePage make={data.make} models={data.models} />;
   const { size, products, offers, vehicles, relatedSizes, relatedProducts } = data;
-  const cheapest = products[0];
   const pagination = useListPagination(products, PAGE_SIZE);
 
   return (
@@ -82,7 +82,7 @@ function SizePage() {
       </h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
          {products.length ? `${products.length} tyre listings in this size` : "No tyres currently listed in this size"}
-         {cheapest ? `, from ${naira(cheapest.price_min)} per tyre` : ""}. Width {size.width}mm,
+         {lowestPrice(products) ? `, confirmed prices from ${naira(lowestPrice(products)!)} per tyre` : ""}. Width {size.width}mm,
         profile {size.aspect_ratio}, rim {size.rim_diameter} inches.
       </p>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">Compare {size.display_name} tyre prices by brand and condition where listings are available. Match the full sidewall size, load rating and speed rating to your vehicle before ordering.</p>
