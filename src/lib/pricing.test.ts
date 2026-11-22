@@ -4,6 +4,23 @@ import { chargePrice, priceLabel, publicPrice, quoteWhatsAppUrl } from "./pricin
 const base = { slug: "dunlop-225-65-r17", name: "Dunlop", brand: { name: "Dunlop", slug: "dunlop" }, size: { display_name: "225/65 R17" } };
 
 describe("public pricing rule", () => {
+  it.each([
+    ["Austone", "175/65 R14", 43889],
+    ["Bridgestone", "195/65 R15", 185233],
+    ["Michelin", "225/45 R18", 289000],
+    ["Michelin", "245/40 R18", 313000],
+    ["Michelin", "225/60 R17", 365000],
+  ])("spreadsheet price for %s %s is exactly %i per tyre", (brand, size, price) => {
+    const result = publicPrice({ ...base, brand: { name: brand }, size: { display_name: size },
+      price_status: "confirmed", confirmed_price: price,
+      variants: [
+        { id: "old-standard", label: "Standard", price: 332000, available: false },
+        { id: "old-runflat", label: "Runflat", price: 420500, available: false },
+      ],
+    });
+    expect(result).toEqual({ mode: "fixed", price });
+    expect(chargePrice(result)).toBe(price);
+  });
   it("confirmed fixed price shows ₦164,000 per tyre", () => {
     const p = publicPrice({ ...base, price_status: "confirmed", confirmed_price: 164000 });
     expect(priceLabel(p)).toBe("₦164,000 per tyre");
