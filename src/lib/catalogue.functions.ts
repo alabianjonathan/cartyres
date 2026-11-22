@@ -243,7 +243,7 @@ export const getSizePage = createServerFn({ method: "GET" })
         .eq("size_id", size.id)
         .limit(40),
       db.from("external_tyre_offers")
-        .select("id,name,brand_name,seller_name,source_url,price_ngn,availability,checked_at")
+        .select("id,name,brand_name,seller_name,price_ngn,availability,checked_at")
         .eq("size_id", size.id)
         .order("checked_at", { ascending: false })
         .limit(12),
