@@ -797,3 +797,20 @@ export const checkFitment = createServerFn({ method: "GET" })
         "We don't have recorded sizes for this model yet. Confirm the size on your tyre sidewall or door frame sticker.",
     };
   });
+
+export const getBlogPrices = createServerFn({ method: "GET" })
+  .inputValidator((data: { sizes: string[]; brands: string[] }) => ({
+    sizes: z.array(z.string().regex(/^[a-z0-9-]+$/)).max(20).parse(data?.sizes),
+    brands: z.array(z.string().regex(/^[a-z0-9-]+$/)).max(10).parse(data?.brands),
+  }))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const { data: sizes, error: e1 } = await db.from("tyre_sizes").select("id,slug,display_name").in("slug", data.sizes);
+    if (e1) throw e1;
+    const ids = (sizes ?? []).map((s) => s.id);
+    if (!ids.length) return { sizes: [], products: [] };
+    const { data: products, error: e2 } = await db.from("products").select(PRODUCT_SELECT).in("size_id", ids).neq("stock_status", "out_of_stock").order("price_min").limit(300);
+    if (e2) throw e2;
+    const rows = ((products ?? []) as unknown as ProductRow[]).filter((p) => p.brand && data.brands.includes(p.brand.slug));
+    return { sizes: (sizes ?? []).map((s) => ({ slug: s.slug, display_name: s.display_name })), products: rows };
+  });

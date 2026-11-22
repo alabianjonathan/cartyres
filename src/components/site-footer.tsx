@@ -12,6 +12,7 @@ const footerGroups = [
       { to: "/brands", label: "Shop by tyre brand" },
       { to: "/vehicles", label: "Shop by car" },
       { to: "/vehicle-types", label: "Shop by vehicle type" },
+      { to: "/blog", label: "Tyre guides" },
       { to: "/cart", label: "Your basket" },
     ],
   },

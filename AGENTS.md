@@ -22,3 +22,5 @@ Company information pages use the shared `CompanyPage` layout and individual rou
 - Order car makes through the shared vehicle-order comparator so finders and the directory consistently prioritize Toyota, Lexus, Mercedes-Benz, Honda, Hyundai, and Kia before alphabetical makes.
 - Keep Manrope/Sora and 16px body in `src/styles.css`; use semantic contrast tokens and readable line heights. One H1 per content route, H2 sections, H3 subsections; footer labels and alerts are not headings.
 - Vehicle body-type pages live at /vehicle-types/{suv,sedan,truck,hatchback,van,coupe}; classification is the curated make+model token list in src/lib/vehicle-types.ts (editorial grouping only — tyre sizes still come solely from recorded fitment).
+
+- Blog tyre guides live in src/data/blog-posts.ts (editorial text + generation sizes) rendered by /blog/$slug; prices and buy links are read live from products so articles never hardcode prices.

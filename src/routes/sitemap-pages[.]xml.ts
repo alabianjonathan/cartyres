@@ -1,3 +1,5 @@
+import { BLOG_POSTS } from "@/data/blog-posts";
+const BLOG_SLUGS = BLOG_POSTS.map((p) => p.slug);
 import { createFileRoute } from "@tanstack/react-router";
 import { urlSetXml, xmlResponse } from "@/lib/sitemap.server";
 
@@ -8,6 +10,8 @@ const PATHS = [
   "/brands",
   "/vehicles",
   "/vehicle-types",
+  "/blog",
+  ...BLOG_SLUGS.map((s) => `/blog/${s}`),
   "/vehicle-types/suv",
   "/vehicle-types/sedan",
   "/vehicle-types/truck",

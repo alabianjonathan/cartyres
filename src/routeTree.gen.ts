@@ -28,6 +28,8 @@ import { Route as SitemapVehiclesDotxmlRouteImport } from './routes/sitemap-vehi
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SizesRouteImport } from './routes/sizes'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as BrandsIndexRouteImport } from './routes/brands/index'
 import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
 import { Route as CarTyresSizeRouteImport } from './routes/car-tyres/$size'
@@ -140,6 +142,16 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
   id: '/brands/',
   path: '/brands/',
@@ -244,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
   '/terms': typeof TermsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -252,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/tyres/$size': typeof TyresSizeRoute
   '/vehicle-types/$type': typeof VehicleTypesTypeRoute
   '/vehicles/$make': typeof VehiclesMakeRoute
+  '/blog/': typeof BlogIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/tyre-sizes/': typeof TyreSizesIndexRoute
   '/tyres/': typeof TyresIndexRoute
@@ -281,6 +295,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
   '/terms': typeof TermsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -289,6 +304,7 @@ export interface FileRoutesByTo {
   '/tyres/$size': typeof TyresSizeRoute
   '/vehicle-types/$type': typeof VehicleTypesTypeRoute
   '/vehicles/$make': typeof VehiclesMakeRoute
+  '/blog': typeof BlogIndexRoute
   '/brands': typeof BrandsIndexRoute
   '/tyre-sizes': typeof TyreSizesIndexRoute
   '/tyres': typeof TyresIndexRoute
@@ -319,6 +335,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sizes': typeof SizesRoute
   '/terms': typeof TermsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/car-tyres/$size': typeof CarTyresSizeRoute
   '/find/budget': typeof FindBudgetRoute
@@ -327,6 +344,7 @@ export interface FileRoutesById {
   '/tyres/$size': typeof TyresSizeRoute
   '/vehicle-types/$type': typeof VehicleTypesTypeRoute
   '/vehicles/$make': typeof VehiclesMakeRoute
+  '/blog/': typeof BlogIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/tyre-sizes/': typeof TyreSizesIndexRoute
   '/tyres/': typeof TyresIndexRoute
@@ -358,6 +376,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sizes'
     | '/terms'
+    | '/blog/$slug'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -366,6 +385,7 @@ export interface FileRouteTypes {
     | '/tyres/$size'
     | '/vehicle-types/$type'
     | '/vehicles/$make'
+    | '/blog/'
     | '/brands/'
     | '/tyre-sizes/'
     | '/tyres/'
@@ -395,6 +415,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sizes'
     | '/terms'
+    | '/blog/$slug'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -403,6 +424,7 @@ export interface FileRouteTypes {
     | '/tyres/$size'
     | '/vehicle-types/$type'
     | '/vehicles/$make'
+    | '/blog'
     | '/brands'
     | '/tyre-sizes'
     | '/tyres'
@@ -432,6 +454,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sizes'
     | '/terms'
+    | '/blog/$slug'
     | '/brands/$brand'
     | '/car-tyres/$size'
     | '/find/budget'
@@ -440,6 +463,7 @@ export interface FileRouteTypes {
     | '/tyres/$size'
     | '/vehicle-types/$type'
     | '/vehicles/$make'
+    | '/blog/'
     | '/brands/'
     | '/tyre-sizes/'
     | '/tyres/'
@@ -470,6 +494,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SizesRoute: typeof SizesRoute
   TermsRoute: typeof TermsRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
   CarTyresSizeRoute: typeof CarTyresSizeRoute
   FindBudgetRoute: typeof FindBudgetRoute
@@ -478,6 +503,7 @@ export interface RootRouteChildren {
   TyresSizeRoute: typeof TyresSizeRoute
   VehicleTypesTypeRoute: typeof VehicleTypesTypeRoute
   VehiclesMakeRoute: typeof VehiclesMakeRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   TyreSizesIndexRoute: typeof TyreSizesIndexRoute
   TyresIndexRoute: typeof TyresIndexRoute
@@ -623,6 +649,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/': {
       id: '/brands/'
       path: '/brands'
@@ -758,6 +798,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SizesRoute: SizesRoute,
   TermsRoute: TermsRoute,
+  BlogSlugRoute: BlogSlugRoute,
   BrandsBrandRoute: BrandsBrandRoute,
   CarTyresSizeRoute: CarTyresSizeRoute,
   FindBudgetRoute: FindBudgetRoute,
@@ -766,6 +807,7 @@ const rootRouteChildren: RootRouteChildren = {
   TyresSizeRoute: TyresSizeRoute,
   VehicleTypesTypeRoute: VehicleTypesTypeRoute,
   VehiclesMakeRoute: VehiclesMakeRoute,
+  BlogIndexRoute: BlogIndexRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   TyreSizesIndexRoute: TyreSizesIndexRoute,
   TyresIndexRoute: TyresIndexRoute,
