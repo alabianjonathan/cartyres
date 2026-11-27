@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add Joyroad listings for every directory size using price-request mode until selling prices are provided (303 sizes verified).
+
 - [x] Read verified Google Search Console performance and compare consecutive four-week periods; use Semrush keyword research for Nigeria (account connection skipped by user)
 - [x] Update homepage, catalogue, brand, size and car-model keyword wording using observed search demand; verify titles, headings, canonical URLs and navigation
 
