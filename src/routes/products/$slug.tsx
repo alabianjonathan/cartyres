@@ -7,7 +7,7 @@ import { naira, tagLabel } from "@/lib/format";
 import { TierBadge } from "@/components/tier-badge";
 import { ProductCard } from "@/components/product-card";
 import { BuyBox, PriceText } from "@/components/product-price";
-import { priceLabel, publicPrice } from "@/lib/pricing";
+import { MIN_ORDER_QTY, priceLabel, publicPrice } from "@/lib/pricing";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: async ({ params }) => {
@@ -127,7 +127,7 @@ function ProductPage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <div className="flex h-12 items-center rounded-lg border border-border">
-              <button type="button" className="px-4 text-lg" onClick={() => setQuantity((q) => Math.max(1, q - 1))} aria-label="Decrease quantity">
+              <button type="button" className="px-4 text-lg" onClick={() => setQuantity((q) => Math.max(MIN_ORDER_QTY, q - 1))} aria-label="Decrease quantity">
                 -
               </button>
               <span className="w-10 text-center text-sm font-bold">{quantity}</span>

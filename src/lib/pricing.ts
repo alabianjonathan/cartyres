@@ -43,6 +43,14 @@ export function chargePrice(price: PublicPrice, variantId?: string | null): numb
 }
 
 export const WHATSAPP_NUMBER = "2348167386753";
+
+/** Every order must carry at least this many tyres. */
+export const MIN_ORDER_QTY = 2;
+
+/** How many more tyres are needed before an order can be placed. */
+export function minOrderShortfall(totalTyres: number): number {
+  return Math.max(0, MIN_ORDER_QTY - totalTyres);
+}
 export function quoteWhatsAppUrl(p: PricedProduct, origin = "https://cartyres.ng") {
   const msg = `Hello CarTyres.ng, please confirm the current price and availability of the ${p.brand.name} ${p.size.display_name}. ${origin}/products/${p.slug}`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;

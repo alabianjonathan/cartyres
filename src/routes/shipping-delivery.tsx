@@ -9,7 +9,7 @@ export const Route = createFileRoute("/shipping-delivery")({
 function ShippingPage() {
   return <CompanyPage title="Shipping & delivery" intro="Delivery details depend on the exact tyres and destination. Confirm the complete arrangement before making a payment.">
     <CompanySection title="Before placing an order">
-      <p>Confirm the exact brand, size, condition, quantity and availability of the tyres you want. Share a complete delivery address and ask for the final total, including delivery and any fitting charge. A tyre listed on the site is not a promise that it remains available at the moment you order.</p>
+      <p>Confirm the exact brand, size, condition, quantity and availability of the tyres you want. Each order carries a minimum of 2 tyres. Share a complete delivery address and ask for the final total, including delivery and any fitting charge. A tyre listed on the site is not a promise that it remains available at the moment you order.</p>
     </CompanySection>
     <CompanySection title="Delivery areas and timing">
       <p>Orders may be requested across Nigeria, but a destination, delivery fee, dispatch date or arrival date is not guaranteed by a listing. Ask for the available delivery option and an estimated timeline for your address before you confirm the order. Delays may occur; keep the agreed details in your order record.</p>

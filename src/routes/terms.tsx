@@ -15,7 +15,7 @@ function TermsPage() {
       <p>Vehicle matches are based on recorded data, which may not cover every year, trim, wheel option or market. Check the complete tyre specification, including load and speed ratings, against your vehicle documentation or with a qualified fitter. We do not guarantee fitment solely because a tyre appears in a search result.</p>
     </CompanySection>
     <CompanySection title="Listings, prices and orders">
-      <p>A displayed price or availability is information for comparison, not a completed purchase or reservation. Confirm the exact product, condition, quantity, total price, delivery and any fitting arrangements before payment. Some products use a universal tyre image where an exact product image is unavailable.</p>
+      <p>A displayed price or availability is information for comparison, not a completed purchase or reservation. Confirm the exact product, condition, quantity, total price, delivery and any fitting arrangements before payment. Orders carry a minimum of 2 tyres. Some products use a universal tyre image where an exact product image is unavailable.</p>
     </CompanySection>
     <CompanySection title="Independent sellers">
       <p>Listings labelled as independent retailer offers are not CarTyres.ng stock. They cannot be bought through our cart. Their prices and availability were observed when checked and may have changed; any separate purchase is governed by that seller’s terms.</p>

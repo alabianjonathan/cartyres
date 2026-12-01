@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { Check, MessageCircle } from "lucide-react";
 import type { ProductRow } from "@/lib/catalogue.types";
 import { naira } from "@/lib/format";
-import { chargePrice, priceLabel, publicPrice, quoteWhatsAppUrl } from "@/lib/pricing";
+import { MIN_ORDER_QTY, chargePrice, priceLabel, publicPrice, quoteWhatsAppUrl } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 
@@ -23,13 +23,15 @@ export function BuyBox({ product, quantity = 1, compact = false }: { product: Pr
 
   if (price.mode === "quote") {
     return (
-      <a href={quoteWhatsAppUrl(product)} target="_blank" rel="noopener noreferrer"
-        className={`inline-flex w-full items-center justify-center gap-2 rounded-md bg-success font-semibold text-success-foreground ${compact ? "h-10 text-sm" : "h-12"}`}>
-        <MessageCircle className="h-4 w-4" /> Ask price on WhatsApp
-      </a>
+      <div className="space-y-2">
+        <a href={quoteWhatsAppUrl(product)} target="_blank" rel="noopener noreferrer"
+          className={`inline-flex w-full items-center justify-center gap-2 rounded-md bg-success font-semibold text-success-foreground ${compact ? "h-10 text-sm" : "h-12"}`}>
+          <MessageCircle className="h-4 w-4" /> Ask price on WhatsApp
+        </a>
+        {compact ? null : <p className="text-xs text-muted-foreground">Minimum {MIN_ORDER_QTY} tyres per order.</p>}
+      </div>
     );
   }
-
   const add = () => {
     const unit = chargePrice(price, variantId || null);
     if (unit === null) { toast.error("Choose a tyre option first"); return; }
@@ -55,6 +57,7 @@ export function BuyBox({ product, quantity = 1, compact = false }: { product: Pr
         disabled={price.mode === "variants" && !variantId} onClick={add}>
         {added ? <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4" /> Added to cart</span> : "Add to cart"}
       </Button>
+      {compact ? null : <p className="text-xs text-muted-foreground">Minimum {MIN_ORDER_QTY} tyres per order.</p>}
     </div>
   );
 }

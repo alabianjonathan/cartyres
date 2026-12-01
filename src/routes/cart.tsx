@@ -6,7 +6,7 @@ import { useStore } from "@/lib/store";
 import { naira } from "@/lib/format";
 import { productImage } from "@/lib/product-image";
 import { validateCart } from "@/lib/catalogue.functions";
-import { WHATSAPP_NUMBER } from "@/lib/pricing";
+import { MIN_ORDER_QTY, WHATSAPP_NUMBER, minOrderShortfall } from "@/lib/pricing";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -54,6 +54,9 @@ function CartPage() {
   const priced = cart.map((item, i) => ({ item, r: resultFor(i) }));
   const total = priced.reduce((s, { item, r }) => s + (r?.status === "ok" ? r.price! * item.quantity : 0), 0);
   const quoteLines = priced.filter(({ r }) => r && r.status !== "ok");
+  const tyreCount = cart.reduce((s, item) => s + item.quantity, 0);
+  const short = minOrderShortfall(tyreCount);
+  const canOrder = ready && !pending && short === 0;
 
   const acceptChanges = () => {
     priced.forEach(({ item, r }) => { if (r?.status === "ok") updateUnitPrice(item.key, r.price); });
@@ -126,15 +129,17 @@ function CartPage() {
         <aside className="h-fit rounded-xl border border-border p-5">
           <h2 className="font-display text-lg font-bold">Total</h2>
           <div className="mt-3 font-display text-2xl font-extrabold" data-testid="cart-total">{ready ? naira(total) : "…"}</div>
+          <p className="mt-1 text-xs text-muted-foreground">{tyreCount} tyre{tyreCount === 1 ? "" : "s"} in your cart · minimum {MIN_ORDER_QTY} per order.</p>
           {quoteLines.length ? <p className="mt-2 text-xs text-muted-foreground">Plus {quoteLines.length} item{quoteLines.length > 1 ? "s" : ""} we'll price for you on WhatsApp.</p> : null}
           {check.isError ? <p className="mt-2 text-xs text-destructive">We couldn't check current prices. Please try again.</p> : null}
           <a
-            href={ready && !pending ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` : undefined}
-            aria-disabled={!ready || pending}
-            className={`mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg text-sm font-bold ${ready && !pending ? "bg-primary text-primary-foreground" : "pointer-events-none bg-muted text-muted-foreground"}`}
+            href={canOrder ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` : undefined}
+            aria-disabled={!canOrder}
+            className={`mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg text-sm font-bold ${canOrder ? "bg-primary text-primary-foreground" : "pointer-events-none bg-muted text-muted-foreground"}`}
           >
             <MessageCircle className="h-4 w-4" /> Request this order
           </a>
+          {short > 0 ? <p className="mt-2 text-xs font-semibold text-foreground">Minimum {MIN_ORDER_QTY} tyres per order — add {short} more to continue.</p> : null}
           {pending ? <p className="mt-2 text-xs text-muted-foreground">Review the price changes above to continue.</p> : null}
           <Link to="/tyres" className="mt-3 block text-center text-sm font-semibold text-muted-foreground hover:text-foreground">Keep shopping</Link>
         </aside>

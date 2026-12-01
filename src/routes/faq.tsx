@@ -18,6 +18,9 @@ function FaqPage() {
     <CompanySection title="Do you sell Tokunbo or used tyres?">
       <p>No. CarTyres.ng sells brand-new tyres only. Every listing is a new tyre; confirm the pattern, load and speed rating and manufacture date before you pay.</p>
     </CompanySection>
+    <CompanySection title="Is there a minimum order?">
+      <p>Yes. Every order carries a minimum of 2 tyres. Tyres are normally replaced in pairs on the same axle, so two keeps your car balanced and gives you the grip the size was chosen for. Your cart will not send an order until it holds at least 2 tyres.</p>
+    </CompanySection>
     <CompanySection title="Are the displayed prices final?">
       <p>Some listings show price ranges because the exact pattern or size option can vary. Confirm the final price, quantity and any delivery or fitting charge before paying. Prices seen at other retailers may have changed since they were checked.</p>
     </CompanySection>

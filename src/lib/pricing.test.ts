@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chargePrice, priceLabel, publicPrice, quoteWhatsAppUrl } from "./pricing";
+import { MIN_ORDER_QTY, chargePrice, minOrderShortfall, priceLabel, publicPrice, quoteWhatsAppUrl } from "./pricing";
 
 const base = { slug: "dunlop-225-65-r17", name: "Dunlop", brand: { name: "Dunlop", slug: "dunlop" }, size: { display_name: "225/65 R17" } };
 
@@ -49,5 +49,15 @@ describe("public pricing rule", () => {
     const url = decodeURIComponent(quoteWhatsAppUrl(base));
     expect(url).toContain("wa.me/2348167386753");
     expect(url).toContain("please confirm the current price and availability of the Dunlop 225/65 R17. https://cartyres.ng/products/dunlop-225-65-r17");
+  });
+});
+
+describe("minimum order rule", () => {
+  it("requires at least 2 tyres per order", () => {
+    expect(MIN_ORDER_QTY).toBe(2);
+    expect(minOrderShortfall(0)).toBe(2);
+    expect(minOrderShortfall(1)).toBe(1);
+    expect(minOrderShortfall(2)).toBe(0);
+    expect(minOrderShortfall(4)).toBe(0);
   });
 });
