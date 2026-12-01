@@ -21,10 +21,10 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Car Tyre Prices in Nigeria | New & Tokunbo | CarTyres.ng" },
-      { name: "description", content: "Find brand-new and Tokunbo car tyres in Nigeria by vehicle, tyre size or budget. Compare real naira prices from tyres currently listed." },
-      { property: "og:title", content: "Car Tyre Prices in Nigeria | New & Tokunbo | CarTyres.ng" },
-      { property: "og:description", content: "Compare brand-new and Tokunbo car tyre prices in Nigeria. Find replacement tyres by vehicle, exact tyre size or budget." },
+      { title: "Car Tyre Prices in Nigeria | Brand New Tyres | CarTyres.ng" },
+      { name: "description", content: "Find brand-new car tyres in Nigeria by vehicle, tyre size or budget. Compare real naira prices from tyres currently listed." },
+      { property: "og:title", content: "Car Tyre Prices in Nigeria | Brand New Tyres | CarTyres.ng" },
+      { property: "og:description", content: "Compare brand-new car tyre prices in Nigeria. Find replacement tyres by vehicle, exact tyre size or budget." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -64,7 +64,6 @@ function Home() {
   const brands = data.brands ?? [];
   const sizes = data.sizes ?? [];
   const newProducts = data.newProducts ?? [];
-  const tokunboProducts = data.tokunboProducts ?? [];
   const makes = data.makes ?? [];
   const popularVehicles = data.popularVehicles ?? [];
   const navigate = useNavigate();
@@ -111,7 +110,7 @@ function Home() {
               Tell us your car.<br /><span className="text-primary">We'll find the right tyres.</span>
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-muted-foreground">
-              Compare brand-new and Tokunbo car tyre prices in Nigeria. Find replacement tyres by your vehicle, exact tyre size or budget.
+              Compare brand-new car tyre prices in Nigeria. Find replacement tyres by your vehicle, exact tyre size or budget.
             </p>
 
             <div className="mt-7 rounded-xl border border-border bg-card/95 p-3 shadow-lg sm:p-5">
@@ -221,8 +220,6 @@ function Home() {
           ].map(({ Icon, title, body }) => <div key={title} className="flex items-center gap-3 px-5 py-7"><Icon className="h-6 w-6 shrink-0 text-foreground" /><div><div className="text-sm font-bold">{title}</div><div className="text-xs text-muted-foreground">{body}</div></div></div>)}
         </div>
       </section>
-
-      <ProductSection title="Quality Tokunbo tyres" subtitle="Inspected lower-cost options from available stock." products={tokunboProducts} />
 
       <section className="container-page py-12 sm:py-16">
         <div className="flex items-end justify-between"><div><h2 className="font-display text-2xl">Top brands</h2><p className="mt-1 text-sm text-muted-foreground">Shop trusted tyre names in our catalogue.</p></div><Link to="/brands" className="text-sm font-bold text-primary">View all brands <ArrowRight className="inline h-4 w-4" /></Link></div>

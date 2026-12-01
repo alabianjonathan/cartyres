@@ -69,7 +69,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     db.from("brands").select("id,name,slug,tier,origin,description,products(id)").order("name"),
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
     db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("name").limit(5),
-    db.from("products").select(PRODUCT_SELECT).eq("tier", "Tokunbo").order("name").limit(5),
+    Promise.resolve({ data: [] as unknown[] }),
     db
       .from("vehicle_models")
       .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug,rim_diameter,width))")

@@ -25,3 +25,4 @@ Company information pages use the shared `CompanyPage` layout and individual rou
 
 - Blog tyre guides live in src/data/blog-posts.ts (editorial text + generation sizes) rendered by /blog/$slug; prices and buy links are read live from products so articles never hardcode prices.
 - Public prices come only from src/lib/pricing.ts (publicPrice): confirmed price/variants or quote mode; legacy price_min/max are never shown. Competitor audit data lives in admin-only tables and imports never write selling prices.
+- CarTyres.ng sells brand-new tyres only: no Tokunbo/used listings, copy or homepage sections.

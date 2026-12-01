@@ -147,8 +147,8 @@ function BlogPostPage() {
         <p>A size such as 215/55 R17 means the tyre is 215 mm wide, its sidewall height is 55% of that width, and it fits a 17-inch rim. Next to it you'll see the load index and speed rating (for example 94V). Your new tyres should match or exceed both.</p>
         <h3 className="font-display text-lg font-bold">2. Check the manufacture date</h3>
         <p>Every tyre has a four-digit DOT code: "2425" means week 24 of 2025. Rubber ages even in storage, especially in Nigerian heat. Avoid tyres more than about two years old at purchase, and replace any tyre older than six years.</p>
-        <h3 className="font-display text-lg font-bold">3. New vs Tokunbo</h3>
-        <p>Tokunbo (foreign-used) tyres are cheaper, but you can't know how they were stored, repaired or aged. For a {post.bodyType === "suv" ? "heavy SUV" : "family car"}, brand-new tyres are the safer choice — especially on the front axle.</p>
+        <h3 className="font-display text-lg font-bold">3. Why brand-new tyres</h3>
+        <p>Used tyres may look cheaper, but you can't know how they were stored, repaired or aged. CarTyres.ng sells brand-new tyres only — for a {post.bodyType === "suv" ? "heavy SUV" : "family car"}, brand-new tyres are the safer choice — especially on the front axle.</p>
         <h3 className="font-display text-lg font-bold">4. Pressure and alignment</h3>
         <p>Use the pressure on the door placard, checked when tyres are cold. Low pressure causes heat build-up and blowouts on hot expressways. Get wheel alignment and balancing done whenever you fit new tyres — potholes knock alignment out quickly.</p>
         <h3 className="font-display text-lg font-bold">5. When to replace</h3>

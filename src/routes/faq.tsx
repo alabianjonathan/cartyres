@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CompanyNext, CompanyPage, CompanySection, companyHead } from "@/components/company-page";
 
 export const Route = createFileRoute("/faq")({
-  head: () => companyHead("Frequently asked questions", "Answers to common questions about tyre sizes, car fitment, new and Tokunbo tyres, prices, delivery and independent retailer offers.", "/faq"),
+  head: () => companyHead("Frequently asked questions", "Answers to common questions about tyre sizes, car fitment, brand-new tyres, prices, delivery and independent retailer offers.", "/faq"),
   component: FaqPage,
 });
 
@@ -15,8 +15,8 @@ function FaqPage() {
     <CompanySection title="Does a car model always use one size?">
       <p>No. Size can change with model year, trim, wheel option and market. A recorded size for a model is a lead to check, not a guarantee for every version. Confirm against your car’s approved specifications before buying.</p>
     </CompanySection>
-    <CompanySection title="What is the difference between brand-new and Tokunbo?">
-      <p>Brand-new tyres are sold as new; Tokunbo refers to used tyres. Each listing should be considered on its own condition and specification. For a used tyre, examine tread depth, age, repairs, sidewalls and any signs of damage with a qualified fitter before use.</p>
+    <CompanySection title="Do you sell Tokunbo or used tyres?">
+      <p>No. CarTyres.ng sells brand-new tyres only. Every listing is a new tyre; confirm the pattern, load and speed rating and manufacture date before you pay.</p>
     </CompanySection>
     <CompanySection title="Are the displayed prices final?">
       <p>Some listings show price ranges because the exact pattern or size option can vary. Confirm the final price, quantity and any delivery or fitting charge before paying. Prices seen at other retailers may have changed since they were checked.</p>

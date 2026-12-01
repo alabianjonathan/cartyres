@@ -6,7 +6,7 @@ import { naira } from "@/lib/format";
 import { rankProducts, sortPrice } from "@/lib/product-ranking";
 import { ListPagination, useListPagination } from "@/components/list-pagination";
 
-const TIERS = ["Premium", "Mid-range", "Budget", "Tokunbo"];
+const TIERS = ["Premium", "Mid-range", "Budget"];
 const PAGE_SIZE = 24;
 
 export const Route = createFileRoute("/tyres/")({
@@ -20,12 +20,12 @@ export const Route = createFileRoute("/tyres/")({
       {
         name: "description",
         content:
-          "Compare brand-new and Tokunbo car tyre prices in Nigeria. Browse listed tyres by exact size, brand and budget, with naira prices per tyre.",
+          "Compare brand-new car tyre prices in Nigeria. Browse listed tyres by exact size, brand and budget, with naira prices per tyre.",
       },
       { property: "og:title", content: "Car Tyre Prices in Nigeria | Compare Brands & Sizes | CarTyres.ng" },
       {
         property: "og:description",
-        content: "Compare brand-new and Tokunbo car tyre prices in Nigeria by exact size, brand and budget. See listed naira prices per tyre.",
+        content: "Compare brand-new car tyre prices in Nigeria by exact size, brand and budget. See listed naira prices per tyre.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -72,7 +72,7 @@ function TyresIndex() {
       <p className="mt-1 text-sm text-muted-foreground">
         {products.length} listings across {brands.length} brands and {sizes.length} sizes.
       </p>
-      <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">Compare brand-new and Tokunbo tyres by their full sidewall size. Prices are shown per tyre in naira; confirm your vehicle’s size before ordering.</p>
+      <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">Compare brand-new tyres by their full sidewall size. Prices are shown per tyre in naira; confirm your vehicle’s size before ordering.</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[260px_1fr]">
         <aside className="space-y-6">

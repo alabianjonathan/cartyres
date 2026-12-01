@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return <CompanyPage title="About us" intro="CarTyres.ng is an online platform in Nigeria designed to help drivers find and compare replacement tyres for their vehicles.">
     <CompanySection title="A simpler way to find the right tyre">
-      <p>Start with your car, the size printed on your current tyre, or your budget. Browse brand-new and Tokunbo listings, compare prices in naira and check what is recorded for your vehicle before deciding.</p>
+      <p>Start with your car, the size printed on your current tyre, or your budget. Browse brand-new tyre listings, compare prices in naira and check what is recorded for your vehicle before deciding.</p>
       <p>Tyre fitment depends on more than a car’s name. The model year, version, wheel size, load rating and speed rating can matter. Use the vehicle guide as a starting point, then confirm the specification against your vehicle manual or door-frame placard.</p>
       <CompanyNext to="/find/vehicle">Find tyres for your car</CompanyNext>
     </CompanySection>
