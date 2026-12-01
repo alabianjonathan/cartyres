@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/branding/cartyres-logo-primary.png.asset.json";
+import logoAsset from "@/assets/branding/cartyres-logo-2026.png.asset.json";
 import { GuidedTyreFinder } from "@/components/guided-tyre-finder";
 import type { MakeRow, SizeRow } from "@/lib/catalogue.types";
 
@@ -25,9 +25,9 @@ export function SiteHeader({ finderData }: { finderData: { makes: MakeRow[]; siz
         <Link to="/" className="shrink-0" aria-label="CarTyres.ng home">
           <img
             src={logoAsset.url}
-            alt="CarTyres.ng — Right Tyres. Safer Journeys."
-            width={1390}
-            height={364}
+            alt="CarTyres.ng — A Carfanzy Accessories brand"
+            width={1603}
+            height={396}
             className="h-10 w-auto sm:h-11"
           />
         </Link>
