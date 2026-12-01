@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { publicDb } from "./supabase-public.server";
 import { PRODUCT_SELECT, type BrandDirectoryRow, type BrandRow, type MakeRow, type ProductRow, type SizeRow } from "./catalogue.types";
-import { rankProducts, sortPrice } from "./product-ranking";
+import { mixProductsByBrand, rankProducts, sortPrice } from "./product-ranking";
 import { compareVehicleMakes } from "./vehicle-order";
 import { chargePrice, publicPrice } from "./pricing";
 
@@ -63,13 +63,13 @@ export const getMakeModels = createServerFn({ method: "GET" })
     return { models };
   });
 
+const HOME_FEATURED_BRANDS = ["michelin", "dunlop", "bridgestone", "continental", "austone"];
+
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
-  const [{ data: brands }, { data: sizes }, { data: newProducts }, { data: tokunboProducts }, { data: vehicleModels }] = await Promise.all([
+  const [{ data: brands }, { data: sizes }, { data: vehicleModels }] = await Promise.all([
     db.from("brands").select("id,name,slug,tier,origin,description,products(id)").order("name"),
     db.from("tyre_sizes").select("id,display_name,slug,width,aspect_ratio,rim_diameter").order("rim_diameter").order("width"),
-    db.from("products").select(PRODUCT_SELECT).neq("tier", "Tokunbo").order("name").limit(5),
-    Promise.resolve({ data: [] as unknown[] }),
     db
       .from("vehicle_models")
       .select("slug,name,vehicle_makes(slug,name),vehicle_fitment(is_standard,tyre_sizes(display_name,slug,rim_diameter,width))")
@@ -78,6 +78,25 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const stockedBrands = (brands ?? [])
     .filter((brand) => brand.products.length > 0)
     .map(({ products: _products, ...brand }) => brand);
+
+  const featuredBrandIds = (brands ?? [])
+    .filter((brand) => HOME_FEATURED_BRANDS.includes(brand.slug))
+    .map((brand) => brand.id);
+  const { data: homeProducts, error: homeProductsError } = featuredBrandIds.length
+    ? await db.from("products")
+        .select(PRODUCT_SELECT)
+        .in("brand_id", featuredBrandIds)
+        .eq("stock_status", "in_stock")
+        .eq("price_status", "confirmed")
+        .order("name")
+        .limit(200)
+    : { data: [], error: null };
+  if (homeProductsError) throw homeProductsError;
+  const newProducts = mixProductsByBrand(
+    (homeProducts ?? []) as unknown as ProductRow[],
+    HOME_FEATURED_BRANDS,
+  );
+
   const preferredVehicles = [
     "toyota-camry", "toyota-corolla", "toyota-rav4",
     "lexus-rx",
@@ -118,8 +137,8 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   return {
     brands: stockedBrands as BrandRow[],
     sizes: (sizes ?? []) as SizeRow[],
-    newProducts: (newProducts ?? []) as unknown as ProductRow[],
-    tokunboProducts: (tokunboProducts ?? []) as unknown as ProductRow[],
+    newProducts,
+    tokunboProducts: [] as ProductRow[],
     popularVehicles,
   };
 });

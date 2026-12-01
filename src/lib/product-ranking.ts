@@ -30,6 +30,32 @@ export function rankProducts(
     return pa - pb;
   });
 }
+/** Pick a varied homepage selection, preferring the requested brand order. */
+export function mixProductsByBrand<T extends { id: string; brand: { slug: string } }>(
+  products: T[],
+  preferredBrandSlugs: string[],
+  limit = 5,
+): T[] {
+  const selected: T[] = [];
+  const usedProducts = new Set<string>();
+  const usedBrands = new Set<string>();
+
+  const add = (product: T) => {
+    if (selected.length >= limit || usedProducts.has(product.id) || usedBrands.has(product.brand.slug)) return;
+    selected.push(product);
+    usedProducts.add(product.id);
+    usedBrands.add(product.brand.slug);
+  };
+
+  for (const slug of preferredBrandSlugs) {
+    const product = products.find((item) => item.brand.slug === slug);
+    if (product) add(product);
+  }
+  for (const product of products) add(product);
+
+  return selected;
+}
+
 /** Lowest confirmed public price across listings, or null when all are quote-only. */
 export function lowestPrice(products: ProductRow[]): number | null {
   const prices = products.map(sortPrice).filter(Number.isFinite);
