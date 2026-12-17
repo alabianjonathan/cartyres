@@ -9,7 +9,7 @@ export const attachSupabaseAuth = createMiddleware({ type: 'function' }).client(
     const { data } = await supabase.auth.getSession()
     const token = data.session?.access_token
     return next({
-      headers: token ? { [import.meta.env.VITE_STAGE_PROXY === "true" ? "X-Stage-Authorization" : "Authorization"]: `Bearer ${token}` } : {},
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     })
   },
 )

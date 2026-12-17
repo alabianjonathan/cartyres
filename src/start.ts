@@ -1,3 +1,4 @@
+import { attachStageAuth } from "./stage-auth";
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
@@ -26,6 +27,6 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
-  functionMiddleware: [attachSupabaseAuth],
+  functionMiddleware: [import.meta.env["VITE_STAGE_PROXY"] === "true" ? attachStageAuth : attachSupabaseAuth],
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));
