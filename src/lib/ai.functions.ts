@@ -169,14 +169,14 @@ export const recommendTyres = createServerFn({ method: "POST" })
       .filter(Boolean)
       .join("\n");
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch(process.env["AI_ENDPOINT"] || "https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${process.env["LOVABLE_API_KEY"]}`,
+        Authorization: `Bearer ${process.env["AI_ENDPOINT"] ? process.env["AI_API_KEY"] : process.env["LOVABLE_API_KEY"]}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-3.8-flash",
+        model: process.env["AI_MODEL"] || "google/gemini-3.8-flash",
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user", content: context },

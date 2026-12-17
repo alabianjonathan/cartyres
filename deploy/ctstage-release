@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+[[ $USER == ctstage && $1 =~ ^[0-9a-f]{40}$ ]]
+cd /srv/ctstage
+[[ ! -e current || -L current ]]
+prev=$(readlink current || true)
+dir=$(mktemp -d "releases/$1.XXXXXX")
+tar --no-same-owner -xzf - -C "$dir"
+test -f "$dir/.output/server/index.mjs"
+activate(){
+  ln -s "$1" "$dir/next"
+  mv -T "$dir/next" current
+  sudo -n /usr/bin/systemctl restart ctstage.service
+}
+if activate "$dir" && curl -fsS --retry 6 --retry-connrefused --max-time 10 http://127.0.0.1:39175/sitemap.xml | grep -q sitemapindex; then
+  exit 0
+fi
+if [[ -n $prev ]]; then activate "$prev"; fi
+exit 1

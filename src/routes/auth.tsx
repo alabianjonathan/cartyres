@@ -56,7 +56,7 @@ function AuthPage() {
       <h1 className="font-display text-3xl font-extrabold">Staff sign in</h1>
       <p className="mt-2 text-sm text-muted-foreground">For the CarTyres.ng team managing prices.</p>
       <Button type="button" variant="outline" className="mt-6 h-11 w-full"
-        onClick={() => lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` })}>
+        onClick={() => import.meta.env.VITE_INDEPENDENT_AUTH === "true" ? supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + "/auth" } }) : lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` })}>
         Continue with Google
       </Button>
       <form onSubmit={submit} className="mt-6 space-y-3">

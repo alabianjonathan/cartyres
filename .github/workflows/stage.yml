@@ -1,0 +1,54 @@
+name: Hostinger staging
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/hostinger-migration]
+permissions:
+  contents: read
+concurrency: cartyres-stage
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/codex/hostinger-migration' && vars.CARTYRES_STAGE_ENABLED == 'true'
+    environment: cartyres-stage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Build against isolated data
+        env:
+          STAGE_ID: ${{ vars.STAGE_ID }}
+          STAGE_KEY: ${{ secrets.STAGE_PUBLISHABLE_KEY }}
+          VITE_STAGE_PROXY: 'true'
+          NITRO_PRESET: node-server
+          VITE_INDEPENDENT_AUTH: 'true'
+        run: |
+          set -eu
+          [[ "$STAGE_ID" =~ ^[a-z0-9]{20}$ ]]
+          [[ "$STAGE_KEY" == sb_publishable_* ]]
+          ! grep -Fq "$STAGE_ID" .env || exit 1
+          for prefix in VITE_ ''; do
+            echo "${prefix}SUPABASE_PROJECT_ID=$STAGE_ID"
+            echo "${prefix}SUPABASE_URL=https://$STAGE_ID.supabase.co"
+            echo "${prefix}SUPABASE_PUBLISHABLE_KEY=$STAGE_KEY"
+          done > .env
+          bun install --frozen-lockfile
+          node node_modules/vite/bin/vite.js build
+          node --env-file=.env deploy/test.mjs
+          tar czf stage.tgz .output
+      - name: Release to staging
+        env:
+          KEY: ${{ secrets.STAGE_SSH_KEY }}
+          HOSTS: ${{ secrets.STAGE_KNOWN_HOSTS }}
+          HOST: ${{ vars.STAGE_HOST }}
+          PORT: ${{ vars.STAGE_PORT }}
+        run: |
+          set -eu
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/stage"
+          printf '%s\n' "$HOSTS" > "$RUNNER_TEMP/hosts"
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/hosts" -i "$RUNNER_TEMP/stage" -p "$PORT" "ctstage@$HOST" "/usr/local/bin/ctstage-release $GITHUB_SHA" < stage.tgz

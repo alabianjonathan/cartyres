@@ -10,13 +10,7 @@ export const Route = createFileRoute("/api/public/import-catalogue")({
       POST: async ({ request }) => {
         const key = request.headers.get("x-import-key");
         const expected = process.env["CATALOGUE_IMPORT_KEY"];
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { count } = await supabaseAdmin
-          .from("products")
-          .select("id", { count: "exact", head: true });
-        // First-run bootstrap is open (catalogue is empty); refreshes need the key.
-        const bootstrapping = (count ?? 0) === 0;
-        if (!bootstrapping && (!expected || key !== expected)) {
+        if (!expected || key !== expected) {
           return new Response(JSON.stringify({ error: "Unauthorized" }), {
             status: 401,
             headers: { "content-type": "application/json" },

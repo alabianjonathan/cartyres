@@ -1,0 +1,16 @@
+[Unit]
+Description=CarTyres staging
+After=network-online.target
+[Service]
+User=ctstage
+WorkingDirectory=/srv/ctstage/current
+EnvironmentFile=/etc/ctstage.env
+Environment=NITRO_HOST=127.0.0.1 NITRO_PORT=39175 NODE_ENV=production
+ExecStart=/usr/bin/node .output/server/index.mjs
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target
